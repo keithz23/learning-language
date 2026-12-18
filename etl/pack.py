@@ -34,7 +34,8 @@ def _is_safe_name(value) -> bool:
 
 
 def build_pack(store_root: Path, db_path: Path, *, pack_id: str, pack_version: str,
-               fixture: bool, locales: list[str], releases: list[ReleaseMeta]) -> Path:
+               fixture: bool, locales: list[str], releases: list[ReleaseMeta],
+               profile: str | None = None, derived_from: dict | None = None) -> Path:
     for label, value in (("pack_id", pack_id), ("pack_version", pack_version)):
         if not _is_safe_name(value):
             raise PackError(f"unsafe {label}: {value!r}")
@@ -59,6 +60,10 @@ def build_pack(store_root: Path, db_path: Path, *, pack_id: str, pack_version: s
             "artifacts": [{"path": CONTENT, "sha256": sha256_file(tmp / CONTENT),
                            "bytes": (tmp / CONTENT).stat().st_size}],
         }
+        if profile is not None:
+            manifest["profile"] = profile
+        if derived_from is not None:
+            manifest["derivedFrom"] = dict(derived_from)
         (tmp / MANIFEST).write_text(
             json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -115,6 +120,19 @@ def _check_types(m: dict) -> None:
             isinstance(r, dict) and all(isinstance(r.get(k), str) for k in ("slug", "version", "sha256"))
             for r in sr):
         raise PackError("sourceReleases must be a list of {slug, version, sha256}")
+    if "profile" in m:
+        if m["profile"] != "device":
+            raise PackError(f"unsupported profile: {m['profile']!r}")
+        df = m.get("derivedFrom")
+        if not (isinstance(df, dict) and set(df) == {"packId", "packVersion", "sha256"} and all(isinstance(df.get(k), str)
+                                             for k in ("packId", "packVersion", "sha256"))):
+            raise PackError("derivedFrom must be exactly {packId, packVersion, sha256} strings")
+        if not re.fullmatch(r"[0-9a-f]{64}", df["sha256"]):
+            raise PackError("derivedFrom.sha256 must be 64 lowercase hex characters")
+        if not m["packId"].endswith("-device"):
+            raise PackError("device pack packId must end with -device")
+    elif "derivedFrom" in m:
+        raise PackError("derivedFrom is only allowed with profile")
     arts = m["artifacts"]
     if not isinstance(arts, list) or not arts:
         raise PackError("artifacts must be a non-empty list")
@@ -232,6 +250,8 @@ def _check_db(path: Path, m: dict) -> None:
             if fk:
                 raise PackError(f"foreign_key_check failed: {len(fk)} violation(s)")
             meta = dict(con.execute("SELECT key, value FROM schema_meta").fetchall())
+            if "profile" in m:
+                _check_device_db(con, meta)
         except sqlite3.Error as e:
             raise PackError(f"database check failed: {e}") from None
     finally:
@@ -244,6 +264,61 @@ def _check_db(path: Path, m: dict) -> None:
         raise PackError("schema_meta.pack_version disagrees with manifest packVersion")
     if meta.get("fixture") != ("true" if m["fixture"] else "false"):
         raise PackError("schema_meta.fixture disagrees with manifest fixture flag")
+    if "profile" not in m:
+        if "profile" in meta:
+            raise PackError("schema_meta has a profile but the manifest has none")
+        return
+    if meta.get("profile") != m["profile"]:
+        raise PackError("schema_meta.profile disagrees with manifest profile")
+    df = m["derivedFrom"]
+    for key, field in (("derived_from_pack_id", "packId"), ("derived_from_pack_version", "packVersion"),
+                       ("derived_from_sha256", "sha256")):
+        if meta.get(key) != df[field]:
+            raise PackError(f"schema_meta.{key} disagrees with manifest derivedFrom.{field}")
+
+
+def _check_device_db(con, meta) -> None:
+    from etl.device import (EXPECTED_META_KEYS, _norm_sql, expected_device_autoindex_counts,
+                            expected_device_index_names,
+                            expected_device_schema)
+    exp = expected_device_schema()
+    types = {}
+    for typ, name in con.execute("SELECT type, name FROM sqlite_master"):
+        types.setdefault(typ, set()).add(name)
+    if types.get("view"):
+        raise PackError(f"device pack must not contain views: {sorted(types['view'])}")
+    if types.get("trigger"):
+        raise PackError(f"device pack must not contain triggers: {sorted(types['trigger'])}")
+    tables = {n for n in types.get("table", set()) if not n.startswith("sqlite_")}
+    if tables != set(exp["tables"]):
+        raise PackError(f"device table set mismatch: missing {sorted(set(exp['tables']) - tables)}, "
+                        f"unexpected {sorted(tables - set(exp['tables']))}")
+    for t, info in exp["tables"].items():
+        if con.execute(f'PRAGMA table_info("{t}")').fetchall() != info:
+            raise PackError(f"device table_info mismatch for table {t}")
+    got = {n: (t, _norm_sql(q)) for n, t, q in con.execute(
+        "SELECT name, tbl_name, sql FROM sqlite_master "
+        "WHERE type='index' AND name NOT LIKE 'sqlite_autoindex_%'")}
+    want = expected_device_index_names()
+    if set(got) != want:
+        raise PackError(f"device index set mismatch: missing {sorted(want - set(got))}, "
+                        f"unexpected {sorted(set(got) - want)}")
+    for n, spec in exp["indexes"].items():
+        if got[n] != spec:
+            raise PackError(f"device index {n} definition differs from the expected one")
+    if set(meta) != EXPECTED_META_KEYS:
+        raise PackError(f"device schema_meta keys mismatch: missing {sorted(EXPECTED_META_KEYS - set(meta))}, "
+                        f"unexpected {sorted(set(meta) - EXPECTED_META_KEYS)}")
+    counts = {}
+    for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"):
+        counts[t] = sum(1 for r in con.execute(f'PRAGMA index_list("{t}")')
+                        if r[1].startswith("sqlite_autoindex_"))
+    if counts != expected_device_autoindex_counts():
+        raise PackError("device unique-constraint set mismatch (autoindex counts differ)")
+    for col in ("original_text", "raw_metadata_json"):
+        n = con.execute(f"SELECT count(*) FROM source_record WHERE {col} IS NOT NULL").fetchone()[0]
+        if n:
+            raise PackError(f"device pack has {n} non-NULL source_record.{col}")
 
 
 CURRENT = "current.json"

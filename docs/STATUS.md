@@ -1,6 +1,6 @@
 # Status
 
-**Phase 0 — Data Foundation: IMPLEMENTED and reviewed (per-task reviews, final whole-project review, one fix wave with scoped re-review). Awaiting your sign-off; Phase 1 not started.** Android/desktop apps, UI, Expo, TBCL, Tatoeba, Kaikki, FSRS: not started (out of scope). No git repository; nothing committed.
+**Phase 0 — Data Foundation: APPROVED by the user and committed (`ad7bb7b`). Phase 0.1 (device profile) below is implemented, uncommitted; Phase 1 design not approved, nothing implemented.** Android/desktop apps, UI, Expo, TBCL, Tatoeba, Kaikki, FSRS: not started (out of scope). 
 
 ## Evidence (2026-12-18, Mac, Python 3.14, stdlib only)
 
@@ -30,12 +30,41 @@
 
 Real pack tables (rebuilt after the final fix wave): lexeme 135,352 (zh 125,595; en 9,757), form 213,707, sense = gloss 199,606 (quality `source`), pronunciation 251,190, level_assignment 9,853, source_record 135,448, source_release 3; sentence/audio/grammar/redirect 0. Fixture pack: 196 KB, flagged `fixture=true`. 96 English lexemes carry two level rows, one per scale (CEFR-J + Octanove overlap); 0 lexemes have two levels on one scale; `March`/`march` are separate lexemes. Real pack 355,295,232 bytes. Staging reports: `staging/<slug>/<version>/{parsed,quarantine}.jsonl, report.json` (44 MB).
 
+## Phase 0.1 — Light device profile (implemented, reviewed; uncommitted, awaiting your sign-off)
+
+Derived from the verified full pack, same tables/columns/ids; omitted fields and indexes are listed in `docs/superpowers/specs/2026-12-18-phase0_1-device-profile-design.md` and `docs/DECISIONS.md`.
+
+| Check | Result | Command / evidence |
+|---|---|---|
+| Full test suite | PASS — 323 tests, 0 skipped, 210 s | `python3 -m unittest discover -s tests -t . -v` (incl. 9 real-data device gates, 83 s; `NOT RUN: processed/phase0-real missing` when absent) |
+| Derive real device pack | PASS (exit 0, 23 s) | `python3 -m etl.cli derive-device --source processed/phase0-real/20261218` → `processed/phase0-real-device/20261218` |
+| Derive fixture device pack | PASS (exit 0) | same command on `processed/phase0-fixture/20261218`. Fixture device pack is 188,416 B vs 196,608 B (−4.2%); fixture sizes say nothing about real content |
+| Full pack, fixture pack, raw/ unchanged | PASS | sha256 of full `content.sqlite`/`manifest.json`, fixture `content.sqlite`, and all raw/ files identical before/after |
+| Row-for-row equivalence | PASS | per-table digests equal over kept columns; literal counts (lexeme 135,352; form 213,707; sense/gloss 199,606; pronunciation 251,190; level_assignment 9,853; source_record 135,448; source_release 3); id sets equal; audit columns NULL in device |
+| Lookup quality | PASS | `golden(full) == golden(device)` for two seeded samples (300 headwords/forms/lexemes/senses, 50 pinyin); no table SCAN on any of 8 query classes |
+| User compatibility | PASS (resolve_ref, activation) | saved refs resolve to same lemma against the device pack; user.sqlite untouched |
+| `validate_pack` device rules | PASS | exact device schema (indexes by definition, tables, table_info, schema_meta keys), audit text NULL, profile/derivedFrom/fixture cross-checks; forged-pack probes refused |
+| Android/device timing | NOT RUN | no app/emulator run yet (Phase 1) |
+
+Size (real pack): full 355,295,232 B (338.8 MiB) → device 278,908,928 B (266.0 MiB), **−21.5%** (gate ≥15%); 0 free pages. The design estimated 265–285 MiB (before VACUUM).
+
+Lookup latency, Mac, warm cache, fresh read-only connection per query (evidence: `docs/evidence/device-profile-baseline.json` and `-after.json`; n=300, pinyin n=50):
+
+| Query class | Full p95 (plan) | Device p95 (plan) |
+|---|---|---|
+| senses of a lexeme | 10.0 ms (SCAN sense) | 0.076 ms (index `sense_by_lexeme`) |
+| pinyin exact search | 15.5 ms (SCAN pronunciation) | 0.078 ms (index `pronunciation_by_value`) |
+| headword, form, forms/glosses/pronunciations/levels of a lexeme | 0.064–0.070 ms | 0.076–0.077 ms |
+
+Every query class is within the gate (device p95 ≤ max(1.25 × full p95, 1 ms)) and no plan scans a table. Fresh-connection open cost 0.113 → 0.134 ms (n=300; pinyin n=50). The final review found that `ANALYZE` on this SQLite (STAT4 build) also creates `sqlite_stat4`, which made fresh connections ~0.18 ms slower and made pack contents depend on the build machine; the derive now drops `sqlite_stat4` and keeps `sqlite_stat1` (19 rows). The derive then runs `VACUUM` (about 2 s) so the file has no free pages and does not depend on whether the build machine's SQLite has STAT4 (same-SQLite-build derives are byte-identical; the file header records the SQLite version, so hashes can differ across SQLite builds). Cache was warm; cold-start and Android numbers are NOT RUN.
+
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
 - 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.
 - No Vietnamese glosses from real data (needs Kaikki-vi or user-owned data); no Taiwan-verified readings (needs TBCL/MOE terms check).
 - The invariant "one level per lexeme per scale" is asserted by a real-data test, not enforced by the loader (final re-review minor): a future CSV could violate it without failing the build.
-- Real pack is ~339 MiB vs the design's "tens of MB" estimate: Phase 1 needs an on-device size budget.
+- Real pack is ~339 MiB (device profile 266 MiB, −21.5%) vs the design's "tens of MB" estimate: Phase 1 needs an on-device size budget; integer row keys (≈150 MiB estimated) is the next lever if the emulator import test shows 266 MiB is too heavy.
+- Device profile limits: `source_record.original_text` and `raw_metadata_json` are NULL (collapsed-duplicate detail and raw source line live only in staging/raw); `derivedFrom.sha256` and the fixture flag are provenance claims, not verifiable from a standalone device pack; Android timings NOT RUN.
 - TBCL (XLSX needs a dependency decision), Tatoeba, Kaikki, audio, FTS5/segmentation tokenization: not started.
-- No git history; review evidence is in `.superpowers/sdd/phase0/` (git-ignored scratch).
+- Phase 0 is committed locally (`ad7bb7b`, not pushed); Phase 0.1 changes are uncommitted. Review evidence is in `.superpowers/sdd/phase0/` and `.superpowers/sdd/device/` (git-ignored scratch).
 - Open decisions are listed in docs/DECISIONS.md. Phase 1 requires explicit approval.

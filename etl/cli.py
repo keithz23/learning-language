@@ -8,6 +8,7 @@ from pathlib import Path
 
 from etl.cedict import parse_cedict
 from etl.cefrj import SCALE_CEFRJ, SCALE_OCTANOVE, parse_cefrj
+from etl.device import derive_device_pack
 from etl.hashing import sha256_file
 from etl.load import ReleaseMeta, load_cedict, load_en_levels, load_synthetic_vi
 from etl.pack import PackError, build_pack
@@ -201,6 +202,18 @@ def run_build(args) -> int:
     return 0
 
 
+def run_derive_device(args) -> int:
+    raw, store, source = Path(args.raw), Path(args.store), Path(args.source)
+    if _is_under(store, raw):
+        raise UsageError(f"refusing to write --store {store} under raw dir {raw}")
+    pack = derive_device_pack(source, store)
+    full_size = (source / "content.sqlite").stat().st_size
+    dev_size = (pack / "content.sqlite").stat().st_size
+    print(f"device pack: {pack}")
+    print(f"size: full={full_size} device={dev_size} saved={(full_size - dev_size) / full_size * 100:.1f}%")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="etl.cli")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -211,12 +224,16 @@ def main(argv=None) -> int:
     b.add_argument("--raw", default="raw")
     b.add_argument("--pack-version")
     b.add_argument("--fixtures", default="tests/fixtures")
+    d = sub.add_parser("derive-device", help="derive a device-profile pack from a full pack")
+    d.add_argument("--source", required=True, help="full pack directory")
+    d.add_argument("--store", default="processed")
+    d.add_argument("--raw", default="raw")
     try:
         args = parser.parse_args(argv)
     except SystemExit as e:
         return int(e.code or 0)
     try:
-        return run_build(args)
+        return run_derive_device(args) if args.cmd == "derive-device" else run_build(args)
     except UsageError as e:
         print(f"usage error: {e}", file=sys.stderr)
         return 2

@@ -1,0 +1,88 @@
+{
+  "by_object_mb": {
+    "form": 31.875,
+    "form_lookup": 3.8984,
+    "gloss": 30.4492,
+    "lexeme": 18.2891,
+    "lexeme_lookup": 2.875,
+    "pronunciation": 37.0156,
+    "sense": 23.6914,
+    "source_record": 27.5938,
+    "sqlite_autoindex_form_1": 10.2031,
+    "sqlite_autoindex_form_2": 25.082,
+    "sqlite_autoindex_gloss_1": 9.5312,
+    "sqlite_autoindex_gloss_2": 24.543,
+    "sqlite_autoindex_lexeme_1": 6.4375,
+    "sqlite_autoindex_lexeme_2": 5.918,
+    "sqlite_autoindex_pronunciation_1": 11.9492,
+    "sqlite_autoindex_pronunciation_2": 30.625,
+    "sqlite_autoindex_sense_1": 9.5586,
+    "sqlite_autoindex_sense_2": 10.0273,
+    "sqlite_autoindex_source_record_1": 6.457,
+    "sqlite_autoindex_source_record_2": 10.0312
+  },
+  "cache": "warm",
+  "classes": {
+    "form_lookup": {
+      "median_ms": 0.06320799002423882,
+      "n": 300,
+      "p95_ms": 0.06383296567946672
+    },
+    "forms_of_lexeme": {
+      "median_ms": 0.06470800144597888,
+      "n": 300,
+      "p95_ms": 0.0660410150885582
+    },
+    "glosses_of_sense": {
+      "median_ms": 0.06679201032966375,
+      "n": 300,
+      "p95_ms": 0.06966700311750174
+    },
+    "headword_lexeme": {
+      "median_ms": 0.06362504791468382,
+      "n": 300,
+      "p95_ms": 0.06479199510067701
+    },
+    "levels_of_lexeme": {
+      "median_ms": 0.06262492388486862,
+      "n": 300,
+      "p95_ms": 0.06687501445412636
+    },
+    "pinyin_search": {
+      "median_ms": 14.28833301179111,
+      "n": 50,
+      "p95_ms": 15.490915975533426
+    },
+    "pron_of_lexeme": {
+      "median_ms": 0.06529153324663639,
+      "n": 300,
+      "p95_ms": 0.06883405148983002
+    },
+    "senses_of_lexeme": {
+      "median_ms": 8.955020981375128,
+      "n": 300,
+      "p95_ms": 10.009416029788554
+    }
+  },
+  "open_ms": 0.11300004553049803,
+  "plans": {
+    "form_lookup": "SEARCH form USING INDEX form_lookup (lookup_key=?)",
+    "forms_of_lexeme": "SEARCH form USING INDEX sqlite_autoindex_form_2 (lexeme_id=?)",
+    "glosses_of_sense": "SEARCH gloss USING INDEX sqlite_autoindex_gloss_2 (sense_id=?)",
+    "headword_lexeme": "SEARCH lexeme USING INDEX lexeme_lookup (language_code=? AND lookup_key=?)",
+    "levels_of_lexeme": "SEARCH level_assignment USING COVERING INDEX sqlite_autoindex_level_assignment_2 (lexeme_id=?)",
+    "pinyin_search": "SCAN pronunciation USING COVERING INDEX sqlite_autoindex_pronunciation_2",
+    "pron_of_lexeme": "SEARCH pronunciation USING INDEX sqlite_autoindex_pronunciation_2 (lexeme_id=?)",
+    "senses_of_lexeme": "SCAN sense"
+  },
+  "runs": 5,
+  "sample_sizes": {
+    "forms": 300,
+    "headwords": 300,
+    "lexemes": 300,
+    "pinyin": 50,
+    "senses": 300
+  },
+  "size_bytes": 355295232,
+  "timing_note": "each timed query runs on a fresh read-only connection and therefore includes the lazy schema parse; intentional, so per-class differences are muted"
+}
