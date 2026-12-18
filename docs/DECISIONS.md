@@ -87,3 +87,8 @@
 - Removing a saved word deletes its card and review history (after confirmation): the user's own data, explicit and irreversible, stated in the prompt.
 - Cards due again within 30 minutes of a rating are re-shown in the same session (learning steps).
 - New cards are introduced oldest-saved first; the daily new limit counts first reviews made today (undone ones do not count).
+
+## S5 decisions
+- Reader texts are user-supplied only (D3); stored locally in `reader_text` (migration 005). Deleting a text never touches saved words or cards.
+- Tap-to-lookup uses nested `Text` `onPress` (platform hit-testing) instead of measuring characters; verified on Android for Chinese.
+- Chinese segmentation: greedy longest match (max 8 characters) against `lexeme` and `form` keys, computed once when the text opens.

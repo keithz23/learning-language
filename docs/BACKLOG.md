@@ -77,3 +77,10 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Goal ring from the mockup replaced by a progress bar; add `react-native-svg` later if the ring is wanted.
 - No weekly or history view; streak uses local midnight and does not account for time-zone travel.
 - Something outside this work clears `~/.gradle/caches` and the session scratchpad periodically; builds need a one-off dependency re-download (authorised) when that happens.
+
+## From S5 (Reader)
+- No .txt import (needs `expo-document-picker`, a new dependency: ask first). Paste only.
+- Words are segmented by dictionary longest match, not a real segmenter: ambiguous strings can split differently than a native reader expects. Unknown names and rare words show as plain text.
+- English lookup depends on `search()` form matching; inflections not stored as forms (e.g. some irregular verbs) may show "Not in the offline dictionary".
+- No highlighting of already-saved words, no reading-position memory, no per-text word statistics.
+- Emulator testing of Chinese needs the copy/paste route (`adb` cannot type CJK); no ADB keyboard was installed.

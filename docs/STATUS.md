@@ -146,6 +146,20 @@ S4 delivers: Home shows today's reviews against the daily goal (number, progress
 | Light-theme Home, goal-reached state, streak of several days, midnight rollover on device | NOT RUN |
 | Streak lookback is capped at 400 days | by design (longer streaks display as 400) |
 
+## User-facing MVP, slice S5: Reader with tap-to-lookup (2026-12-18, emulator evidence)
+
+S5 delivers: the Read tab lists the texts you paste (per language, stored in `user.sqlite`, migration 005, up to 30,000 characters each), "Add text" form, a reading screen, and a lookup sheet. Tapping a word highlights it and opens a sheet with reading and meaning from the offline dictionary, "Save word" (goes to the default "Saved" deck like everywhere else) and "Details". Chinese is segmented by greedy longest match against the installed dictionary (headwords and variant forms, up to 8 characters); English by words (apostrophes and hyphens kept). Words are real nested `Text` elements, so hit-testing is the platform's own; the spike risk (Chinese character taps in running text) did not materialise. No new dependency and no new permission. APK: `dist/learning-language-s5-debugsigned.apk` (sha256 `664acf317ebbc89da92a19872c07a1078383ea62584962f33b607bd5c0ee3b04`, git-ignored, debug-signed, arm64).
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit`, `npm test` | PASS (62 tests; 6 new: segmentation, rare characters, English words, candidate keys, dictionary key lookup incl. chunking, text storage and limits) |
+| Emulator, Traditional Chinese: pasted text segments as 你好 / 我 / 喜歡 / 學 / 中文 / 今天 / 天氣 ... ; tapping 中文 in mid-sentence highlights it and shows Zhōng wén, "Chinese language"; tapping 喜歡 shows xǐ huan with glosses | PASS |
+| Save from the sheet (button becomes "Saved"), word appears in Library; text survives app restart | PASS |
+| English reading and lookup on device | NOT RUN (tokenizer unit-tested; same sheet code) |
+| Text import from a .txt file | NOT BUILT (paste only; needs a document-picker dependency, see backlog) |
+| Very long text (30,000 characters) performance on device; TalkBack | NOT RUN |
+| Simplified-character text (matched only if the pack stores the variant as a form) | NOT RUN |
+
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
 - 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.
