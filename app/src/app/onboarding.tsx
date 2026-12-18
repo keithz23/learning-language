@@ -1,22 +1,23 @@
 import React, { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, Text } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "@/lib/AppContext";
 import { useUi } from "@/lib/theme";
 import { Button, Segmented } from "@/lib/ui";
-import { useImport } from "@/lib/useImport";
 
 export default function Onboarding() {
   const { c, s } = useUi();
   const router = useRouter();
   const top = useSafeAreaInsets().top;
-  const { state, settings, updateSettings } = useApp();
-  const imp = useImport();
+  const { settings, updateSettings } = useApp();
   const [step, setStep] = useState(0);
   if (!settings) return null;
-  const ready = state.status === "ready";
-  const finish = async () => { await updateSettings({ onboarded: true }); router.replace("/"); };
+  const [err, setErr] = useState<string | null>(null);
+  const finish = async () => {
+    try { await updateSettings({ onboarded: true }); router.replace("/"); }
+    catch (e: any) { setErr(String(e?.message ?? e)); }
+  };
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 20, paddingTop: top + 24, paddingBottom: 40 }}>
       <Text style={s.muted}>Step {step + 1} of 3</Text>
@@ -41,16 +42,10 @@ export default function Onboarding() {
       ) : null}
       {step === 2 ? (
         <>
-          <Text style={[s.h1, { marginTop: 12 }]}>Add the dictionary</Text>
-          <Text style={s.p}>The dictionary is one file of about 266 MiB. Choose manifest.json and content.sqlite from the pack folder on this phone. The app copies, verifies and activates it; verification can take a couple of minutes, once.</Text>
-          {ready ? (
-            <View style={s.card}><Text style={s.h2}>Dictionary ready</Text><Text style={s.muted}>{state.status === "ready" ? state.pack.packId : ""}</Text></View>
-          ) : (
-            <Button label={imp.busy ? "Importing…" : "Choose pack files"} onPress={imp.pick} disabled={imp.busy} />
-          )}
-          {imp.label ? <Text accessibilityLabel="Import progress" style={[s.p, { marginTop: 16 }]}>{imp.label}</Text> : null}
-          {imp.error ? <Text accessibilityLabel="Import error" style={s.err}>{imp.error}</Text> : null}
-          <Button label={ready ? "Start learning" : "Skip for now"} onPress={finish} kind={ready ? "primary" : "plain"} disabled={imp.busy} />
+          <Text style={[s.h1, { marginTop: 12 }]}>You're all set</Text>
+          <Text style={s.p}>The dictionary is already on this phone and works with no connection. Search a word, save it, and it becomes a flashcard.</Text>
+          {err ? <Text style={s.err}>{err}</Text> : null}
+          <Button label="Start learning" onPress={finish} />
         </>
       ) : null}
     </ScrollView>

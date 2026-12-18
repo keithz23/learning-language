@@ -160,6 +160,30 @@ S5 delivers: the Read tab lists the texts you paste (per language, stored in `us
 | Very long text (30,000 characters) performance on device; TalkBack | NOT RUN |
 | Simplified-character text (matched only if the pack stores the variant as a form) | NOT RUN |
 
+## Bundled dictionary and first-launch setup, plus S6 polish (2026-12-18, emulator evidence)
+
+Delivered: the compact device pack from Phase 0.1 (`processed/phase0-real-device/20261218`, 266 MiB, unchanged) is staged into the APK as an Android asset (`assets/pack/`) by `app/plugins/stagePack.js` (an Expo config plugin; it verifies SHA-256 against the manifest before copying). On first launch the app copies it into app storage, checks size and database integrity, and activates it, showing a "Setting up your dictionary" screen with a progress bar and MiB counts. No manual import is needed to start learning; onboarding lost its dictionary step. The content database (`packs/.../content.sqlite`) and `user.sqlite` stay separate; a bundled-pack install never touches `user.sqlite`. On an app update that ships a newer version of the same pack the new one is installed and older versions are removed; a different pack the user imported is never overwritten. Manual import stays in Settings only ("Import a pack file"); "Remove dictionary" became "Reset to built-in dictionary". The APK still declares no permissions (no INTERNET). APK: `dist/learning-language-s6-debugsigned.apk` (176646554 bytes, sha256 `2d99a53d797a7ea8666e650dc72f636cefa90d231e51e872df79d5af28a159f6`, git-ignored, debug-signed, arm64).
+
+| Measurement | Value |
+|---|---|
+| APK size | 176,646,554 bytes (168.5 MiB; the 266 MiB pack deflates to about 133 MiB inside it); previous APK without the pack: 43.9 MB |
+| Installed on the emulator: app code (APK + optimised code) | 208 MiB |
+| Installed on the emulator: app data (extracted pack + user data) | 267 MiB |
+| Installed total | about 475 MiB (the pack exists twice: compressed in the APK, extracted for SQLite) |
+| First-launch setup time (x86/arm64 emulator, 2 CPUs) | about 5 to 10 seconds, no network |
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit`, `npm test` | PASS (63 tests; new: when the bundled pack is installed, never over a different imported pack, never a downgrade) |
+| Fresh install on the emulator, no manual step: setup screen, onboarding, Home, dictionary search "hello" works; relaunch goes straight to Home | PASS (4 of 4 consecutive fresh installs after the fixes below) |
+| Light theme onboarding renders correctly | PASS |
+| Saved vocabulary and study progress survive an app update that ships the same pack | NOT RUN on device (no reinstall over existing data after S6; `user.sqlite` is untouched by design and unit-tested separately) |
+| Update replacing an older bundled pack version with a newer one | NOT RUN (only the decision rule is unit-tested) |
+| Airplane mode / no-network device | NOT RUN explicitly (the app has no INTERNET permission, so it cannot use the network) |
+| TalkBack, physical device, low-storage first launch (needs about 320 MiB free) | NOT RUN |
+
+Bugs found and fixed while verifying (all would have hit a real first launch): (1) loads of the app could overlap; they now run one after another and the bundled install is single-flight. (2) Right after the move into place the pack file's size was briefly not readable, so activation reported failure in about half of the fresh installs; activation now waits and re-checks (up to about 2.4 s) and reports sizes if it still fails. (3) Settings writes (including "onboarded") no longer depend on the dictionary state. (4) Setup failures are shown on Home with their message instead of a generic card. I did not find why the size was briefly unreadable; the retry is a workaround, so a slow device could in principle need longer than 2.4 s.
+
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
 - 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.

@@ -116,3 +116,15 @@ test("embedded migrations match data/schema/user_migrations", () => {
     assert.equal(USER_MIGRATIONS[i].sql, readFileSync(new URL(f, dir), "utf8"));
   });
 });
+
+import { shouldInstallBundled } from "../src/lib/logic.ts";
+test("shouldInstallBundled: first launch, app update, never over a different imported pack", () => {
+  const b = { packId: "p", packVersion: "20261218" };
+  assert.equal(shouldInstallBundled(null, b), true);
+  assert.equal(shouldInstallBundled(null, null), false);
+  assert.equal(shouldInstallBundled({ packId: "p", packVersion: "20261218" }, b), false, "same version");
+  assert.equal(shouldInstallBundled({ packId: "p", packVersion: "20270101" }, b), false, "never downgrade");
+  assert.equal(shouldInstallBundled({ packId: "p", packVersion: "20261101" }, b), true, "older version of the bundled pack");
+  assert.equal(shouldInstallBundled({ packId: "other", packVersion: "1" }, b), false, "user imported a different pack");
+  assert.equal(shouldInstallBundled({ packId: "p", packVersion: "1" }, null), false);
+});

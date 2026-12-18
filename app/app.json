@@ -41,7 +41,8 @@
         {
           "enableFTS": false
         }
-      ]
+      ],
+      "./plugins/withBundledPack"
     ],
     "experiments": {
       "typedRoutes": true

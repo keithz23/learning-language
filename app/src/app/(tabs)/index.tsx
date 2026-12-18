@@ -52,9 +52,10 @@ export default function Home() {
       </Pressable>
       {!ready ? (
         <View style={s.card}>
-          <Text style={s.h2}>Dictionary needed</Text>
-          <Text style={[s.muted, { marginTop: 4 }]}>Import the offline dictionary once to search and study. Everything stays on this phone.</Text>
-          <Button label="Set up dictionary" onPress={() => router.push("/import")} />
+          <Text style={s.h2}>Dictionary unavailable</Text>
+          <Text style={[s.muted, { marginTop: 4 }]}>The built-in dictionary could not be installed. Open Settings to reset it or import a pack file.</Text>
+          {state.status === "error" ? <Text style={s.err}>{state.message}</Text> : <Text style={s.muted}>State: {state.status}</Text>}
+          <Button label="Open Settings" onPress={() => router.push("/settings")} />
         </View>
       ) : null}
       {stats ? (

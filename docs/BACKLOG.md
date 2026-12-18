@@ -84,3 +84,11 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - English lookup depends on `search()` form matching; inflections not stored as forms (e.g. some irregular verbs) may show "Not in the offline dictionary".
 - No highlighting of already-saved words, no reading-position memory, no per-text word statistics.
 - Emulator testing of Chinese needs the copy/paste route (`adb` cannot type CJK); no ADB keyboard was installed.
+
+## From the bundled dictionary work
+- The pack is stored twice on the phone (compressed in the APK, extracted to app storage; about 475 MiB total). Storing the asset uncompressed and opening it in place would save about 130 MiB of APK but needs a native asset-to-file path; not worth it before a real device measurement.
+- Google Play's base-module limit (200 MB) would be hit by this APK size as an app bundle; sideloading is unaffected. Play delivery would need an asset pack.
+- Bundled-pack install skips the SHA-256 check (the APK signature and build-time check cover it); manual import still verifies.
+- Activation retry (see STATUS) is a workaround for a transient size read; root cause not investigated.
+- `npm run` has no script for staging the pack: run `node app/plugins/stagePack.js` after `expo prebuild`, or rely on the config plugin during prebuild. PACK_DIR overrides the source folder.
+- Not yet tested: reduced storage first launch, TalkBack, reduce-motion, large-font layouts.

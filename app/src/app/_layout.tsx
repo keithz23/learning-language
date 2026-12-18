@@ -3,9 +3,10 @@ import { ActivityIndicator, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { AppProvider, useApp } from "@/lib/AppContext";
 import { ThemeProvider, useUi } from "@/lib/theme";
+import { InitScreen } from "@/components/InitScreen";
 
 function Shell() {
-  const { settings } = useApp();
+  const { settings, state } = useApp();
   const { c, dark } = useUi();
   if (!settings)
     return (
@@ -15,6 +16,7 @@ function Shell() {
         <ActivityIndicator color={c.primary} />
       </View>
     );
+  if (state.status === "initializing") return <InitScreen progress={state.progress} />;
   return (
     <>
       <StatusBar style={dark ? "light" : "dark"} />

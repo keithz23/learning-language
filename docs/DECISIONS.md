@@ -92,3 +92,9 @@
 - Reader texts are user-supplied only (D3); stored locally in `reader_text` (migration 005). Deleting a text never touches saved words or cards.
 - Tap-to-lookup uses nested `Text` `onPress` (platform hit-testing) instead of measuring characters; verified on Android for Chinese.
 - Chinese segmentation: greedy longest match (max 8 characters) against `lexeme` and `form` keys, computed once when the text opens.
+
+## Bundled dictionary decisions
+- The compact device pack is shipped inside the APK (user request) and installed once into app storage; content and user databases remain separate files. Phase 0 and 0.1 outputs are reused unchanged; the ETL is untouched.
+- Bundled installs verify size and `quick_check` but not SHA-256 (build-time hash check and APK signature instead), to keep first launch short. Manual imports still verify SHA-256.
+- Auto-install only when no pack is active or the active one is an older version of the bundled pack. A pack the user imported manually is never replaced automatically.
+- "Remove dictionary" in Settings is now "Reset to built-in dictionary" because the app reinstalls the bundled pack on the next load.

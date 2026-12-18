@@ -159,3 +159,10 @@ export function computeStreak(times: Date[], now: Date): number {
   }
   return n;
 }
+
+/** Should the bundled pack be installed over what is active? Only when nothing is active, or the active pack is an older version of the same bundled pack. Never over a different pack the user imported. */
+export function shouldInstallBundled(active: { packId: string; packVersion: string } | null, bundled: { packId: string; packVersion: string } | null): boolean {
+  if (!bundled) return false;
+  if (!active) return true;
+  return active.packId === bundled.packId && active.packVersion < bundled.packVersion;
+}

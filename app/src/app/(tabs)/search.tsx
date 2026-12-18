@@ -34,9 +34,9 @@ export function SearchScreen({ initialQuery = "" }: { initialQuery?: string }) {
   if (state.status === "needs-import")
     return (
       <View style={s.screen}>
-        <Text style={s.h1}>Dictionary needed</Text>
-        <Text style={s.p}>Import the offline dictionary once (about 266 MiB). It works with no connection afterwards.</Text>
-        <Button label="Set up dictionary" onPress={() => router.push("/import")} />
+        <Text style={s.h1}>Dictionary unavailable</Text>
+        <Text style={s.p}>The built-in dictionary could not be installed. Open Settings to reset it or import a pack file.</Text>
+        <Button label="Open Settings" onPress={() => router.push("/settings")} />
       </View>
     );
   return (

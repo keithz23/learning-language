@@ -3,7 +3,7 @@ import { Directory, File, Paths } from "expo-file-system";
 import * as SQLite from "expo-sqlite";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import { isSafeName, Manifest, PackImportError, parseManifest } from "./logic";
+import { isSafeName, Manifest, PackImportError, parseManifest, shouldInstallBundled } from "./logic";
 
 export type ActivePack = {
   packId: string;
@@ -153,7 +153,6 @@ export async function importPack(
   picked: File[],
   onProgress: (p: Progress) => void,
 ): Promise<{ pack: ActivePack; timings: ImportTimings }> {
-  const t0 = Date.now();
   const manifestFile = picked.find((f) => f.name === "manifest.json");
   const dbFile = picked.find((f) => f.name === "content.sqlite");
   if (!manifestFile || !dbFile)
@@ -163,6 +162,20 @@ export async function importPack(
     throw new PackImportError(
       "content.sqlite size does not match the manifest",
     );
+  return installPack(manifest, dbFile, onProgress, { verifyHash: true });
+}
+
+/**
+ * Copy, verify and activate a pack. `verifyHash: false` is for the pack bundled inside the app: its bytes are protected
+ * by the APK signature and checked at build time, so first launch checks size and database integrity only.
+ */
+async function installPack(
+  manifest: Manifest,
+  dbFile: File,
+  onProgress: (p: Progress) => void,
+  opts: { verifyHash: boolean },
+): Promise<{ pack: ActivePack; timings: ImportTimings }> {
+  const t0 = Date.now();
 
   const active = getActivePack();
   if (
@@ -203,9 +216,18 @@ export async function importPack(
   const tmp = new File(idDir, tmpName);
   let activated = false;
   try {
-    onProgress({ phase: "copy" });
+    onProgress({ phase: "copy", done: 0, total: manifest.file.bytes });
     const tc = Date.now();
-    await dbFile.copy(tmp);
+    const poll = setInterval(() => {
+      try {
+        onProgress({ phase: "copy", done: Math.min(tmp.size ?? 0, manifest.file.bytes), total: manifest.file.bytes });
+      } catch {}
+    }, 300);
+    try {
+      await dbFile.copy(tmp);
+    } finally {
+      clearInterval(poll);
+    }
     const copyMs = Date.now() - tc;
     if (tmp.size !== manifest.file.bytes)
       throw new PackImportError(
@@ -213,14 +235,16 @@ export async function importPack(
       );
 
     const th = Date.now();
-    const digest = await sha256File(tmp, (done, total) =>
-      onProgress({ phase: "hash", done, total }),
-    );
-    const hashMs = Date.now() - th;
-    if (digest !== manifest.file.sha256)
-      throw new PackImportError(
-        "SHA-256 mismatch: the pack is corrupt or was modified",
+    if (opts.verifyHash) {
+      const digest = await sha256File(tmp, (done, total) =>
+        onProgress({ phase: "hash", done, total }),
       );
+      if (digest !== manifest.file.sha256)
+        throw new PackImportError(
+          "SHA-256 mismatch: the pack is corrupt or was modified",
+        );
+    }
+    const hashMs = Date.now() - th;
 
     onProgress({ phase: "check" });
     const tq = Date.now();
@@ -247,8 +271,15 @@ export async function importPack(
       }),
     );
     ptmp.move(currentFile());
-    const pack = getActivePack();
-    if (!pack) throw new PackImportError("activation failed verification");
+    let pack = getActivePack();
+    for (let i = 0; !pack && i < 8; i++) {
+      await new Promise((r) => setTimeout(r, 300));
+      pack = getActivePack();
+    }
+    if (!pack) {
+      const f = new File(verDir, "content.sqlite");
+      throw new PackImportError(`activation failed verification (file exists=${f.exists}, size=${f.size}, expected=${manifest.file.bytes}, pointer exists=${currentFile().exists})`);
+    }
     return {
       pack,
       timings: { copyMs, hashMs, checkMs, totalMs: Date.now() - t0 },
@@ -279,4 +310,57 @@ export function removeAllPacks(): void {
   const d = packsDir();
   if (d.exists) d.delete();
   ensurePacksDir();
+}
+
+// ---- Pack bundled inside the app (Android asset `pack/`) ----
+const bundledDir = () => new Directory(Paths.bundle, "pack");
+
+/** Manifest of the pack shipped inside the app, or null when this build has none. Throws if it exists but cannot be read. */
+export function getBundledManifest(): Manifest | null {
+  const f = new File(bundledDir(), "manifest.json");
+  return f.exists ? parseManifest(f.textSync()) : null;
+}
+
+/** Right after an install the system is busy optimising the app and asset reads can fail transiently, so retry before giving up. */
+async function readBundledManifest(): Promise<Manifest | null> {
+  let last: unknown = null;
+  for (let i = 0; i < 5; i++) {
+    try {
+      const m = getBundledManifest();
+      if (m) return m;
+      last = null;
+    } catch (e) {
+      last = e;
+    }
+    await new Promise((r) => setTimeout(r, 600));
+  }
+  if (last) throw last;
+  return null;
+}
+
+/** Install the bundled pack if needed (first launch or app update). Older versions of the same pack are removed afterwards; user.sqlite is never touched. */
+let bundledInstall: Promise<ActivePack | null> | null = null;
+export function ensureBundledPack(onProgress: (p: Progress) => void): Promise<ActivePack | null> {
+  // Single-flight: if the provider loads twice (remount, reload), both callers share one install.
+  // A second concurrent install would sweep the first one's temp file mid-copy.
+  bundledInstall ??= ensureBundledPackOnce(onProgress).finally(() => { bundledInstall = null; });
+  return bundledInstall;
+}
+async function ensureBundledPackOnce(onProgress: (p: Progress) => void): Promise<ActivePack | null> {
+  const active = getActivePack();
+  // With a usable pack that is already current there is nothing to wait for; only retry when the answer matters.
+  const bundled = active ? (() => { try { return getBundledManifest(); } catch { return null; } })() : await readBundledManifest();
+  if (!active && !bundled) throw new Error("the built-in dictionary was not found in this app build (assets/pack/manifest.json)");
+  if (!shouldInstallBundled(active, bundled)) return active;
+  const m = bundled!;
+  ensurePacksDir();
+  sweepTemp();
+  const { pack } = await installPack(m, new File(bundledDir(), "content.sqlite"), onProgress, { verifyHash: false }).catch((e) => {
+    throw new Error(`installing the built-in dictionary failed: ${String((e as any)?.message ?? e)}`);
+  });
+  try {
+    for (const item of new Directory(packsDir(), m.packId).list())
+      if (item instanceof Directory && item.name !== m.packVersion) item.delete();
+  } catch {}
+  return pack;
 }

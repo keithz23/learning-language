@@ -13,9 +13,9 @@ export default function SettingsScreen() {
   const { state, settings, updateSettings, removeDictionary } = useApp();
   if (!settings) return null;
   const confirmRemove = () =>
-    Alert.alert("Remove dictionary?", "The dictionary file is deleted from this phone. Your saved words and settings stay. You can import it again at any time.", [
+    Alert.alert("Reset dictionary?", "The installed dictionary is deleted and the built-in one is installed again (about a minute). Your saved words, decks, progress and settings are not touched.", [
       { text: "Cancel", style: "cancel" },
-      { text: "Remove", style: "destructive", onPress: () => void removeDictionary() },
+      { text: "Reset", style: "destructive", onPress: () => void removeDictionary() },
     ]);
   const pack = state.status === "ready" ? state.pack : null;
   return (
@@ -38,10 +38,10 @@ export default function SettingsScreen() {
             <Text style={s.muted}>Version {pack.packVersion} · {MiB(pack.bytes)}</Text>
           </>
         ) : (
-          <Text style={s.p}>No dictionary installed.</Text>
+          <Text style={s.p}>No dictionary installed. Reset to install the built-in one, or import a pack file.</Text>
         )}
-        <Button label={pack ? "Import a new version" : "Import dictionary"} onPress={() => router.push("/import")} kind={pack ? "plain" : "primary"} />
-        {pack ? <Button label="Remove dictionary" onPress={confirmRemove} kind="plain" /> : null}
+        <Button label="Import a pack file" onPress={() => router.push("/import")} kind="plain" />
+        <Button label="Reset to built-in dictionary" onPress={confirmRemove} kind="plain" />
       </View>
       <Text style={s.section}>About</Text>
       <Text style={s.muted}>Works fully offline. No account, no tracking, no network permission. Dictionary data: CC-CEDICT (CC BY-SA 4.0) and CEFR-J; see the Sources section of each word.</Text>
