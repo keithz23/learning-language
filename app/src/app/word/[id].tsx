@@ -1,41 +1,83 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ScrollView, Text, TextInput, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { Detail, getDetail } from "@/lib/contentDb";
-import { isSaved, removeWord, saveWord, listSaved } from "@/lib/userDb";
+import { removeWord, saveWord } from "@/lib/userDb";
+import {
+  DEFAULT_DECK,
+  deckIdsForWord,
+  ensureDefaultDeck,
+  getSavedByRef,
+  setDeckMembership,
+  setNote,
+  MAX_NOTE,
+} from "@/lib/decks";
+import { DeckSheet } from "@/components/DeckSheet";
 import { Button, Chip } from "@/lib/ui";
 import { useUi } from "@/lib/theme";
 
 export default function WordScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { state } = useApp();
-  const { s } = useUi();
+  const { c, s } = useUi();
   const [d, setD] = useState<Detail | null | undefined>(undefined);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<{ id: string } | null>(null);
+  const [note, setNoteText] = useState("");
+  const [sheet, setSheet] = useState(false);
+  const [deckCount, setDeckCount] = useState(0);
 
   useEffect(() => {
     if (state.status !== "ready") return;
     void (async () => {
       const det = await getDetail(state.content, String(id));
       setD(det);
-      if (det) setSaved(await isSaved(state.user, det.lang, det.id));
+      if (det) {
+        const row = await getSavedByRef(state.user, det.lang, det.id);
+        setSaved(row ? { id: row.id } : null);
+        setNoteText(row?.note ?? "");
+        noteRef.current = { text: row?.note ?? "", dirty: false };
+        if (row)
+          setDeckCount((await deckIdsForWord(state.user, row.id)).length);
+      }
     })();
   }, [id, state]);
 
   const toggle = useCallback(async () => {
     if (state.status !== "ready" || !d) return;
     if (saved) {
-      const row = (await listSaved(state.user)).find(
-        (r) => r.lang === d.lang && r.contentRef === d.id,
-      );
-      if (row) await removeWord(state.user, row.id);
-      setSaved(false);
+      await removeWord(state.user, saved.id); // memberships cascade
+      setSaved(null);
+      setNoteText("");
+      noteRef.current = { text: "", dirty: false };
+      setDeckCount(0);
     } else {
-      await saveWord(state.user, d, state.pack.packId);
-      setSaved(true);
+      const id = await saveWord(state.user, d, state.pack.packId);
+      await setDeckMembership(
+        state.user,
+        await ensureDefaultDeck(state.user, d.lang as "en" | "zh"),
+        id,
+        true,
+      );
+      setSaved({ id });
+      setDeckCount(1);
     }
   }, [state, d, saved]);
+  // Autosave: Android does not blur a field when the keyboard hides, so save shortly after typing stops,
+  // on blur, and when leaving the screen.
+  const noteRef = useRef({ text: "", dirty: false });
+  const flushNote = useCallback(async () => {
+    if (state.status !== "ready" || !saved || !noteRef.current.dirty) return;
+    noteRef.current.dirty = false;
+    await setNote(state.user, saved.id, noteRef.current.text);
+  }, [state, saved]);
+  const onNoteChange = (v: string) => { setNoteText(v); noteRef.current = { text: v, dirty: true }; };
+  useEffect(() => {
+    if (!noteRef.current.dirty) return;
+    const h = setTimeout(() => void flushNote(), 500);
+    return () => clearTimeout(h);
+  }, [note, flushNote]);
+  useEffect(() => () => { void flushNote(); }, [flushNote]);
 
   if (d === undefined)
     return (
@@ -103,11 +145,55 @@ export default function WordScreen() {
           ))}
         </View>
       ))}
+      {saved ? (
+        <>
+          <Text style={s.section}>My note</Text>
+          <TextInput
+            style={[
+              s.input,
+              { fontSize: 16, minHeight: 80, textAlignVertical: "top" },
+            ]}
+            value={note}
+            onChangeText={onNoteChange}
+            onBlur={flushNote}
+            placeholder={
+              d.senses.length
+                ? "Your own meaning or example"
+                : "Write the meaning in your own words"
+            }
+            placeholderTextColor={c.muted}
+            multiline
+            maxLength={MAX_NOTE}
+            accessibilityLabel="My note"
+          />
+          <Button
+            label={`Decks (${deckCount})`}
+            onPress={() => setSheet(true)}
+            kind="plain"
+          />
+        </>
+      ) : null}
       <Button
-        label={saved ? "Remove from saved words" : "Save word"}
+        label={
+          saved ? "Remove from saved words" : `Save word to ${DEFAULT_DECK}`
+        }
         onPress={toggle}
         kind={saved ? "plain" : "primary"}
       />
+      {saved && state.status === "ready" ? (
+        <DeckSheet
+          visible={sheet}
+          onClose={() => setSheet(false)}
+          db={state.user}
+          lang={d.lang as "en" | "zh"}
+          savedWordId={saved.id}
+          onChanged={() =>
+            void deckIdsForWord(state.user, saved.id).then((x) =>
+              setDeckCount(x.length),
+            )
+          }
+        />
+      ) : null}
       <Text style={s.section}>Sources</Text>
       {d.sources.map((x) => (
         <Text key={x.slug + x.version} style={s.muted}>

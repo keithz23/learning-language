@@ -102,6 +102,22 @@ S1 delivers: design tokens with light/dark/system theme (persisted), five-tab sh
 | CJK glyph forms on a phone with a non-zh-TW locale | NOT RUN (design risk 2 stays open) |
 | Onboarding resume after kill mid-step | NOT RUN (only the `onboarded` flag is persisted; the step restarts from 1) |
 
+## User-facing MVP, slice S2: library and decks (2026-12-18, emulator evidence)
+
+S2 delivers: decks (create, rename, delete with confirmation; default "Saved" deck, per language), save-to-deck sheet on the word screen, personal note per saved word (autosaved), Library with Words and Decks views, deck detail screen. User schema is now versioned: `data/schema/user_migrations/002_decks.sql` (deck, deck_word, `saved_word.note`) and `003_backfill_default_deck.sql` (words saved before decks join "Saved"); each migration runs in its own transaction, re-checks the version under the write lock, and data from a newer app version is refused untouched. APK: `dist/learning-language-s2-debugsigned.apk` (sha256 `aeba7a660832fc7f3b8db2d91d8a00cf0443c27b914ea0cd92b4754851b83679`, git-ignored, debug-signed, arm64).
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit`, `npm test` | PASS (38 tests: migration fresh/existing data/rollback/newer-version/stale-read/backfill, deck rules, FK behaviour, notes) |
+| Python `test_schema`, `test_user_data` (user.sql unchanged semantically except `setting`) | PASS |
+| Upgrade of a real v1 user DB on the emulator (v1 -> v2 -> v3 across two installs; saved word 你好 kept, joined "Saved") | PASS |
+| Create deck, add word via sheet (two decks, counts update), note typed | PASS |
+| Note persists after force-stop (autosave) | PASS after fix: the first build lost the note because Android does not blur a field when the keyboard hides |
+| Delete deck (confirm): words stay in Library | PASS |
+| Remove from saved: memberships cascade | PASS (unit test); NOT RUN on device |
+| Physical device, TalkBack, long deck names / many decks, 10k saved words | NOT RUN |
+| Library word search/filter by deck or status | NOT BUILT (deferred, see BACKLOG) |
+
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
 - 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.

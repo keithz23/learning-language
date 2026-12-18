@@ -1,6 +1,7 @@
 // user.sqlite: created from the shared schema, never replaced by content updates, never attached to content.
 import * as SQLite from "expo-sqlite";
 import { USER_SCHEMA_SQL } from "./userSchema";
+import { migrateUserDb } from "./migrate";
 import { uuid4 } from "./logic";
 import type { Detail } from "./contentDb";
 
@@ -11,6 +12,7 @@ export type SavedWord = {
   snapshot: Snapshot;
   status: string;
   createdAt: string;
+  note: string | null;
 };
 export type Snapshot = {
   lemma: string;
@@ -24,7 +26,9 @@ export async function openUserDb(): Promise<SQLite.SQLiteDatabase> {
   const db = await SQLite.openDatabaseAsync("user.sqlite", {
     useNewConnection: true,
   });
-  await db.execAsync(USER_SCHEMA_SQL); // idempotent: CREATE TABLE IF NOT EXISTS / INSERT OR IGNORE
+  await db.execAsync(USER_SCHEMA_SQL); // idempotent base (v1): CREATE TABLE IF NOT EXISTS / INSERT OR IGNORE
+  await migrateUserDb(db); // v1 -> latest, transactional
+  await db.execAsync("PRAGMA foreign_keys = ON");
   return db;
 }
 
@@ -46,19 +50,16 @@ export async function saveWord(
   db: SQLite.SQLiteDatabase,
   d: Detail,
   packId: string,
-): Promise<boolean> {
-  const r = await db.runAsync(
+): Promise<string> {
+  await db.runAsync(
     "INSERT OR IGNORE INTO saved_word(id, content_ref, language_code, snapshot_json, status, created_at_utc) VALUES (?,?,?,?,?,?)",
-    [
-      uuid4(),
-      d.id,
-      d.lang,
-      JSON.stringify(snapshotOf(d, packId)),
-      "new",
-      new Date().toISOString(),
-    ],
+    [uuid4(), d.id, d.lang, JSON.stringify(snapshotOf(d, packId)), "new", new Date().toISOString()],
   );
-  return r.changes > 0;
+  const row = await db.getFirstAsync<{ id: string }>(
+    "SELECT id FROM saved_word WHERE language_code = ? AND content_ref = ?",
+    [d.lang, d.id],
+  );
+  return row!.id;
 }
 
 export async function isSaved(
@@ -91,8 +92,9 @@ export async function listSaved(
     snapshot_json: string;
     status: string;
     created_at_utc: string;
+    note: string | null;
   }>(
-    "SELECT id, content_ref, language_code, snapshot_json, status, created_at_utc FROM saved_word ORDER BY created_at_utc DESC",
+    "SELECT id, content_ref, language_code, snapshot_json, status, created_at_utc, note FROM saved_word ORDER BY created_at_utc DESC",
   );
   return rows.map((r) => ({
     id: r.id,
@@ -101,6 +103,7 @@ export async function listSaved(
     snapshot: JSON.parse(r.snapshot_json),
     status: r.status,
     createdAt: r.created_at_utc,
+    note: r.note ?? null,
   }));
 }
 

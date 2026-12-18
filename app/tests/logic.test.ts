@@ -104,3 +104,15 @@ test("parseSettings: invalid, out-of-range or hostile values fall back to defaul
   assert.deepEqual(r, DEFAULT_SETTINGS);
   assert.equal(parseSettings({ dailyGoal: "20.5" }).dailyGoal, DEFAULT_SETTINGS.dailyGoal);
 });
+
+import { USER_MIGRATIONS } from "../src/lib/userMigrations.ts";
+import { readdirSync } from "node:fs";
+test("embedded migrations match data/schema/user_migrations", () => {
+  const dir = new URL("../../data/schema/user_migrations/", import.meta.url);
+  const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+  assert.equal(USER_MIGRATIONS.length, files.length);
+  files.forEach((f, i) => {
+    assert.equal(USER_MIGRATIONS[i].version, Number(f.slice(0, 3)));
+    assert.equal(USER_MIGRATIONS[i].sql, readFileSync(new URL(f, dir), "utf8"));
+  });
+});

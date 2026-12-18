@@ -57,3 +57,10 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Study and Read tabs are placeholders until S3 and S5.
 - Home shows no goal ring or streak until S4; the daily goal values are stored but unused until then.
 - Dev machine disk is tight (about 1.6 GiB free after build + emulator); `android/app/build/intermediates` was deleted to make room, so the next build is slower.
+
+## From S2 (library and decks)
+- S3 must decide what "Remove from saved" does to a word's cards: `card.saved_word_id` references `saved_word(id)` with no cascade, so deleting a saved word that has cards will fail under foreign keys. Proposed: delete the word's cards and review log in one transaction after confirmation, or block with a message.
+- Library has no search or filter (by deck, status or text) yet; fine for tens of words, needed for hundreds.
+- `reload()` opens a new user DB connection each time (existing since Phase 1) and never closes the old one.
+- Deck names are unique case-insensitively for ASCII only (SQLite NOCASE).
+- Gradle's dependency cache was wiped externally mid-session (3.9 GB to 0.8 GB), so the offline build failed until it was re-downloaded (authorised downloads). Free disk was 1-2 GiB during builds; the build watchdog threshold is 500 MB.

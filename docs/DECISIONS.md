@@ -75,3 +75,8 @@
 - Settings are key/value rows in `user.sqlite` table `setting` (additive; the existing user DB is never replaced). Invalid stored values fall back to defaults.
 - "Remove dictionary" deletes only the `packs/` directory; user data is untouched (verified: saved word survived remove and re-import).
 - Test-only deep link `learninglanguage://q/<text>` kept (shows a normal header).
+
+## S2 decisions
+- Saving a word always files it in the language's "Saved" deck; extra decks are opt-in via the sheet. Pre-existing saved words are backfilled into "Saved" by migration 003 (found in review: without it S3 would have skipped them).
+- Notes autosave 500 ms after typing stops, on blur and on leaving the screen. Max 500 characters; blank clears.
+- Deleting a deck never deletes words; "Saved" cannot be renamed or deleted from the UI.
