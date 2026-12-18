@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "academy-guide@anthropic-agent-skills": true,
+    "document-skills@anthropic-agent-skills": true,
+    "example-skills@anthropic-agent-skills": true,
+    "discernment-nudge@anthropic-agent-skills": true
+  }
+}

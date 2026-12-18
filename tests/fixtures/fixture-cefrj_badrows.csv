@@ -1,0 +1,7 @@
+headword,pos,CEFR,CoreInventory 1,CoreInventory 2,Threshold
+okword,noun,A1,,,
+shortrow,noun,A1
+longrow,noun,A1,,,,extra
+badlevel,noun,C1,,,
+lowercase,noun,a1,,,
+blankrow2,verb,B2,,,

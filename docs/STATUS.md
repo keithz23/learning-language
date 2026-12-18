@@ -1,0 +1,41 @@
+# Status
+
+**Phase 0 — Data Foundation: IMPLEMENTED and reviewed (per-task reviews, final whole-project review, one fix wave with scoped re-review). Awaiting your sign-off; Phase 1 not started.** Android/desktop apps, UI, Expo, TBCL, Tatoeba, Kaikki, FSRS: not started (out of scope). No git repository; nothing committed.
+
+## Evidence (2026-12-18, Mac, Python 3.14, stdlib only)
+
+| Check | Result | Command / evidence |
+|---|---|---|
+| Full test suite | PASS — 198 tests, 0 skipped, 104 s | `python3 -m unittest discover -s tests -t . -v` (includes real-data tests; raw/ present) |
+| Fixture pack build | PASS (exit 0) | `python3 -m etl.cli build --pack fixture` → `processed/phase0-fixture/20261218` |
+| Real-input pack build | PASS (exit 0, ~16 s) | `python3 -m etl.cli build --pack real` → `processed/phase0-real/20261218` |
+| `validate_pack` both packs | PASS | hashes, sizes, schema 2, integrity_check `ok`, foreign_key_check empty |
+| raw/ immutability | PASS | 7 files, SHA-256 identical before/after (suite + both builds) |
+| Rerun logical equality | PASS | fixture and real, tests `*_twice_logically_equal` |
+| IDs independent of release/gloss/level | PASS | `test_ids_independent_of_release_version_and_sha`, `test_ids_stable_when_gloss_changes` |
+| User data survives pack replacement | PASS (fixture packs) | `tests/test_user_data.py`: user.sqlite bytes+dump unchanged; removed ref → unavailable (snapshot kept); redirected ref → new id |
+| Tampered/traversal/symlink/unlisted-file/oversized pack rejected; same id+version with different content refused | PASS | `tests/test_pack_build.py`, `tests/test_activation.py`, adversarial review probes |
+| Failed activation keeps previous pack; rollback | PASS | `tests/test_activation.py` |
+| Android / device / airplane-mode | NOT RUN | no app exists (Phase 1) |
+| Hant/Hans and reading correctness on real data | PASS (spot checks) | 行 → 3 lexemes (hang2/heng2/xing2); 執著 → two entries, Hant+Hans forms; 0 lexemes without a Hant form; 0 locale `zh-Hant-TW` |
+| Vietnamese | none in real pack | 0 `vi` glosses real; fixture pack has 3 `[SYNTHETIC]` glosses (quality `synthetic`) |
+
+## Counts (real inputs; input = imported + rejected + collapsed)
+
+| Source | Input | Imported | Rejected | Collapsed |
+|---|---|---|---|---|
+| CEFR-J 1.5 (imported rows: A1 1164, A2 1411, B1 2446, B2 2778) | 7,799 | 7,799 | 0 | 0 |
+| Octanove C1/C2 1.0 (imported rows: C1 1064, C2 990) | 2,136 | 2,054 | 44 (43 differing-CEFR duplicates, 1 empty POS) | 38 |
+| CC-CEDICT 2026-12-17 (header entries 125,595) | 125,595 | 125,595 | 0 | 0 |
+
+Real pack tables (rebuilt after the final fix wave): lexeme 135,352 (zh 125,595; en 9,757), form 213,707, sense = gloss 199,606 (quality `source`), pronunciation 251,190, level_assignment 9,853, source_record 135,448, source_release 3; sentence/audio/grammar/redirect 0. Fixture pack: 196 KB, flagged `fixture=true`. 96 English lexemes carry two level rows, one per scale (CEFR-J + Octanove overlap); 0 lexemes have two levels on one scale; `March`/`march` are separate lexemes. Real pack 355,295,232 bytes. Staging reports: `staging/<slug>/<version>/{parsed,quarantine}.jsonl, report.json` (44 MB).
+
+## Limitations / blockers
+- Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
+- 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.
+- No Vietnamese glosses from real data (needs Kaikki-vi or user-owned data); no Taiwan-verified readings (needs TBCL/MOE terms check).
+- The invariant "one level per lexeme per scale" is asserted by a real-data test, not enforced by the loader (final re-review minor): a future CSV could violate it without failing the build.
+- Real pack is ~339 MiB vs the design's "tens of MB" estimate: Phase 1 needs an on-device size budget.
+- TBCL (XLSX needs a dependency decision), Tatoeba, Kaikki, audio, FTS5/segmentation tokenization: not started.
+- No git history; review evidence is in `.superpowers/sdd/phase0/` (git-ignored scratch).
+- Open decisions are listed in docs/DECISIONS.md. Phase 1 requires explicit approval.

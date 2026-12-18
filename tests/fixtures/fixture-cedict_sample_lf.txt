@@ -1,0 +1,15 @@
+# CC-CEDICT synthetic fixture
+#! version=1
+#! entries=10
+#! date=2026-01-01T00:00:00Z
+
+行 行 [hang2] /row/line/profession/
+行 行 [xing2] /to walk/to go/OK/
+學習 学习 [xue2 xi2] /to learn/to study/
+愛 爱 [ai4] /to love/CL:個|个[ge4]/
+綠 绿 [lu:4] /green/
+Á A [a1] /decomposed A with acute (not NFC)/
+字典 字典 [zi4 dian3] /dictionary [Taiwan pr. [zi4 dian3]]/note: see [also] x/
+壞行 坏行 [huai4 xing2] no slashes here
+空 空 [kong1] / /
+重複 重复 [chong2 fu4] /to repeat//repeat/

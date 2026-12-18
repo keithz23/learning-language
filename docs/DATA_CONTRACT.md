@@ -1,0 +1,61 @@
+# Canonical data contract v0.1 (candidate)
+
+## Purpose and boundaries
+One content model for English and Mandarin, Vietnamese glosses, and shared study features. Separate exercise generation from factual source data. This is not a claim the upstream corpora are complete or cross-linked.
+
+## Data layers
+1. raw/<source>/<release>/ : original files + source metadata and SHA-256; read-only; never tracked in git.
+2. staging/<source>/<release>/ : parsed records and validation/quarantine log; keep input line/row/source ID and raw key.
+3. normalized/ : canonical objects with source pointers. Build an identity map and explicit cross-source links; never overwrite conflicting records.
+4. processed/<pack-id>/<version>/ : immutable versioned SQLite DB, audio assets, manifest. Runtime needs no network.
+5. user.sqlite : personal vocabulary status, cards, review history and study data; separate from content.
+
+## Source registry and adapters
+For each actual release record exact URL, version or release date, retrieved date, input SHA-256, license/terms URL, attribution, allowed use, script/locale and record counts.
+- A candidate in SOURCES.json is not consent to download or import.
+- Inspect sample rows and headers, not guessed column positions. Validate actual license; audio can have separate rights.
+- CEFR-J: map word/POS/CEFR level from actual CSV; use CEFR scale and source wording. Not official TOEIC vocabulary.
+- TBCL: parse actual XLSX/ODS, preserve original TBCL level/sheet; do not map to CEFR automatically.
+- CC-CEDICT: parse traditional/simplified [numbered pinyin] /glosses/; do not conflate entries with differing readings or senses. Add both script forms.
+- Kaikki: stream JSONL; read sense/POS, tags, pronunciations, translations where present. Filter relevant languages; Vietnamese glosses may be absent. Respect licenses.
+- Tatoeba: join sentence ID and translation links; use reviewed/suitable sentences where possible. Validate audio licenses; do not assume every Mandarin recording is Taiwanese.
+- Common Voice, LibriSpeech: use supplied split/metadata/audio file path, transcript and source record IDs; verify files, licenses, and the relevant locale. Do not treat speech research corpora as graded course material.
+- User-owned/allowed Anki/CSV: import vocabulary and user notes; no fabricated official exam or proprietary textbook data. Preserve original source label.
+
+## Canonical rules
+- Use Unicode NFC for canonical text; retain original source text. Do not blanket-normalize NFKC or strip tone marks.
+- Use BCP47 locale tags: en/en-US/en-GB as supported, zh or zh-Hant when region unknown, zh-Hant-TW only when verified; use vi for Vietnamese. Record script separately: Latn, Hant, Hans.
+- English display preserves capitalization; separate search keys (Unicode casefold, trim, normalized punctuation where justified). Support inflections via explicit form mapping. Do not stem all words into a single lemma.
+- Mandarin display defaults to Traditional; store Simplified and regional variants as separate forms. Conversion via OpenCC is a derived form, never proof of Taiwan vocabulary or pronunciation. Keep original reading and source. Pinyin and Zhuyin are different pronunciation types. Numbered vs marked pinyin may have a derived searchable form.
+- POS normalized with mapping and original POS preserved in source record metadata. Unknown stays unknown. Do not invent a Vietnamese gloss, frequency, level, or audio.
+- Preserve separate senses, pronunciations, translations, usage/register, regional variants. Merge lexemes only after verified identity; uncertain matches quarantine/manual-review. Keep multiple definitions side by side.
+- Levels are source-specific (CEFR-J, TBCL, study deck labels). Maintain provenance and no fabricated mapping.
+- For all generated examples/translation, explicitly mark synthetic or unverified; do not label as authentic source material. Keep them out of curated default content until reviewed.
+
+## Identity and provenance
+- Stable source key: (source slug, source-assigned ID), or a deterministic normalized natural key with collision policy where no ID exists. Keys must not include mutable attributes/release version. Use persistent identity map for unstable sources; if no reliable key, mark for review rather than fuzzy-merge.
+- Source release key includes version/hash. Record source record key and original content/row locator. Use stable lexeme IDs (e.g. UUIDv5 of a persistent verified identity key); do not derive from gloss or mutable level.
+- Lexeme := language-neutral entity for a verified lexical identity within language/locale; homographs may have multiple IDs. Forms, senses, readings, translations, levels, sentences and links reference it.
+- Maintain stable ref redirects for deliberate merges/replacements. A missing ID in a newer pack is not grounds to delete a saved card; preserve its snapshot, mark unavailable, and reconcile explicitly.
+- Foreign keys cannot span SQLite databases; validate user content refs at runtime without deleting old review history.
+
+## Content pack contract
+Suggested pack directory:
+  manifest.json
+  content.sqlite
+  media/<sha256>.<extension>
+
+Manifest must declare formatVersion, schemaVersion, packId, packVersion, locales, fixture flag, source releases and artifact list of relative path + SHA-256 + size bytes. Preserve attribution inside DB and pack.
+Validate hashes, path containment, file sizes, supported schema, MIME/allowed extensions, SQLite integrity and foreign keys before activation. Treat input as untrusted: no SQL scripts executed from pack, no absolute/parent paths, symlink entries, archive traversal or oversized files. Copy into temporary staging; activate only after verification, rollback on error. Keep last known good pack if possible. Mark content DB read-only; user DB remains writable.
+
+## Data quality gate
+- Parse source encoding and header; count input, imported, rejected, duplicates, ambiguous, missing translations/audio, per locale and level.
+- Every imported factual row must have a source record. Report unresolved mapping and absent data; no made-up completion.
+- Same inputs/config yield logically identical canonical rows and stable IDs on rerun; sorted outputs; do not require byte-identical SQLite file when build timestamps/layout differ.
+- Assert foreign keys, uniqueness, non-empty required fields, valid language/script, audio path/hash. Test malformed row/quarantine and normalization edge cases (apostrophe, accents, polyphones, Hans/Hant, duplicate lemma).
+- Verify separate user DB survives pack replacement; card and review IDs persist. Test missing ref and redirected ref.
+- Use fixtures first, then small licensed real-data sample, then explicit full data build. Keep test packs out of production and UI label clearly.
+- FTS5 optional depending on platform support. Index lookup keys and implement tested fallback query path. Chinese tokenizer must work with words/longest matches; no assumption spaces delimit words.
+
+## Suggested implementation boundary
+ETL Python on Mac builds portable pack. Android only validates/reads pack; use pure TS shared logic and platform-specific filesystem/SQLite adapters. Avoid runtime bulk import. Start with manual offline file transfer. User export/import and any later sync must keep stable IDs and reconcile conflicts; do not copy a live SQLite DB without safe backup/checkpoint.

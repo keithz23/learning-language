@@ -1,0 +1,13 @@
+raw/
+staging/
+processed/
+__pycache__/
+.superpowers/
+.DS_Store
+*.sqlite
+*.sqlite-journal
+*.db
+user.sqlite*
+.claude/settings.local.json
+.venv/
+.env

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "note": "Candidate catalog; verify actual version, license, checksum, schema, and permission before importing. No datasets downloaded by this kit.",
+  "sources": [
+    {
+      "id": "cefr-j",
+      "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
+      "format": "CSV",
+      "locale": "en",
+      "license_note": "Source terms require attribution; C1/C2 supplement has separate CC BY-SA terms."
+    },
+    {
+      "id": "tbcl",
+      "url": "https://coct.naer.edu.tw/page.jsp?ID=41",
+      "format": "XLSX/ODS",
+      "locale": "zh-Hant-TW",
+      "license_note": "Published vocabulary/grammar lists CC BY; verify exact release."
+    },
+    {
+      "id": "cc-cedict",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+      "format": "TXT/GZIP",
+      "locale": "zh",
+      "license_note": "CC BY-SA 4.0; traditional and simplified with English glosses."
+    },
+    {
+      "id": "kaikki-vi",
+      "url": "https://kaikki.org/viwiktionary/rawdata.html",
+      "format": "JSONL/GZIP",
+      "locale": "multi",
+      "license_note": "Wiktionary-derived data; verify attribution, CC BY-SA/GFDL terms."
+    },
+    {
+      "id": "tatoeba",
+      "url": "https://tatoeba.org/en/downloads",
+      "format": "TSV/archive/audio",
+      "locale": "multi",
+      "license_note": "Text CC BY 2.0 FR or CC0 by record; audio license per recording."
+    },
+    {
+      "id": "common-voice",
+      "url": "https://commonvoice.mozilla.org/en/datasets",
+      "format": "TSV/MP3",
+      "locale": "zh-TW,en",
+      "license_note": "Check selected release and access terms; corpus not automatically graded."
+    },
+    {
+      "id": "librispeech",
+      "url": "https://openslr.org/12/",
+      "format": "TXT/FLAC/archive",
+      "locale": "en",
+      "license_note": "CC BY 4.0; read audiobook speech."
+    },
+    {
+      "id": "moedict",
+      "url": "https://www.moedict.tw/",
+      "format": "verify",
+      "locale": "zh-Hant-TW",
+      "license_note": "MOE dictionary content generally CC BY-ND 3.0 TW; verify dataset-specific terms, do not rewrite restricted definitions."
+    },
+    {
+      "id": "personal-anki",
+      "url": null,
+      "format": "CSV/TSV exported by user",
+      "locale": "multi",
+      "license_note": "Only authorized personal material; no public redistribution by default."
+    }
+  ]
+}

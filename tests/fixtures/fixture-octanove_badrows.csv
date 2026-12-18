@@ -1,0 +1,6 @@
+headword,pos,CEFR,notes
+okword,noun,C2,
+shortrow,noun,C1
+longrow,noun,C1,note,extra
+badlevel,noun,B2,
+nolevel,noun,,
