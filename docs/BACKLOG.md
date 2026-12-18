@@ -40,3 +40,14 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 
 ## Evidence still NOT RUN
 - Android device/emulator behaviour, airplane mode, import interruption, cold-cache lookup timings (Phase 1).
+
+## Phase 1 app (found during implementation)
+- **Import verification takes ≈ 2 min on an emulator** (JS SHA-256). Options: native hash (an `md5`/chunk-hash field in the manifest plus `File.info({md5:true})`, or a small Expo module), or accept size + header + `quick_check` as the on-device trust level. Measure on a real phone first.
+- Import needs ≈ 1.15 × pack size free space, plus the picked file's own copy; no resumable copy.
+- Content DB is writable-capable (`query_only` only); no OS-level read-only flag in `expo-sqlite`.
+- English CEFR-J entries have levels but no glosses; the result list shows no preview for them (data limitation, not a bug).
+- Search is exact-only (see Dictionary/search above); no search history, no clear-search button, no accessibility audit (TalkBack NOT RUN), no dark-mode styling, no Chinese font/locale tuning.
+- Saved words store a display snapshot; a "moved/not in current pack" chip is shown but there is no UI to re-link or export.
+- The `q/[term]` deep-link route exists for testing; consider restricting it to debug builds.
+- Android tooling: `Medium_Phone` AVD is broken on this machine (no .ini/config); `ClaudeTest` AVD (2 GiB data) was created. A fresh clone needs ≈ 10 GB free disk to build.
+- Test automation uses `adb` + `uiautomator` scripts kept outside the repo; consider an Maestro/Detox flow if UI tests are wanted.

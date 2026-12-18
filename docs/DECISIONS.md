@@ -58,3 +58,14 @@
 - **What pack validation does not protect against (any profile):** the manifest is self-attesting (sha256, no signature): anyone who edits rows and recomputes the hash passes, including duplicate child rows under new ids (the dropped UNIQUE guards are not enforced in a device pack; primary keys still hold) and forged `derivedFrom`/`fixture` claims. In scope per DATA_CONTRACT (hash, path, integrity and FK checks only). Runtime code must not assume child rows are unique; `resolve_ref` relies only on lexeme primary keys and `content_redirect.old_id`.
 - The pack does not store a list of omitted fields; the `profile: "device"` label plus this entry and the design spec are the documentation.
 - **VACUUM (user-approved 2026-12-18):** last file-changing step of `derive_db` (after ANALYZE, stat4 drop, commit, DETACH); integrity and FK checks run on the vacuumed file. Costs ≈2 s and scratch space of roughly 2–3× the pack size in the temp directory (SQLite temp file + journal; a full disk raises `sqlite3.Error` → `PackError`, covered only by a mocked test). Pack bytes embed the writer's SQLite version, so byte-identity holds per SQLite build, not across builds.
+
+## Phase 1 decisions (2026-12-18, user-approved design; calls marked "mine" were made during implementation)
+- Pack reaches the device by **user import** (file picker, two files), never bundled, never downloaded.
+- **Verification = size + full SHA-256 + `quick_check` + `schema_meta`/manifest cross-check.** SHA-256 runs in JS (`@noble/hashes`, 4 MiB chunks, progress shown) because Expo has no native streaming SHA-256: 123 s on an emulator, probably slower on phones. Kept because it is the strongest check and import is one-time (mine). Faster options are in BACKLOG.
+- Only **device-profile, non-fixture** packs are importable (mine). Same id+version with different content is refused (as in Phase 0).
+- `expo-sqlite` has no read-only open flag, so the content DB is opened with `PRAGMA query_only = ON` (mine).
+- **No Android permissions** (blocked in `app.json`) to enforce local-only at the OS level (mine); consequence: no future network feature without an explicit change.
+- Lookup is exact only: headword (English lower-cased key), form (Simplified/variant), numbered pinyin (spaced or not, with case variants). Results cap at 50. Duplicate-looking Chinese entries (e.g. two 蘋果 with different pinyin case) are shown as stored: they are distinct lexemes by the Phase 0 identity rule.
+- Release APK is **debug-signed** and arm64-only for local install; Play-store signing/packaging is out of scope.
+- `learninglanguage://q/<text>` deep link pre-fills search (used for emulator tests because adb cannot type Chinese; mine).
+- `android/` is generated (CNG) and git-ignored; `app.json` is the source of truth.

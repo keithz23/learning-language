@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  parseManifest,
+  parseQuery,
+  isSafeName,
+  uuid4,
+  PackImportError,
+} from "../src/lib/logic.ts";
+
+const good = {
+  formatVersion: 1,
+  packId: "phase0-real-device",
+  packVersion: "20261218",
+  profile: "device",
+  fixture: false,
+  schemaVersion: 2,
+  artifacts: [
+    { path: "content.sqlite", bytes: 278908928, sha256: "a".repeat(64) },
+  ],
+};
+
+test("manifest accepts a device pack", () => {
+  const m = parseManifest(JSON.stringify(good));
+  assert.equal(m.packId, "phase0-real-device");
+  assert.equal(m.file.bytes, 278908928);
+});
+
+for (const [name, patch] of Object.entries({
+  fixture: { fixture: true },
+  full: { profile: undefined },
+  traversal: { packId: "../x" },
+  slash: { packVersion: "a/b" },
+  badhash: { artifacts: [{ path: "content.sqlite", bytes: 1, sha256: "xyz" }] },
+  other: {
+    artifacts: [{ path: "other.sqlite", bytes: 1, sha256: "a".repeat(64) }],
+  },
+  two: { artifacts: [good.artifacts[0], good.artifacts[0]] },
+  zero: {
+    artifacts: [{ path: "content.sqlite", bytes: 0, sha256: "a".repeat(64) }],
+  },
+  version: { formatVersion: 2 },
+})) {
+  test(`manifest rejects ${name}`, () => {
+    assert.throws(
+      () => parseManifest(JSON.stringify({ ...good, ...patch })),
+      PackImportError,
+    );
+  });
+}
+test("manifest rejects non-JSON", () =>
+  assert.throws(() => parseManifest("{"), PackImportError));
+
+test("safe names", () => {
+  for (const s of ["a", "phase0-real-device", "20261218", "a.b_c"])
+    assert.ok(isSafeName(s), s);
+  for (const s of ["", ".hidden", "../x", "a/b", "a b", "a..b", 7, null])
+    assert.ok(!isSafeName(s as any), String(s));
+});
+
+test("query: NFC, trim, case key", () => {
+  assert.equal(parseQuery("  Apple ").key, "apple");
+  assert.equal(parseQuery("e\u0301").raw, "\u00e9");
+  assert.equal(parseQuery("蘋果").key, "蘋果");
+  assert.deepEqual(parseQuery("蘋果").pinyinCandidates, []);
+  assert.deepEqual(parseQuery("apple").pinyinCandidates, []);
+});
+
+test("query: numbered pinyin candidates", () => {
+  const c = parseQuery("ping2guo3").pinyinCandidates;
+  assert.ok(c.includes("ping2 guo3") && c.includes("Ping2 guo3"));
+  assert.ok(parseQuery("Ping2 guo3").pinyinCandidates.includes("Ping2 guo3"));
+});
+
+test("uuid4 shape", () =>
+  assert.match(
+    uuid4(),
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+  ));
+
+import { readFileSync } from "node:fs";
+import { USER_SCHEMA_SQL } from "../src/lib/userSchema.ts";
+test("embedded user schema matches data/schema/user.sql", () => {
+  assert.equal(
+    USER_SCHEMA_SQL,
+    readFileSync(
+      new URL("../../data/schema/user.sql", import.meta.url),
+      "utf8",
+    ),
+  );
+});

@@ -1,6 +1,6 @@
 # Status
 
-**Phase 0 — Data Foundation: APPROVED by the user and committed (`ad7bb7b`). Phase 0.1 (device profile) below is implemented, uncommitted; Phase 1 design not approved, nothing implemented.** Android/desktop apps, UI, Expo, TBCL, Tatoeba, Kaikki, FSRS: not started (out of scope). 
+**Phase 0 (data foundation, `ad7bb7b`) and Phase 0.1 (device profile, `d7890e3`) are approved and committed. Phase 1 (Android offline MVP, design approved 2026-12-18) is implemented and verified on an emulator; see the Phase 1 section.** Desktop app, TBCL, Tatoeba, Kaikki, FSRS: not started (out of scope). 
 
 ## Evidence (2026-12-18, Mac, Python 3.14, stdlib only)
 
@@ -16,7 +16,7 @@
 | User data survives pack replacement | PASS (fixture packs) | `tests/test_user_data.py`: user.sqlite bytes+dump unchanged; removed ref → unavailable (snapshot kept); redirected ref → new id |
 | Tampered/traversal/symlink/unlisted-file/oversized pack rejected; same id+version with different content refused | PASS | `tests/test_pack_build.py`, `tests/test_activation.py`, adversarial review probes |
 | Failed activation keeps previous pack; rollback | PASS | `tests/test_activation.py` |
-| Android / device / airplane-mode | NOT RUN | no app exists (Phase 1) |
+| Android / device / airplane-mode | see Phase 1 section | emulator only |
 | Hant/Hans and reading correctness on real data | PASS (spot checks) | 行 → 3 lexemes (hang2/heng2/xing2); 執著 → two entries, Hant+Hans forms; 0 lexemes without a Hant form; 0 locale `zh-Hant-TW` |
 | Vietnamese | none in real pack | 0 `vi` glosses real; fixture pack has 3 `[SYNTHETIC]` glosses (quality `synthetic`) |
 
@@ -57,6 +57,30 @@ Lookup latency, Mac, warm cache, fresh read-only connection per query (evidence:
 | headword, form, forms/glosses/pronunciations/levels of a lexeme | 0.064–0.070 ms | 0.076–0.077 ms |
 
 Every query class is within the gate (device p95 ≤ max(1.25 × full p95, 1 ms)) and no plan scans a table. Fresh-connection open cost 0.113 → 0.134 ms (n=300; pinyin n=50). The final review found that `ANALYZE` on this SQLite (STAT4 build) also creates `sqlite_stat4`, which made fresh connections ~0.18 ms slower and made pack contents depend on the build machine; the derive now drops `sqlite_stat4` and keeps `sqlite_stat1` (19 rows). The derive then runs `VACUUM` (about 2 s) so the file has no free pages and does not depend on whether the build machine's SQLite has STAT4 (same-SQLite-build derives are byte-identical; the file header records the SQLite version, so hashes can differ across SQLite builds). Cache was warm; cold-start and Android numbers are NOT RUN.
+
+## Phase 1 — Android offline MVP (2026-12-18, emulator evidence)
+
+App: `app/` (Expo SDK 56, TypeScript, Expo Router, `expo-sqlite`, `expo-file-system`). Design: `docs/superpowers/specs/2026-12-18-phase1-android-mvp-design.md`. Deliverable: `dist/learning-language-debugsigned.apk` (41,343,135 B, sha256 `97c4a5576787bf099bd5c7f1c7a07cb970b7e144395372e7192274d18dc62d47`, arm64-v8a only, debug-signed for local install; git-ignored). The APK declares **no Android permissions** (INTERNET, storage, overlay, vibrate, local-network are blocked in `app.json`).
+
+| Check | Result | Evidence |
+|---|---|---|
+| `npm run typecheck`, `npm test` (app) | PASS: 23 tests (incl. 6 real-pack lookup tests via `node:sqlite`; skip with NOT RUN if the pack is absent) | run locally |
+| Release build (`gradlew assembleRelease`, arm64) | PASS | APK above |
+| Import of the real device pack on the emulator | PASS: copy 2.7–3.4 s, SHA-256 (pure JS) **123 s**, `quick_check`+meta 1.1–2.6 s, total ≈ 130 s | picker with both files; progress UI |
+| Interrupted import (app killed at ~20% of verification) | PASS: leftover 266 MiB temp file removed at next start, app shows "pack needed", nothing activated | `df /data` 1.99 → 2.26 → 1.99 GB |
+| English lookup `apple`, `Apple` | PASS: 1 headword hit, noun, CEFR level + source in detail | screenshots/UI dump |
+| Traditional `蘋果`; Simplified `苹果`; `你好` | PASS: 2 / 2 (matched via form) / 1 hits; Simplified shown on detail | deep link `learninglanguage://q/<text>` |
+| Numbered pinyin `ping2 guo3` | PASS: 3 hits (matched pinyin) | typed in the search box |
+| Warm query time | ≈ 25 ms (UI-measured, includes JS and bridge); first query after start 200–800 ms | emulator, arm64 on Apple silicon |
+| Airplane mode | PASS: lookups and saved words work; `ping` unreachable | `cmd connectivity airplane-mode` |
+| Save word; restart; reinstall over the app | PASS: saved word and imported pack persist (`user.sqlite` in app storage) | force-stop / `install -r` |
+| Content and user databases separate | PASS by design (two files, never attached; `PRAGMA query_only` on content) | code |
+| Physical Android device | NOT RUN | emulator only |
+| Pack version swap keeping saved words; old pack stays active when a *second* import fails | NOT RUN (only one pack version exists); redirect resolution is unit-tested | `tests/contentdb.test.ts` |
+| Chinese typing with a real IME | NOT RUN (the emulator has no Chinese keyboard; text injected through the deep link) | — |
+| Cold-cache timings, low-storage UI, TalkBack | NOT RUN | — |
+
+Environment notes: the machine's existing `Medium_Phone` AVD had no definition files, so a new AVD `ClaudeTest` (API 37, arm64, Google Play image) was created by hand. The disk was nearly full during the build (≈ 9 GB needed); with your approval `npm cache clean --force` freed ≈ 8 GB.
 
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.

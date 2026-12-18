@@ -11,3 +11,4 @@ user.sqlite*
 .claude/settings.local.json
 .venv/
 .env
+dist/
