@@ -1,48 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { File } from "expo-file-system";
-import { useApp } from "@/lib/AppContext";
-import { importPack, ImportTimings, Progress } from "@/lib/packs";
-import { Button, s } from "@/lib/ui";
+import { useUi } from "@/lib/theme";
+import { Button } from "@/lib/ui";
+import { useImport } from "@/lib/useImport";
 
 export default function ImportScreen() {
-  const { reload } = useApp();
+  const { s } = useUi();
   const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState<Progress | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<ImportTimings | null>(null);
-
-  async function pick() {
-    setError(null);
-    setDone(null);
-    try {
-      const r = await File.pickFileAsync({ multipleFiles: true, mimeTypes: ['*/*'] });
-      if (r.canceled) return;
-      setBusy(true);
-      const res = await importPack(r.result, setProgress);
-      setDone(res.timings);
-      await reload();
-    } catch (e: any) {
-      setError(String(e?.message ?? e));
-    } finally {
-      setBusy(false);
-      setProgress(null);
-    }
-  }
-
-  const label = progress
-    ? progress.phase === "hash" && progress.total
-      ? `Verifying… ${Math.round(((progress.done ?? 0) / progress.total) * 100)}%`
-      : {
-          copy: "Copying…",
-          hash: "Verifying…",
-          check: "Checking database…",
-          activate: "Activating…",
-        }[progress.phase]
-    : null;
-
+  const { busy, label, error, done, pick } = useImport();
   return (
     <ScrollView style={s.screen} contentContainerStyle={{ paddingBottom: 40 }}>
       <Text style={s.p}>
@@ -79,7 +45,7 @@ export default function ImportScreen() {
             copy {done.copyMs} ms · verify {done.hashMs} ms · check{" "}
             {done.checkMs} ms · total {done.totalMs} ms
           </Text>
-          <Button label="Start searching" onPress={() => router.replace("/")} />
+          <Button label="Done" onPress={() => router.back()} />
         </View>
       ) : null}
     </ScrollView>

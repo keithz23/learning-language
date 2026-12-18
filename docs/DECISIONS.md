@@ -69,3 +69,9 @@
 - Release APK is **debug-signed** and arm64-only for local install; Play-store signing/packaging is out of scope.
 - `learninglanguage://q/<text>` deep link pre-fills search (used for emulator tests because adb cannot type Chinese; mine).
 - `android/` is generated (CNG) and git-ignored; `app.json` is the source of truth.
+
+## User-facing MVP decisions (2026-12-18, approved design)
+- D1=A: English study ships with word + CEFR level + POS and a user-written note as the answer (the pack has no English definitions); a separate, separately approved data task may add definitions later. D2: `ts-fsrs` for scheduling. D3: reader texts are user-supplied only.
+- Settings are key/value rows in `user.sqlite` table `setting` (additive; the existing user DB is never replaced). Invalid stored values fall back to defaults.
+- "Remove dictionary" deletes only the `packs/` directory; user data is untouched (verified: saved word survived remove and re-import).
+- Test-only deep link `learninglanguage://q/<text>` kept (shows a normal header).

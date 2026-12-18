@@ -93,3 +93,38 @@ export const uuid4 = (rand: () => number = Math.random): string =>
   });
 
 export const MAX_REDIRECT_HOPS = 10;
+
+// ---- app settings (stored as key/value text in user.sqlite `setting`) ----
+export type ThemePref = "system" | "light" | "dark";
+export type Mode = "en" | "zh";
+export type Settings = {
+  theme: ThemePref;
+  mode: Mode;
+  dailyGoal: number; // reviews per day
+  newPerDay: number; // new cards per day
+  onboarded: boolean;
+};
+export const DEFAULT_SETTINGS: Settings = {
+  theme: "system",
+  mode: "zh",
+  dailyGoal: 20,
+  newPerDay: 5,
+  onboarded: false,
+};
+const clampInt = (v: string | undefined, lo: number, hi: number, d: number) => {
+  const n = Number(v);
+  return v !== undefined && Number.isInteger(n) && n >= lo && n <= hi ? n : d;
+};
+/** Tolerant parse: unknown or invalid stored values fall back to defaults. */
+export function parseSettings(kv: Record<string, string>): Settings {
+  const D = DEFAULT_SETTINGS;
+  return {
+    theme: (["system", "light", "dark"] as const).includes(kv.theme as ThemePref) ? (kv.theme as ThemePref) : D.theme,
+    mode: kv.mode === "en" || kv.mode === "zh" ? kv.mode : D.mode,
+    dailyGoal: clampInt(kv.dailyGoal, 5, 200, D.dailyGoal),
+    newPerDay: clampInt(kv.newPerDay, 0, 50, D.newPerDay),
+    onboarded: kv.onboarded === "1",
+  };
+}
+export const serializeSetting = (v: string | number | boolean): string =>
+  typeof v === "boolean" ? (v ? "1" : "0") : String(v);

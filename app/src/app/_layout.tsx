@@ -1,19 +1,34 @@
 import { Stack } from "expo-router";
-import { AppProvider } from "@/lib/AppContext";
+import { ActivityIndicator, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { AppProvider, useApp } from "@/lib/AppContext";
+import { ThemeProvider, useUi } from "@/lib/theme";
 
+function Shell() {
+  const { settings } = useApp();
+  const { c, dark } = useUi();
+  if (!settings)
+    return <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: "center" }}><ActivityIndicator color={c.primary} /></View>;
+  return (
+    <>
+      <StatusBar style={dark ? "light" : "dark"} />
+      <Stack screenOptions={{ headerStyle: { backgroundColor: c.bg }, headerTintColor: c.text, headerShadowVisible: false, contentStyle: { backgroundColor: c.bg } }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+        <Stack.Screen name="settings" options={{ title: "Settings" }} />
+        <Stack.Screen name="import" options={{ title: "Import dictionary" }} />
+        <Stack.Screen name="word/[id]" options={{ title: "Word" }} />
+        <Stack.Screen name="q/[term]" options={{ title: "Search" }} />
+      </Stack>
+    </>
+  );
+}
 export default function Layout() {
   return (
     <AppProvider>
-      <Stack>
-        <Stack.Screen name="index" options={{ title: "Dictionary" }} />
-        <Stack.Screen
-          name="import"
-          options={{ title: "Import dictionary pack" }}
-        />
-        <Stack.Screen name="saved" options={{ title: "Saved words" }} />
-        <Stack.Screen name="word/[id]" options={{ title: "Word" }} />
-        <Stack.Screen name="q/[term]" options={{ headerShown: false }} />
-      </Stack>
+      <ThemeProvider>
+        <Shell />
+      </ThemeProvider>
     </AppProvider>
   );
 }

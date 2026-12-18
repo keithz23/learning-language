@@ -51,3 +51,9 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - The `q/[term]` deep-link route exists for testing; consider restricting it to debug builds.
 - Android tooling: `Medium_Phone` AVD is broken on this machine (no .ini/config); `ClaudeTest` AVD (2 GiB data) was created. A fresh clone needs ≈ 10 GB free disk to build.
 - Test automation uses `adb` + `uiautomator` scripts kept outside the repo; consider an Maestro/Detox flow if UI tests are wanted.
+
+## From S1 (shell)
+- Onboarding does not resume at the step it was killed on (only the finished flag persists).
+- Study and Read tabs are placeholders until S3 and S5.
+- Home shows no goal ring or streak until S4; the daily goal values are stored but unused until then.
+- Dev machine disk is tight (about 1.6 GiB free after build + emulator); `android/app/build/intermediates` was deleted to make room, so the next build is slower.

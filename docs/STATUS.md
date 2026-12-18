@@ -82,6 +82,26 @@ App: `app/` (Expo SDK 56, TypeScript, Expo Router, `expo-sqlite`, `expo-file-sys
 
 Environment notes: the machine's existing `Medium_Phone` AVD had no definition files, so a new AVD `ClaudeTest` (API 37, arm64, Google Play image) was created by hand. The disk was nearly full during the build (≈ 9 GB needed); with your approval `npm cache clean --force` freed ≈ 8 GB.
 
+## User-facing MVP, slice S1: shell (2026-12-18, emulator evidence)
+
+Design: `docs/superpowers/specs/2026-12-18-user-facing-mvp-design.md` (approved; D1=A, D2=ts-fsrs, D3=user-supplied texts). S1 APK: `dist/learning-language-s1-debugsigned.apk` (sha256 `7f9cf69731e3191731c426cecda35fd41bdfa73c63f3c14eb439e3b6e1450b69`, git-ignored, debug-signed, arm64). Slice order: S1 shell, S2 library/decks, S3 study (FSRS), S4 home goals, S5 reader, S6 polish/APK.
+
+S1 delivers: design tokens with light/dark/system theme (persisted), five-tab shell (Home, Search, Study, Read, Library; Study and Read are honest placeholders until S3/S5), English / 繁體中文 mode (persisted, filters Library and orders Search), first-launch onboarding (welcome, language and goal, dictionary setup with skip), Settings (theme, daily goal, dictionary data with import-new-version and remove-with-confirmation), `setting` table added to the user schema (additive, `CREATE TABLE IF NOT EXISTS`). New dependencies: `@expo/vector-icons` (icons, bundled fonts), `ts-fsrs` (installed for S3, not yet used).
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit`, `npm test` | PASS (26 tests; 3 new settings tests: defaults, round-trip, hostile values) |
+| Release build (arm64) | PASS |
+| Onboarding on emulator (3 steps; pack already active shows "Dictionary ready"; finish goes to Home) | PASS |
+| Onboarded flag, theme persist across force-stop | PASS (restart opens Home; dark theme kept) |
+| Light and dark rendering of Home, Settings, Search results | PASS (screenshots viewed); 蘋果 rendered with Traditional glyph forms on the emulator (en-US locale) |
+| Deep link `learninglanguage://q/<text>` still searches | PASS |
+| Settings: remove dictionary (confirm dialog, then "No dictionary installed") | PASS |
+| Re-import after removal; saved word 你好 still in Library afterwards | PASS (copy 2.9 s, verify 113 s, check 1.3 s, total 119 s) |
+| Physical device, TalkBack, system dark-mode switch, font scaling | NOT RUN |
+| CJK glyph forms on a phone with a non-zh-TW locale | NOT RUN (design risk 2 stays open) |
+| Onboarding resume after kill mid-step | NOT RUN (only the `onboarded` flag is persisted; the step restarts from 1) |
+
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
 - 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.

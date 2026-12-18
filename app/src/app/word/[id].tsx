@@ -4,11 +4,13 @@ import { useLocalSearchParams } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { Detail, getDetail } from "@/lib/contentDb";
 import { isSaved, removeWord, saveWord, listSaved } from "@/lib/userDb";
-import { Button, Chip, s } from "@/lib/ui";
+import { Button, Chip } from "@/lib/ui";
+import { useUi } from "@/lib/theme";
 
 export default function WordScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { state } = useApp();
+  const { s } = useUi();
   const [d, setD] = useState<Detail | null | undefined>(undefined);
   const [saved, setSaved] = useState(false);
 

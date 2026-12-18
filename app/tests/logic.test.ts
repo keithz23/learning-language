@@ -89,3 +89,18 @@ test("embedded user schema matches data/schema/user.sql", () => {
     ),
   );
 });
+
+import { DEFAULT_SETTINGS, parseSettings, serializeSetting } from "../src/lib/logic.ts";
+test("parseSettings: empty store gives defaults, not onboarded", () => {
+  assert.deepEqual(parseSettings({}), DEFAULT_SETTINGS);
+  assert.equal(DEFAULT_SETTINGS.onboarded, false);
+});
+test("parseSettings: valid values round-trip through serializeSetting", () => {
+  const kv = { theme: "dark", mode: "en", dailyGoal: serializeSetting(40), newPerDay: serializeSetting(0), onboarded: serializeSetting(true) };
+  assert.deepEqual(parseSettings(kv), { theme: "dark", mode: "en", dailyGoal: 40, newPerDay: 0, onboarded: true });
+});
+test("parseSettings: invalid, out-of-range or hostile values fall back to defaults", () => {
+  const r = parseSettings({ theme: "neon", mode: "fr", dailyGoal: "-3", newPerDay: "1e9", onboarded: "yes" });
+  assert.deepEqual(r, DEFAULT_SETTINGS);
+  assert.equal(parseSettings({ dailyGoal: "20.5" }).dailyGoal, DEFAULT_SETTINGS.dailyGoal);
+});

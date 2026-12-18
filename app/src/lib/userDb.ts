@@ -103,3 +103,23 @@ export async function listSaved(
     createdAt: r.created_at_utc,
   }));
 }
+
+import { parseSettings, serializeSetting, Settings } from "./logic";
+export async function loadSettings(
+  db: SQLite.SQLiteDatabase,
+): Promise<Settings> {
+  const rows = await db.getAllAsync<{ key: string; value: string }>(
+    "SELECT key, value FROM setting",
+  );
+  return parseSettings(Object.fromEntries(rows.map((r) => [r.key, r.value])));
+}
+export async function saveSettings(
+  db: SQLite.SQLiteDatabase,
+  patch: Partial<Settings>,
+): Promise<void> {
+  for (const [k, v] of Object.entries(patch))
+    await db.runAsync(
+      "INSERT INTO setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+      [k, serializeSetting(v as any)],
+    );
+}

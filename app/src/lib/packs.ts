@@ -273,3 +273,10 @@ export async function importPack(
     throw e;
   }
 }
+
+/** Delete every imported pack (user data lives in user.sqlite and is untouched). Caller must close the content DB first. */
+export function removeAllPacks(): void {
+  const d = packsDir();
+  if (d.exists) d.delete();
+  ensurePacksDir();
+}

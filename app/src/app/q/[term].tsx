@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { SearchScreen } from '../index';
+import { SearchScreen } from "../(tabs)/search";
 
 /** Deep link learninglanguage://q/<text> opens the dictionary with the search box pre-filled (also used by emulator tests). */
 export default function Prefill() {

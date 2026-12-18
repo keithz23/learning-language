@@ -25,4 +25,5 @@ CREATE TABLE IF NOT EXISTS study_session(
   id TEXT PRIMARY KEY, language_code TEXT NOT NULL CHECK(language_code IN ('en','zh')),
   activity TEXT NOT NULL, started_at_utc TEXT NOT NULL, duration_seconds INTEGER CHECK(duration_seconds>=0)
 );
+CREATE TABLE IF NOT EXISTS setting(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 COMMIT;
