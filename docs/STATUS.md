@@ -135,6 +135,17 @@ S3 delivers: one flashcard per saved word that is in a deck (created automatical
 | Review of 100+ cards, TalkBack, physical device | NOT RUN |
 | English cards without a note show a "no meaning yet" prompt (D1=A) | built; not exercised on device (the only saved word is Chinese) |
 
+## User-facing MVP, slice S4: Home dashboard (2026-12-18, emulator evidence)
+
+S4 delivers: Home shows today's reviews against the daily goal (number, progress bar with accessible value, "N to go" / "Goal reached"), the current-language streak, and a "Start review" card with due/new counts (or "All caught up" / "No cards yet"). Goal and streak are per language (follow the English / 繁體中文 switch), count only non-undone reviews, and use the device's local calendar day; a streak stays alive until a full day passes with no review. The ring from the mockup is a progress bar (no new native dependency). APK: `dist/learning-language-s4-debugsigned.apk` (sha256 `81b9abcbd85157c9c6fb9d3179aa9c2368fe147e6a81785b4b4259d4c20b37f2`, git-ignored, debug-signed, arm64).
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit`, `npm test` | PASS (56 tests; 5 new: streak cases incl. gaps, midnight, month/year and clock-change spans; today's count with inclusive day start, undone and language filters) |
+| Emulator: after one review today Home shows 1 / 20, "19 to go", "1-day streak", "All caught up"; English mode shows 0 and "No cards yet" | PASS |
+| Light-theme Home, goal-reached state, streak of several days, midnight rollover on device | NOT RUN |
+| Streak lookback is capped at 400 days | by design (longer streaks display as 400) |
+
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
 - 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.

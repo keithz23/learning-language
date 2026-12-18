@@ -145,3 +145,17 @@ export function formatInterval(ms: number): string {
 export function startOfLocalDay(now: Date): Date {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate());
 }
+
+const dayKey = (d: Date) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+/** Consecutive local calendar days with at least one review, ending today. If nothing is reviewed yet today, yesterday's streak is still alive. */
+export function computeStreak(times: Date[], now: Date): number {
+  const days = new Set(times.map(dayKey));
+  const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!days.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let n = 0;
+  while (days.has(dayKey(cursor))) {
+    n++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return n;
+}

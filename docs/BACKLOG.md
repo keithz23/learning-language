@@ -72,3 +72,8 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Cards are one per saved word shared by all its decks; reviewing from any deck advances the same card.
 - Daily goal progress and streak (S4) will read `review_log` where `undone_at_utc IS NULL`.
 - Disk on the dev machine stayed near 1 GiB free; the emulator needs about 2 GiB, so a watchdog stops it below 400 MB.
+
+## From S4 (Home)
+- Goal ring from the mockup replaced by a progress bar; add `react-native-svg` later if the ring is wanted.
+- No weekly or history view; streak uses local midnight and does not account for time-zone travel.
+- Something outside this work clears `~/.gradle/caches` and the session scratchpad periodically; builds need a one-off dependency re-download (authorised) when that happens.

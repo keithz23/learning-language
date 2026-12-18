@@ -1,17 +1,37 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "@/lib/AppContext";
 import { useUi } from "@/lib/theme";
 import { Button, Segmented } from "@/lib/ui";
+import { deckStudyCounts, ensureCards } from "@/lib/cards";
+import { currentStreak, reviewsToday } from "@/lib/stats";
+import { startOfLocalDay } from "@/lib/logic";
 
 export default function Home() {
   const { c, s } = useUi();
   const { state, settings, updateSettings } = useApp();
   const router = useRouter();
   const top = useSafeAreaInsets().top;
+  const [stats, setStats] = useState<{ today: number; streak: number; due: number; fresh: number; decks: number } | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      if (state.status === "loading" || state.status === "error" || !settings) return;
+      void (async () => {
+        const now = new Date();
+        const dayStart = startOfLocalDay(now);
+        await ensureCards(state.user, settings.mode, null, now);
+        const [today, streak, counts] = await Promise.all([
+          reviewsToday(state.user, settings.mode, dayStart),
+          currentStreak(state.user, settings.mode, now),
+          deckStudyCounts(state.user, { lang: settings.mode, now, dayStart, newLimit: settings.newPerDay }),
+        ]);
+        setStats({ today, streak, due: counts.total.due, fresh: counts.total.fresh, decks: counts.decks.length });
+      })();
+    }, [state, settings]),
+  );
   if (!settings) return null;
   const ready = state.status === "ready";
   return (
@@ -36,12 +56,41 @@ export default function Home() {
           <Text style={[s.muted, { marginTop: 4 }]}>Import the offline dictionary once to search and study. Everything stays on this phone.</Text>
           <Button label="Set up dictionary" onPress={() => router.push("/import")} />
         </View>
-      ) : (
-        <View style={s.card}>
-          <Text style={s.h2}>Today's goal</Text>
-          <Text style={[s.muted, { marginTop: 4 }]}>{settings.dailyGoal} reviews a day, {settings.newPerDay} new. Cards and progress arrive with Study.</Text>
-        </View>
-      )}
+      ) : null}
+      {stats ? (
+        <>
+          <View style={s.card}>
+            <Text style={s.h2}>Today's goal</Text>
+            <View style={{ flexDirection: "row", alignItems: "baseline", marginTop: 6 }}>
+              <Text accessibilityLabel={`${stats.today} of ${settings.dailyGoal} reviews today`} style={{ fontSize: 34, fontWeight: "700", color: c.text }}>{stats.today}</Text>
+              <Text style={[s.muted, { marginLeft: 6 }]}>/ {settings.dailyGoal} reviews</Text>
+            </View>
+            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: settings.dailyGoal, now: Math.min(stats.today, settings.dailyGoal) }}
+              style={{ height: 10, backgroundColor: c.chip, borderRadius: 5, marginTop: 10, overflow: "hidden" }}>
+              <View style={{ height: 10, width: `${Math.min(100, (stats.today / settings.dailyGoal) * 100)}%`, backgroundColor: c.primary, borderRadius: 5 }} />
+            </View>
+            <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 10 }}>
+              <Text style={s.muted}>{stats.today >= settings.dailyGoal ? "Goal reached" : `${settings.dailyGoal - stats.today} to go`}</Text>
+              <Text style={{ fontSize: 14, color: stats.streak ? c.accent : c.muted }}>
+                <Ionicons name="flame-outline" size={14} /> {stats.streak ? `${stats.streak}-day streak` : "No streak yet"}
+              </Text>
+            </View>
+          </View>
+          {stats.due + stats.fresh > 0 ? (
+            <View style={s.card}>
+              <Text style={s.h2}>{stats.due + stats.fresh} {stats.due + stats.fresh === 1 ? "card" : "cards"} ready</Text>
+              <Text style={[s.muted, { marginTop: 2 }]}>{stats.due} due · {stats.fresh} new</Text>
+              <Button label="Start review" onPress={() => router.push({ pathname: "/review", params: { deck: "all" } } as any)} />
+            </View>
+          ) : (
+            <View style={s.card}>
+              <Text style={s.h2}>{stats.decks ? "All caught up" : "No cards yet"}</Text>
+              <Text style={[s.muted, { marginTop: 2 }]}>{stats.decks ? "Nothing is due right now. Come back later, or save more words." : "Save words from the dictionary and they become flashcards."}</Text>
+              {!stats.decks ? <Button label="Search words" onPress={() => router.push("/search")} /> : null}
+            </View>
+          )}
+        </>
+      ) : null}
       <View style={{ flexDirection: "row", gap: 12 }}>
         <Pressable accessibilityRole="button" style={[s.card, { flex: 1 }]} onPress={() => router.push("/read")}>
           <Ionicons name="book-outline" size={22} color={c.primary} />
