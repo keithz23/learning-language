@@ -80,3 +80,10 @@
 - Saving a word always files it in the language's "Saved" deck; extra decks are opt-in via the sheet. Pre-existing saved words are backfilled into "Saved" by migration 003 (found in review: without it S3 would have skipped them).
 - Notes autosave 500 ms after typing stops, on blur and on leaving the screen. Max 500 characters; blank clears.
 - Deleting a deck never deletes words; "Saved" cannot be renamed or deleted from the UI.
+
+## S3 decisions
+- Library: `ts-fsrs` 5.4.2 default parameters, no fuzz; `scheduler_version` = `ts-fsrs@<installed version>` (a test pins it to the installed package).
+- Undo flags the log (migration 004) rather than deleting, to keep history append-only; only the latest un-superseded rating can be undone.
+- Removing a saved word deletes its card and review history (after confirmation): the user's own data, explicit and irreversible, stated in the prompt.
+- Cards due again within 30 minutes of a rating are re-shown in the same session (learning steps).
+- New cards are introduced oldest-saved first; the daily new limit counts first reviews made today (undone ones do not count).

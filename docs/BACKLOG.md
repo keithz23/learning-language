@@ -64,3 +64,11 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - `reload()` opens a new user DB connection each time (existing since Phase 1) and never closes the old one.
 - Deck names are unique case-insensitively for ASCII only (SQLite NOCASE).
 - Gradle's dependency cache was wiped externally mid-session (3.9 GB to 0.8 GB), so the offline build failed until it was re-downloaded (authorised downloads). Free disk was 1-2 GiB during builds; the build watchdog threshold is 500 MB.
+
+## From S3 (study)
+- Direction is recognition only (word to meaning). No recall/typing/listening modes, no cloze (no sentences or audio in the pack).
+- No card suspend/bury UI, no card browser, no per-deck new-card limits, no leech handling, no FSRS parameter optimisation.
+- Day boundary is local midnight (no "late-night" rollover hour).
+- Cards are one per saved word shared by all its decks; reviewing from any deck advances the same card.
+- Daily goal progress and streak (S4) will read `review_log` where `undone_at_utc IS NULL`.
+- Disk on the dev machine stayed near 1 GiB free; the emulator needs about 2 GiB, so a watchdog stops it below 400 MB.

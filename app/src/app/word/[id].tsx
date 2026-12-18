@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ScrollView, Text, TextInput, View } from "react-native";
+import { Alert, ScrollView, Text, TextInput, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { Detail, getDetail } from "@/lib/contentDb";
-import { removeWord, saveWord } from "@/lib/userDb";
+import { saveWord } from "@/lib/userDb";
+import { cardStatsForWord, removeSavedWord } from "@/lib/cards";
 import {
   DEFAULT_DECK,
   deckIdsForWord,
@@ -46,11 +47,20 @@ export default function WordScreen() {
   const toggle = useCallback(async () => {
     if (state.status !== "ready" || !d) return;
     if (saved) {
-      await removeWord(state.user, saved.id); // memberships cascade
-      setSaved(null);
-      setNoteText("");
-      noteRef.current = { text: "", dirty: false };
-      setDeckCount(0);
+      const stats = await cardStatsForWord(state.user, saved.id);
+      const doRemove = async () => {
+        await removeSavedWord(state.user, saved.id); // cards, review history and deck memberships go with it
+        setSaved(null);
+        setNoteText("");
+        noteRef.current = { text: "", dirty: false };
+        setDeckCount(0);
+      };
+      if (stats.reviews > 0)
+        Alert.alert("Remove this word?", `Its flashcard and ${stats.reviews} ${stats.reviews === 1 ? "review" : "reviews"} will be deleted too. This can't be undone.`, [
+          { text: "Cancel", style: "cancel" },
+          { text: "Remove", style: "destructive", onPress: () => void doRemove() },
+        ]);
+      else await doRemove();
     } else {
       const id = await saveWord(state.user, d, state.pack.packId);
       await setDeckMembership(

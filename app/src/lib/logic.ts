@@ -128,3 +128,20 @@ export function parseSettings(kv: Record<string, string>): Settings {
 }
 export const serializeSetting = (v: string | number | boolean): string =>
   typeof v === "boolean" ? (v ? "1" : "0") : String(v);
+
+/** Short interval label for rating buttons ("<1 min", "10 min", "3 d"). */
+export function formatInterval(ms: number): string {
+  const min = ms / 60000;
+  if (min < 1) return "<1 min";
+  if (min < 60) return `${Math.round(min)} min`;
+  const h = min / 60;
+  if (h < 24) return `${Math.round(h)} h`;
+  const d = h / 24;
+  if (d < 30) return `${Math.round(d)} d`;
+  if (d < 365) return `${Math.round(d / 30)} mo`;
+  return `${Math.round((d / 365) * 10) / 10} y`;
+}
+/** Start of the local calendar day containing `now`, as a Date (used as the daily-goal boundary). */
+export function startOfLocalDay(now: Date): Date {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}

@@ -118,6 +118,23 @@ S2 delivers: decks (create, rename, delete with confirmation; default "Saved" de
 | Physical device, TalkBack, long deck names / many decks, 10k saved words | NOT RUN |
 | Library word search/filter by deck or status | NOT BUILT (deferred, see BACKLOG) |
 
+## User-facing MVP, slice S3: study with FSRS (2026-12-18, emulator evidence)
+
+S3 delivers: one flashcard per saved word that is in a deck (created automatically), Study tab with due/new counts per deck, review screen (recall, reveal, Again/Hard/Good/Easy with next-interval previews, undo of the last rating, progress, session summary), daily new-card limit from Settings, study sessions logged. Scheduling uses `ts-fsrs` 5.4.2 with default parameters and no fuzz (deterministic); all times are injected UTC. Each rating is one transaction (review_log row + card update), idempotent by event id, with an optimistic state check. Undo flags the log row (`undone_at_utc`, migration 004) and never deletes history. Removing a saved word asks for confirmation and deletes its card and review history together. Cards display from the saved snapshot and note, so reviewing works with no dictionary installed. APK: `dist/learning-language-s3-debugsigned.apk` (sha256 `b01b27c404fc338daa8f29eea2fe434246613a2de1dc60589059960ef36f265b`, git-ignored, debug-signed, arm64).
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit`, `npm test` | PASS (51 tests; 13 new for cards/scheduler) |
+| Mutation check on the scheduler code (4 deliberate breaks: due boundary `<`, no duplicate-event guard, undo ignoring a later review, no rollback) | all 4 CAUGHT by tests |
+| Tested: state round-trip and corrupt state, one card per deck word, determinism, double-apply, rollback on failure, undo rules, due boundary, new quota across days and after undo, languages separate, deck counts, session duration, word removal cascade, interval labels | PASS |
+| Emulator: Study counts, review a new card, reveal, undo (card returns to New), rate Easy, session summary, "All caught up" | PASS |
+| Learning step requeue (Good -> shown again in-session as "2 of 2") | PASS |
+| Review state survives app restart on device | NOT RUN (covered by DB-level tests only; the relaunch check hit Home before the tab loaded) |
+| Kill app mid-rating on device | NOT RUN (rollback and idempotency are unit-tested) |
+| Midnight rollover / timezone change on device | NOT RUN (day boundary is the device's local midnight; unit-tested with injected clock) |
+| Review of 100+ cards, TalkBack, physical device | NOT RUN |
+| English cards without a note show a "no meaning yet" prompt (D1=A) | built; not exercised on device (the only saved word is Chinese) |
+
 ## Limitations / blockers
 - Fixture PASS does not establish study-content quality; the real pack is a Phase 0 verification artifact, not release content.
 - 43 Octanove rows (differing-level duplicates) are quarantined pending a level policy.

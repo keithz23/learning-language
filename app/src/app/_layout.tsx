@@ -30,6 +30,7 @@ function Shell() {
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: "Settings" }} />
         <Stack.Screen name="import" options={{ title: "Import dictionary" }} />
+        <Stack.Screen name="review" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="deck/[id]" options={{ title: "Deck" }} />
         <Stack.Screen name="word/[id]" options={{ title: "Word" }} />
         <Stack.Screen name="q/[term]" options={{ title: "Search" }} />
