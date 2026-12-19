@@ -1,0 +1,185 @@
+{
+ "slug": "zh-breakfast-shop",
+ "language": "zh",
+ "title": "在早餐店",
+ "summary": "Ordering breakfast at a neighbourhood shop.",
+ "topic": "zh-food-drinks",
+ "topicTitleEn": "Food and drinks",
+ "topicTitleZh": "飲食",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 5,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "我常去家附近的早餐店。",
+    "vi": "Tôi thường đến quán ăn sáng gần nhà."
+   },
+   {
+    "text": "老闆很親切，他問我：「你要吃什麼？」",
+    "vi": "Ông chủ rất thân thiện, ông hỏi tôi: “Bạn muốn ăn gì?”"
+   }
+  ],
+  [
+   {
+    "text": "我說：「我要一個蛋餅和一杯豆漿。」",
+    "vi": "Tôi nói: “Tôi muốn một cái bánh trứng cuốn và một ly sữa đậu nành.”"
+   },
+   {
+    "text": "蛋餅五十元，豆漿二十元。",
+    "vi": "Bánh trứng cuốn năm mươi đồng, sữa đậu nành hai mươi đồng."
+   },
+   {
+    "text": "我坐在店裡慢慢吃。",
+    "vi": "Tôi ngồi trong quán và ăn thong thả."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "附近",
+   "headword": "附近",
+   "lexemeRef": "2b362389-92d1-54eb-a20d-6dd18ce93466"
+  },
+  {
+   "surface": "老闆",
+   "headword": "老闆",
+   "hint": "boss",
+   "lexemeRef": "f1e1b8a3-6800-55a7-b453-7d4e247f693a"
+  },
+  {
+   "surface": "親切",
+   "headword": "親切",
+   "lexemeRef": "1d77325e-154b-57df-b598-b79349a2410b"
+  },
+  {
+   "surface": "豆漿",
+   "headword": "豆漿",
+   "lexemeRef": "ad74cfe2-54a5-50a9-9dad-e803809ee3a6"
+  },
+  {
+   "surface": "慢慢",
+   "headword": "慢慢",
+   "lexemeRef": "e9c01d33-0421-59c9-9b77-fc77451e760b"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "他點了什麼？",
+   "choices": [
+    {
+     "text": "蛋餅和豆漿",
+     "correct": true
+    },
+    {
+     "text": "麵包和牛奶",
+     "correct": false
+    },
+    {
+     "text": "飯和湯",
+     "correct": false
+    }
+   ],
+   "explanation": "The speaker asks for 一個蛋餅和一杯豆漿.",
+   "sentence": 2
+  },
+  {
+   "kind": "tf",
+   "prompt": "豆漿二十元。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": true
+    },
+    {
+     "text": "錯",
+     "correct": false
+    }
+   ],
+   "explanation": "The fourth sentence: 豆漿二十元.",
+   "sentence": 3
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「親切」用來形容誰？",
+   "choices": [
+    {
+     "text": "the shop owner",
+     "correct": true
+    },
+    {
+     "text": "the soy milk",
+     "correct": false
+    },
+    {
+     "text": "the speaker's home",
+     "correct": false
+    }
+   ],
+   "explanation": "老闆很親切: the owner is friendly.",
+   "sentence": 1
+  },
+  {
+   "kind": "cloze",
+   "prompt": "我坐在店裡____吃。",
+   "choices": [
+    {
+     "text": "慢慢",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 4
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

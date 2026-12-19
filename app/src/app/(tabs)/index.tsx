@@ -11,6 +11,7 @@ import { currentStreak, reviewsToday } from "@/lib/stats";
 import { englishLevelProgress, EnLevel } from "@/lib/learn";
 import { getLastLesson, lessonsCompleted, LastLesson } from "@/lib/lessons";
 import { prefsFor, startOfLocalDay } from "@/lib/logic";
+import { minutesText, readingStats, ReadingStats } from "@/lib/readingStats";
 
 export default function Home() {
   const { c, s } = useUi();
@@ -18,6 +19,7 @@ export default function Home() {
   const router = useRouter();
   const top = useSafeAreaInsets().top;
   const [learn, setLearn] = useState<{ saved: number; total: number; lessons: number; last: LastLesson | null } | null>(null);
+  const [reading, setReading] = useState<{ week: ReadingStats; total: ReadingStats } | null>(null);
   const [stats, setStats] = useState<{ today: number; streak: number; due: number; fresh: number; decks: number } | null>(null);
   useFocusEffect(
     useCallback(() => {
@@ -34,6 +36,7 @@ export default function Home() {
         const [lessons, last] = await Promise.all([lessonsCompleted(state.user, settings.mode), getLastLesson(state.user, settings.mode)]);
         let lp = { saved: 0, total: 0 };
         if (settings.mode === "en" && state.status === "ready") lp = (await englishLevelProgress(state.content, state.user))[settings.levelEn as EnLevel];
+        setReading({ week: await readingStats(state.user, settings.mode, new Date(now.getTime() - 7 * 86400000)), total: await readingStats(state.user, settings.mode) });
         setLearn({ ...lp, lessons, last });
         setStats({ today, streak, due: counts.total.due, fresh: counts.total.fresh, decks: counts.decks.length });
       })();
@@ -84,6 +87,16 @@ export default function Home() {
           <Button kind="plain" label={settings.mode === "en" ? "Browse levels and themes" : "Pick words to learn"} onPress={() => router.push("/discover" as any)} />
           {settings.mode === "zh" ? <Button kind="plain" label="Read a text" onPress={() => router.push("/read")} /> : null}
         </View>
+      ) : null}
+      {reading && reading.total.completed + reading.total.inProgress + reading.total.sessions + reading.total.quizzes > 0 ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Reading this week. Open the reading library" style={s.card} onPress={() => router.push("/read")}>
+          <Text style={s.h2}>Reading</Text>
+          <Text style={[s.muted, { marginTop: 2 }]}>
+            {reading.total.completed} finished · {reading.total.inProgress} in progress{reading.week.secondsRead ? ` · ${minutesText(reading.week.secondsRead)} this week` : ""}
+          </Text>
+          {reading.week.wordsLookedUp || reading.week.wordsSaved ? <Text style={s.muted}>This week: {reading.week.wordsLookedUp} {reading.week.wordsLookedUp === 1 ? "word" : "words"} looked up, {reading.week.wordsSaved} saved</Text> : null}
+          {reading.total.accuracy !== null ? <Text style={s.muted}>Comprehension questions: {reading.total.accuracy}% correct over {reading.total.quizzes} {reading.total.quizzes === 1 ? "quiz" : "quizzes"}</Text> : null}
+        </Pressable>
       ) : null}
       {stats ? (
         <>

@@ -1,0 +1,181 @@
+{
+ "slug": "zh-weekend-bike",
+ "language": "zh",
+ "title": "週末騎腳踏車",
+ "summary": "Cycling in a park with a classmate at the weekend.",
+ "topic": "zh-hobbies",
+ "topicTitleEn": "Hobbies",
+ "topicTitleZh": "興趣",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 9,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "這個週末，我和同學去公園騎腳踏車。",
+    "vi": "Cuối tuần này, tôi cùng bạn học đi xe đạp ở công viên."
+   },
+   {
+    "text": "公園很大，有很多花和樹。",
+    "vi": "Công viên rất rộng, có nhiều hoa và cây."
+   }
+  ],
+  [
+   {
+    "text": "我們騎了兩個小時，覺得有點累。",
+    "vi": "Chúng tôi đạp xe hai tiếng và thấy hơi mệt."
+   },
+   {
+    "text": "然後我們坐在樹下喝水，聊天。",
+    "vi": "Sau đó chúng tôi ngồi dưới gốc cây uống nước, trò chuyện."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "同學",
+   "headword": "同學",
+   "lexemeRef": "294b4218-0310-5dd8-b1fc-2a2e78cd86c7"
+  },
+  {
+   "surface": "公園",
+   "headword": "公園",
+   "lexemeRef": "da1a35dc-d3f0-539e-8d46-40a22dde5a3a"
+  },
+  {
+   "surface": "腳踏車",
+   "headword": "腳踏車",
+   "lexemeRef": "b5612379-33d4-5cb5-8231-9c69d3794c42"
+  },
+  {
+   "surface": "聊天",
+   "headword": "聊天",
+   "lexemeRef": "6c3737e1-e575-52d2-abe9-d2a76b67c8a6"
+  },
+  {
+   "surface": "累",
+   "headword": "累",
+   "hint": "tired",
+   "lexemeRef": "bb726286-f5d7-5e7f-841f-97333bac098b"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "他們在哪裡騎腳踏車？",
+   "choices": [
+    {
+     "text": "公園",
+     "correct": true
+    },
+    {
+     "text": "學校",
+     "correct": false
+    },
+    {
+     "text": "夜市",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence says 公園.",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "他們騎了兩個小時。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": true
+    },
+    {
+     "text": "錯",
+     "correct": false
+    }
+   ],
+   "explanation": "The third sentence.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「聊天」的意思是？",
+   "choices": [
+    {
+     "text": "to chat",
+     "correct": true
+    },
+    {
+     "text": "to sleep",
+     "correct": false
+    },
+    {
+     "text": "to swim",
+     "correct": false
+    }
+   ],
+   "explanation": "They sit under a tree to drink water and chat.",
+   "sentence": 3
+  },
+  {
+   "kind": "cloze",
+   "prompt": "公園很大，有很多花和____。",
+   "choices": [
+    {
+     "text": "樹",
+     "correct": true
+    }
+   ],
+   "explanation": "The second sentence.",
+   "sentence": 1
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

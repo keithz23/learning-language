@@ -1,0 +1,181 @@
+{
+ "slug": "en-weekend-plans",
+ "language": "en",
+ "title": "Weekend plans",
+ "summary": "Ken plays football and watches a film at the weekend.",
+ "topic": "hobbies",
+ "topicTitleEn": "Hobbies",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 9,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "On Sunday Ken plays football with his friends.",
+    "vi": "Vào Chủ nhật, Ken chơi bóng đá với bạn bè."
+   },
+   {
+    "text": "They meet in the park at ten.",
+    "vi": "Họ gặp nhau ở công viên lúc mười giờ."
+   }
+  ],
+  [
+   {
+    "text": "After the game they are thirsty, so they buy juice.",
+    "vi": "Sau trận đấu họ khát nước nên mua nước ép."
+   },
+   {
+    "text": "In the evening Ken watches a film at home.",
+    "vi": "Buổi tối Ken xem phim ở nhà."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "football",
+   "headword": "football",
+   "lexemeRef": "4b715c5e-cd83-53d0-ae4c-61eac84001fb"
+  },
+  {
+   "surface": "friends",
+   "headword": "friend",
+   "lexemeRef": "9c9f2d53-8333-5ba5-afa3-18907047e1fc"
+  },
+  {
+   "surface": "park",
+   "headword": "park",
+   "pos": "noun",
+   "lexemeRef": "e828d485-58c4-583d-9f28-bcde56e818e9"
+  },
+  {
+   "surface": "juice",
+   "headword": "juice",
+   "lexemeRef": "b3f72b01-d913-575d-a9a1-ade789537e70"
+  },
+  {
+   "surface": "film",
+   "headword": "film",
+   "pos": "noun",
+   "lexemeRef": "c0d49cda-b0f1-558c-96a8-7b7e35122c75"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "Where do the friends meet?",
+   "choices": [
+    {
+     "text": "In the park",
+     "correct": true
+    },
+    {
+     "text": "At school",
+     "correct": false
+    },
+    {
+     "text": "At Ken's house",
+     "correct": false
+    }
+   ],
+   "explanation": "The second sentence.",
+   "sentence": 1
+  },
+  {
+   "kind": "tf",
+   "prompt": "Ken watches a film in the morning.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": false
+    },
+    {
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "explanation": "He watches a film in the evening.",
+   "sentence": 3
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'thirsty' means they want to…",
+   "choices": [
+    {
+     "text": "drink",
+     "correct": true
+    },
+    {
+     "text": "sleep",
+     "correct": false
+    },
+    {
+     "text": "run",
+     "correct": false
+    }
+   ],
+   "explanation": "They are thirsty, so they buy juice.",
+   "sentence": 2
+  },
+  {
+   "kind": "cloze",
+   "prompt": "On Sunday Ken plays ____ with his friends.",
+   "choices": [
+    {
+     "text": "football",
+     "correct": true
+    }
+   ],
+   "explanation": "The first sentence.",
+   "sentence": 0
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

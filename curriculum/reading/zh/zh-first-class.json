@@ -1,0 +1,184 @@
+{
+ "slug": "zh-first-class",
+ "language": "zh",
+ "title": "第一天上課",
+ "summary": "The first day of a new term and a self-introduction.",
+ "topic": "zh-school-life",
+ "topicTitleEn": "School life",
+ "topicTitleZh": "校園生活",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 10,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "今天是新學期的第一天。",
+    "vi": "Hôm nay là ngày đầu tiên của học kỳ mới."
+   },
+   {
+    "text": "我走進教室，看見很多新同學。",
+    "vi": "Tôi bước vào lớp học và thấy nhiều bạn học mới."
+   }
+  ],
+  [
+   {
+    "text": "老師說：「大家好！」",
+    "vi": "Thầy/cô giáo nói: “Chào cả lớp!”"
+   },
+   {
+    "text": "然後請我們自我介紹。",
+    "vi": "Sau đó mời chúng tôi tự giới thiệu."
+   },
+   {
+    "text": "我有一點緊張，可是同學們都很友善。",
+    "vi": "Tôi hơi hồi hộp nhưng các bạn đều rất thân thiện."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "學期",
+   "headword": "學期",
+   "lexemeRef": "1d431c7f-a991-5c81-8eac-3cf16b2e3e20"
+  },
+  {
+   "surface": "教室",
+   "headword": "教室",
+   "lexemeRef": "71a0bcd4-0fef-5452-a77c-10e19bc975fa"
+  },
+  {
+   "surface": "老師",
+   "headword": "老師",
+   "lexemeRef": "dec8d871-968b-5a45-b126-4a80d0c5bab5"
+  },
+  {
+   "surface": "自我介紹",
+   "headword": "自我介紹",
+   "lexemeRef": "379d7bf3-2a76-5e17-96d9-bb56ccd63d2f"
+  },
+  {
+   "surface": "緊張",
+   "headword": "緊張",
+   "lexemeRef": "491a5c1a-f788-5eba-8c1b-b02a3b3bf15e"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "今天是什麼日子？",
+   "choices": [
+    {
+     "text": "新學期的第一天",
+     "correct": true
+    },
+    {
+     "text": "放假的第一天",
+     "correct": false
+    },
+    {
+     "text": "考試的最後一天",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence.",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "同學們都不友善。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": false
+    },
+    {
+     "text": "錯",
+     "correct": true
+    }
+   ],
+   "explanation": "The text says 同學們都很友善.",
+   "sentence": 4
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「緊張」的意思是？",
+   "choices": [
+    {
+     "text": "nervous",
+     "correct": true
+    },
+    {
+     "text": "sleepy",
+     "correct": false
+    },
+    {
+     "text": "hungry",
+     "correct": false
+    }
+   ],
+   "explanation": "我有一點緊張: the speaker feels a little nervous.",
+   "sentence": 4
+  },
+  {
+   "kind": "cloze",
+   "prompt": "我走進____，看見很多新同學。",
+   "choices": [
+    {
+     "text": "教室",
+     "correct": true
+    }
+   ],
+   "explanation": "The second sentence.",
+   "sentence": 1
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

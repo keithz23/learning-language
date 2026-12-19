@@ -30,7 +30,7 @@ const CHUNK = 400;
 const ph = (n: number) => Array(n).fill("?").join(",");
 
 /** Map lookup keys to lexeme ids of one language through headwords and variant forms. */
-async function resolveKeys(content: SQLiteDatabase, lang: Lang, keys: string[]): Promise<Map<string, string[]>> {
+export async function resolveKeys(content: SQLiteDatabase, lang: Lang, keys: string[]): Promise<Map<string, string[]>> {
   const out = new Map<string, Set<string>>();
   for (let i = 0; i < keys.length; i += CHUNK) {
     const c = keys.slice(i, i + CHUNK);

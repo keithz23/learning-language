@@ -1,0 +1,180 @@
+{
+ "slug": "en-by-train",
+ "language": "en",
+ "title": "By train",
+ "summary": "A man rides a bike and a train to the city each Monday.",
+ "topic": "transportation",
+ "topicTitleEn": "Transportation",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 6,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "Tom takes the train to the city every Monday.",
+    "vi": "Tom đi tàu lên thành phố vào mỗi thứ Hai."
+   },
+   {
+    "text": "The station is far from his house, so he rides a bike.",
+    "vi": "Nhà ga ở xa nhà anh ấy nên anh ấy đạp xe đến đó."
+   }
+  ],
+  [
+   {
+    "text": "The train leaves at nine and it is never late.",
+    "vi": "Tàu rời ga lúc chín giờ và không bao giờ trễ."
+   },
+   {
+    "text": "He sits near the window and looks at the trees.",
+    "vi": "Anh ấy ngồi gần cửa sổ và ngắm những hàng cây."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "train",
+   "headword": "train",
+   "pos": "noun",
+   "lexemeRef": "d562e1d5-0947-5af0-b9cd-8515f58a4880"
+  },
+  {
+   "surface": "station",
+   "headword": "station",
+   "lexemeRef": "a5e5df66-208d-530f-8518-f102a5dbfbe5"
+  },
+  {
+   "surface": "bike",
+   "headword": "bike",
+   "lexemeRef": "7d78e8db-c9cc-5294-b037-d4d4bec3ca1b"
+  },
+  {
+   "surface": "window",
+   "headword": "window",
+   "lexemeRef": "089f25de-262e-5a47-a273-f27d0711e8ca"
+  },
+  {
+   "surface": "trees",
+   "headword": "tree",
+   "lexemeRef": "a1ed48d0-e995-58cc-a17d-0ac247ccb86a"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "How does Tom get to the station?",
+   "choices": [
+    {
+     "text": "He rides a bike",
+     "correct": true
+    },
+    {
+     "text": "He walks",
+     "correct": false
+    },
+    {
+     "text": "He takes a bus",
+     "correct": false
+    }
+   ],
+   "explanation": "The station is far, so he rides a bike.",
+   "sentence": 1
+  },
+  {
+   "kind": "tf",
+   "prompt": "The train is often late.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": false
+    },
+    {
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "explanation": "The text says it is never late.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'far' means…",
+   "choices": [
+    {
+     "text": "not near",
+     "correct": true
+    },
+    {
+     "text": "very fast",
+     "correct": false
+    },
+    {
+     "text": "very new",
+     "correct": false
+    }
+   ],
+   "explanation": "The station is far from his house, so he needs a bike.",
+   "sentence": 1
+  },
+  {
+   "kind": "cloze",
+   "prompt": "He sits near the ____ and looks at the trees.",
+   "choices": [
+    {
+     "text": "window",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

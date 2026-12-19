@@ -1,121 +1,130 @@
 {
-  "schemaVersion": 1,
-  "note": "Candidate catalog; verify actual version, license, checksum, schema, and permission before importing. No datasets downloaded by this kit. A candidate here is not consent to download or import. 'status' and 'evidence' were added 2026-12-19 from docs/evidence/source-license-evidence-2026-12-19.md; where that file says UNVERIFIED, nothing is assumed.",
-  "sources": [
-    {
-      "id": "cefr-j",
-      "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
-      "format": "CSV",
-      "locale": "en",
-      "license_note": "Free for research and commercial use with citation (Tono Laboratory, TUFS); modification allowed if cited. Repo copy is 1.5; cefr-j.org offers 1.6. Thematic columns apply to major nouns only. C1/C2 supplement (Octanove) is CC BY-SA 4.0.",
-      "status": "in-pack",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "tbcl",
-      "url": "https://bcoct.naer.edu.tw/MTSS/",
-      "format": "XLSX/ODS",
-      "locale": "zh-Hant-TW",
-      "license_note": "All rights reserved (NAER footer); no CC or open-data license read; the former coct.naer.edu.tw URLs return 404. File list, columns and separate terms UNVERIFIED. Do not bundle without verified redistribution rights; a user-supplied local copy is the only supported path (non-redistributable pack).",
-      "status": "restricted-do-not-bundle",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "cc-cedict",
-      "url": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
-      "format": "TXT/GZIP",
-      "locale": "zh",
-      "license_note": "CC BY-SA 4.0 (cc-cedict.org). No zhuyin field. Traditional and simplified with English glosses.",
-      "status": "in-pack",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "kaikki-vi",
-      "url": "https://kaikki.org/viwiktionary/rawdata.html",
-      "format": "JSONL/GZIP",
-      "locale": "multi",
-      "license_note": "No license named on kaikki pages; underlying Wiktionary text CC BY-SA 4.0 / GFDL. Vietnamese-edition extract 273 MB (33 MB gz). Coverage of our headwords unknown: measure before use.",
-      "status": "candidate-needs-approval",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "tatoeba",
-      "url": "https://tatoeba.org/en/downloads",
-      "format": "TSV/archive/audio",
-      "locale": "multi",
-      "license_note": "Default CC BY 2.0 FR; some CC0; license is per sentence and absent from the sentence export; author attribution required (detailed export); audio license per contributor. Mandarin script and Taiwan usage are not labeled.",
-      "status": "candidate-needs-approval",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "common-voice",
-      "url": "https://commonvoice.mozilla.org/en/datasets",
-      "format": "TSV/MP3",
-      "locale": "zh-TW,en",
-      "license_note": "Check selected release and access terms; corpus not automatically graded.",
-      "status": "not-reviewed"
-    },
-    {
-      "id": "librispeech",
-      "url": "https://openslr.org/12/",
-      "format": "TXT/FLAC/archive",
-      "locale": "en",
-      "license_note": "CC BY 4.0; read audiobook speech.",
-      "status": "not-reviewed"
-    },
-    {
-      "id": "moedict",
-      "url": "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html",
-      "format": "verify",
-      "locale": "zh-Hant-TW",
-      "license_note": "CC BY-ND 3.0 Taiwan (MOE public-license page): distribution and commercial use allowed, no modification. Ship verbatim with attribution, never edit or merge into rewritten text. Provides zhuyin and Taiwan usage.",
-      "status": "candidate-verbatim-only",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "personal-anki",
-      "url": null,
-      "format": "CSV/TSV exported by user",
-      "locale": "multi",
-      "license_note": "Only authorized personal material; no public redistribution by default.",
-      "status": "user-supplied-only"
-    },
-    {
-      "id": "oewn",
-      "url": "https://github.com/globalwordnet/english-wordnet",
-      "format": "LMF XML/JSON/WNDB",
-      "locale": "en",
-      "status": "in-pack",
-      "license_note": "CC BY 4.0, derived from Princeton WordNet; attribute both; Princeton notice and no-endorsement clause apply. Terse, fine-grained senses; no IPA or Vietnamese. Download size not shown. Integrated 2026-12-19 (Phase 7.1): english-wordnet-2026.xml.gz, 11,306,835 B, sha256 4be64823834af267cb311995bcd46fca7a64f1c7d5b5f21c3fd747f78b861c5c, registered in raw/SHA256SUMS.txt; stored in sense.definition (definition_language='en'), never in gloss.",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md",
-      "approved_download": "2026-12-19: english-wordnet-2026.xml.gz only (user-approved)"
-    },
-    {
-      "id": "tocfl-reference-list",
-      "url": "https://tocfl.edu.tw/tocfl/index.php/exam/download",
-      "format": "ZIP/XLS",
-      "locale": "zh-Hant-TW",
-      "status": "restricted-do-not-bundle",
-      "license_note": "All rights reserved (TOCFL committee footer); no license named. Columns UNVERIFIED. Do not bundle; user-supplied local copy only.",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "ivankra-tocfl",
-      "url": "https://github.com/ivankra/tocfl",
-      "format": "CSV",
-      "locale": "zh-Hant-TW",
-      "status": "excluded",
-      "license_note": "No LICENSE file; republishes the restricted official lists. Do not bundle. Structure reference only.",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    },
-    {
-      "id": "ngsl",
-      "url": null,
-      "format": "verify",
-      "locale": "en",
-      "status": "excluded",
-      "license_note": "Original site now serves unrelated content; no legitimate terms found.",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
-    }
-  ]
+ "schemaVersion": 1,
+ "note": "Candidate catalog; verify actual version, license, checksum, schema, and permission before importing. No datasets downloaded by this kit. A candidate here is not consent to download or import. 'status' and 'evidence' were added 2026-12-19 from docs/evidence/source-license-evidence-2026-12-19.md; where that file says UNVERIFIED, nothing is assumed.",
+ "sources": [
+  {
+   "id": "cefr-j",
+   "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
+   "format": "CSV",
+   "locale": "en",
+   "license_note": "Free for research and commercial use with citation (Tono Laboratory, TUFS); modification allowed if cited. Repo copy is 1.5; cefr-j.org offers 1.6. Thematic columns apply to major nouns only. C1/C2 supplement (Octanove) is CC BY-SA 4.0.",
+   "status": "in-pack",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "tbcl",
+   "url": "https://bcoct.naer.edu.tw/MTSS/",
+   "format": "XLSX/ODS",
+   "locale": "zh-Hant-TW",
+   "license_note": "All rights reserved (NAER footer); no CC or open-data license read; the former coct.naer.edu.tw URLs return 404. File list, columns and separate terms UNVERIFIED. Do not bundle without verified redistribution rights; a user-supplied local copy is the only supported path (non-redistributable pack).",
+   "status": "restricted-do-not-bundle",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "cc-cedict",
+   "url": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+   "format": "TXT/GZIP",
+   "locale": "zh",
+   "license_note": "CC BY-SA 4.0 (cc-cedict.org). No zhuyin field. Traditional and simplified with English glosses.",
+   "status": "in-pack",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "kaikki-vi",
+   "url": "https://kaikki.org/viwiktionary/rawdata.html",
+   "format": "JSONL/GZIP",
+   "locale": "multi",
+   "license_note": "No license named on kaikki pages; underlying Wiktionary text CC BY-SA 4.0 / GFDL. Vietnamese-edition extract 273 MB (33 MB gz). Coverage of our headwords unknown: measure before use.",
+   "status": "candidate-needs-approval",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "tatoeba",
+   "url": "https://tatoeba.org/en/downloads",
+   "format": "TSV/archive/audio",
+   "locale": "multi",
+   "license_note": "Default CC BY 2.0 FR; some CC0; license is per sentence and absent from the sentence export; author attribution required (detailed export); audio license per contributor. Mandarin script and Taiwan usage are not labeled.",
+   "status": "candidate-needs-approval",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "common-voice",
+   "url": "https://commonvoice.mozilla.org/en/datasets",
+   "format": "TSV/MP3",
+   "locale": "zh-TW,en",
+   "license_note": "Check selected release and access terms; corpus not automatically graded.",
+   "status": "not-reviewed"
+  },
+  {
+   "id": "librispeech",
+   "url": "https://openslr.org/12/",
+   "format": "TXT/FLAC/archive",
+   "locale": "en",
+   "license_note": "CC BY 4.0; read audiobook speech.",
+   "status": "not-reviewed"
+  },
+  {
+   "id": "moedict",
+   "url": "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html",
+   "format": "verify",
+   "locale": "zh-Hant-TW",
+   "license_note": "CC BY-ND 3.0 Taiwan (MOE public-license page): distribution and commercial use allowed, no modification. Ship verbatim with attribution, never edit or merge into rewritten text. Provides zhuyin and Taiwan usage.",
+   "status": "candidate-verbatim-only",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "personal-anki",
+   "url": null,
+   "format": "CSV/TSV exported by user",
+   "locale": "multi",
+   "license_note": "Only authorized personal material; no public redistribution by default.",
+   "status": "user-supplied-only"
+  },
+  {
+   "id": "oewn",
+   "url": "https://github.com/globalwordnet/english-wordnet",
+   "format": "LMF XML/JSON/WNDB",
+   "locale": "en",
+   "status": "in-pack",
+   "license_note": "CC BY 4.0, derived from Princeton WordNet; attribute both; Princeton notice and no-endorsement clause apply. Terse, fine-grained senses; no IPA or Vietnamese. Download size not shown. Integrated 2026-12-19 (Phase 7.1): english-wordnet-2026.xml.gz, 11,306,835 B, sha256 4be64823834af267cb311995bcd46fca7a64f1c7d5b5f21c3fd747f78b861c5c, registered in raw/SHA256SUMS.txt; stored in sense.definition (definition_language='en'), never in gloss.",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md",
+   "approved_download": "2026-12-19: english-wordnet-2026.xml.gz only (user-approved)"
+  },
+  {
+   "id": "tocfl-reference-list",
+   "url": "https://tocfl.edu.tw/tocfl/index.php/exam/download",
+   "format": "ZIP/XLS",
+   "locale": "zh-Hant-TW",
+   "status": "restricted-do-not-bundle",
+   "license_note": "All rights reserved (TOCFL committee footer); no license named. Columns UNVERIFIED. Do not bundle; user-supplied local copy only.",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "ivankra-tocfl",
+   "url": "https://github.com/ivankra/tocfl",
+   "format": "CSV",
+   "locale": "zh-Hant-TW",
+   "status": "excluded",
+   "license_note": "No LICENSE file; republishes the restricted official lists. Do not bundle. Structure reference only.",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "ngsl",
+   "url": null,
+   "format": "verify",
+   "locale": "en",
+   "status": "excluded",
+   "license_note": "Original site now serves unrelated content; no legitimate terms found.",
+   "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+  },
+  {
+   "id": "project-original-drafts",
+   "url": null,
+   "format": "JSON (curriculum/reading/<lang>/<slug>.json)",
+   "locale": "en, zh-Hant-TW (+ vi translations)",
+   "license_note": "Original project content written by an AI assistant (Claude, claude-sonnet-5-5) as draft; not copied from any source. Distribution licence is for the project owner to set before release. Every passage records its generation method; nothing is approved until a person reviews each facet (docs/CONTENT_REVIEW.md).",
+   "status": "draft-unreviewed",
+   "evidence": "docs/CONTENT_REVIEW.md"
+  }
+ ]
 }

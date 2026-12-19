@@ -1,0 +1,184 @@
+{
+ "slug": "zh-see-doctor",
+ "language": "zh",
+ "title": "看醫生",
+ "summary": "A person with a cold visits a clinic and feels better.",
+ "topic": "zh-health",
+ "topicTitleEn": "Health",
+ "topicTitleZh": "健康",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 7,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "昨天我頭很痛，也有一點發燒。",
+    "vi": "Hôm qua tôi đau đầu nhiều và hơi sốt."
+   },
+   {
+    "text": "我去診所看醫生。",
+    "vi": "Tôi đến phòng khám để khám bác sĩ."
+   }
+  ],
+  [
+   {
+    "text": "醫生說我感冒了。",
+    "vi": "Bác sĩ nói tôi bị cảm."
+   },
+   {
+    "text": "他請我多休息，多喝水，還給我一些藥。",
+    "vi": "Ông dặn tôi nghỉ ngơi nhiều, uống nhiều nước và còn cho tôi một ít thuốc."
+   },
+   {
+    "text": "今天我覺得好多了。",
+    "vi": "Hôm nay tôi thấy khỏe hơn nhiều."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "發燒",
+   "headword": "發燒",
+   "lexemeRef": "2229ffea-3e66-5bbe-b708-e4034a4a950f"
+  },
+  {
+   "surface": "診所",
+   "headword": "診所",
+   "lexemeRef": "f43cc345-f6db-55e6-9c6c-692c9fa71cea"
+  },
+  {
+   "surface": "醫生",
+   "headword": "醫生",
+   "lexemeRef": "432e9d98-088e-5126-a620-81b424351b32"
+  },
+  {
+   "surface": "感冒",
+   "headword": "感冒",
+   "lexemeRef": "f31128bd-7a25-5384-b723-d834699f97a1"
+  },
+  {
+   "surface": "休息",
+   "headword": "休息",
+   "lexemeRef": "a62128f8-3e90-5444-8434-0e99bee74eec"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "醫生說他怎麼了？",
+   "choices": [
+    {
+     "text": "感冒了",
+     "correct": true
+    },
+    {
+     "text": "骨折了",
+     "correct": false
+    },
+    {
+     "text": "很餓",
+     "correct": false
+    }
+   ],
+   "explanation": "The third sentence says 感冒了.",
+   "sentence": 2
+  },
+  {
+   "kind": "tf",
+   "prompt": "今天他覺得好多了。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": true
+    },
+    {
+     "text": "錯",
+     "correct": false
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 4
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「發燒」的意思是？",
+   "choices": [
+    {
+     "text": "to have a fever",
+     "correct": true
+    },
+    {
+     "text": "to cook",
+     "correct": false
+    },
+    {
+     "text": "to run",
+     "correct": false
+    }
+   ],
+   "explanation": "頭很痛,也有一點發燒: headache and a slight fever.",
+   "sentence": 0
+  },
+  {
+   "kind": "cloze",
+   "prompt": "他請我多休息，多喝____。",
+   "choices": [
+    {
+     "text": "水",
+     "correct": true
+    }
+   ],
+   "explanation": "The fourth sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

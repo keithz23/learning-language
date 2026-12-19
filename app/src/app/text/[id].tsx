@@ -1,9 +1,13 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Alert, FlatList, Text, View } from "react-native";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, Alert, FlatList, Pressable, Text, View } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "@/lib/AppContext";
-import { candidateKeys, deleteText, getText, knownHeadwords, ReaderText, tokenize } from "@/lib/reader";
+import { deleteText, getText, ReaderText, splitSentences } from "@/lib/reader";
+import { forget } from "@/lib/readingState";
 import { LookupSheet } from "@/components/LookupSheet";
+import { ParaText, ReadPara, ReadSentence, ReaderControls, SentenceSheet, useReaderData, useReaderPrefs } from "@/components/Reader";
+import { useProgress } from "@/components/useProgress";
 import { useUi } from "@/lib/theme";
 import { Button } from "@/lib/ui";
 
@@ -13,51 +17,65 @@ export default function TextScreen() {
   const { c, s } = useUi();
   const router = useRouter();
   const [text, setText] = useState<ReaderText | null | undefined>(undefined);
-  const [known, setKnown] = useState<Set<string> | null>(null);
   const [term, setTerm] = useState<string | null>(null);
-  const [sel, setSel] = useState<string | null>(null);
+  const [selWord, setSelWord] = useState<string | null>(null);
+  const [selSentence, setSelSentence] = useState<string | null>(null);
+  const [sentence, setSentence] = useState<ReadSentence | null>(null);
+  const [showControls, setShowControls] = useState(false);
+  const list = useRef<FlatList<ReadPara>>(null);
+  const { prefs, update } = useReaderPrefs();
   useEffect(() => {
     if (state.status !== "ready") return;
-    void (async () => {
-      const t = await getText(state.user, String(id));
-      setText(t);
-      if (t) setKnown(t.language_code === "zh" ? await knownHeadwords(state.content, candidateKeys(t.body)) : new Set());
-    })();
+    void getText(state.user, String(id)).then(setText);
   }, [id, state]);
-  const paragraphs = useMemo(
-    () => (text && known ? text.body.split("\n").map((p, i) => ({ key: String(i), tokens: tokenize(p, text.language_code, known) })) : []),
-    [text, known],
-  );
-  if (state.status !== "ready" || text === undefined || (text && !known))
+  // Units are paragraphs (blank lines are dropped but kept as spacing by the paragraph margin).
+  const paras = useMemo<ReadPara[]>(() => (text ? text.body.split("\n").filter((l) => l.trim()).map((p, i) => ({ key: String(i), start: i, sentences: splitSentences(p).map((t) => ({ text: t })) })) : []), [text]);
+  const starts = useMemo(() => paras.map((p) => p.start), [paras]);
+  const prog = useProgress("text", text?.id, text?.language_code, starts, paras.length);
+  const data = useReaderData(paras, text?.language_code ?? "en", prefs.highlight);
+  if (state.status !== "ready" || text === undefined || (text && (!data.tokens || prog.startAt === null)))
     return <View style={s.screen}><ActivityIndicator color={c.primary} /></View>;
   if (text === null) return <View style={s.screen}><Text style={s.h1}>Text not found</Text></View>;
-  const zh = text.language_code === "zh";
   const remove = () =>
     Alert.alert("Delete this text?", "Saved words and flashcards are not affected.", [
       { text: "Cancel", style: "cancel" },
-      { text: "Delete", style: "destructive", onPress: () => void deleteText(state.user, text.id).then(() => router.back()) },
+      { text: "Delete", style: "destructive", onPress: () => void forget(state.user, "text", text.id).then(() => deleteText(state.user, text.id)).then(() => router.back()) },
     ]);
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <Stack.Screen options={{ title: text.title, headerBackTitle: "Read" }} />
+      <Stack.Screen options={{ title: text.title, headerBackTitle: "Read", headerRight: () => (
+        <View style={{ flexDirection: "row" }}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Text size, spacing and highlighting" accessibilityState={{ expanded: showControls }} onPress={() => setShowControls((v) => !v)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+            <Ionicons name="text-outline" size={24} color={c.primary} />
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityState={{ selected: prog.bookmarked }} accessibilityLabel={prog.bookmarked ? "Remove from saved" : "Save for later"} onPress={prog.toggleBookmark} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+            <Ionicons name={prog.bookmarked ? "bookmark" : "bookmark-outline"} size={24} color={c.primary} />
+          </Pressable>
+        </View>) }} />
       <FlatList
-        data={paragraphs}
+        ref={list}
+        data={paras}
         keyExtractor={(p) => p.key}
         contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
-        ListHeaderComponent={<Button label="Learn words from this text" onPress={() => router.push({ pathname: "/text-words", params: { id: text.id } } as any)} />}
+        initialScrollIndex={prog.startAt ?? 0}
+        onScrollToIndexFailed={({ index }) => setTimeout(() => list.current?.scrollToIndex({ index, animated: false }), 100)}
+        onViewableItemsChanged={prog.onViewable}
+        viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
+        ListHeaderComponent={
+          <View>
+            {showControls ? <ReaderControls prefs={prefs} update={update} lang={text.language_code} /> : null}
+            <Button label="Learn words from this text" onPress={() => router.push({ pathname: "/text-words", params: { id: text.id } } as any)} />
+          </View>
+        }
         ListFooterComponent={<Button label="Delete text" kind="plain" onPress={remove} />}
         renderItem={({ item, index }) => (
-          <Text style={{ fontSize: zh ? 22 : 19, lineHeight: zh ? 38 : 30, color: c.text, marginBottom: item.tokens.length ? 14 : 8 }}>
-            {item.tokens.map((t, i) =>
-              t.word ? (
-                <Text key={i} onPress={() => { setSel(`${index}:${i}`); setTerm(t.text); }} suppressHighlighting
-                  style={sel === `${index}:${i}` ? { backgroundColor: c.chip, color: c.primary } : undefined}>{t.text}</Text>
-              ) : t.text,
-            )}
-          </Text>
+          <ParaText para={item} pi={index} tokens={data.tokens![index]} states={data.states} lang={text.language_code} prefs={prefs} selWord={selWord} selSentence={selSentence}
+            onWord={(wid, t) => { setSelWord(wid); setTerm(t); }} onSentence={(sid, sent) => { setSelSentence(sid); setSentence(sent); }} />
         )}
+        extraData={[data.states, prefs, selWord, selSentence]}
       />
-      <LookupSheet term={term} lang={text.language_code} onClose={() => { setTerm(null); setSel(null); }} />
+      <LookupSheet context={{ kind: "text", id: text.id }} term={term} lang={text.language_code} onChanged={data.refresh} onClose={() => { setTerm(null); setSelWord(null); }} />
+      <SentenceSheet sentence={sentence} source="text" onClose={() => { setSentence(null); setSelSentence(null); }} />
     </View>
   );
 }

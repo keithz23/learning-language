@@ -14,11 +14,12 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from etl import content as ct
 from etl import curriculum as cu
 
 LANGS = ("en",)
 DECISIONS = ("pending", "keep", "drop", "unsure")
-MAX_BODY = 8192
+MAX_BODY = 65536
 _NAME = re.compile(r"[A-Za-z0-9 ._@-]{1,40}")
 _LOCK = threading.Lock()
 
@@ -113,7 +114,7 @@ def apply_review(root: Path, lang: str, theme: str, key: str, decision: str, rev
 PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Starter review</title>
 <style>body{font:15px system-ui;margin:16px;max-width:1000px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}
 .keep{background:#e8f5e9}.drop{background:#fdecea}.unsure{background:#fff8e1}button{margin:1px;padding:4px 8px}code{font-size:12px;color:#555}#cov{margin:8px 0}</style>
-<h1>Starter list review</h1><p>Label for approved content: <b>Starter (curated)</b>. Nothing is approved until you press Keep. Changes are saved to <code>curriculum/en/*.csv</code> immediately.</p>
+<p><a href="/reading">Reading passages review &rarr;</a></p><h1>Starter list review</h1><p>Label for approved content: <b>Starter (curated)</b>. Nothing is approved until you press Keep. Changes are saved to <code>curriculum/en/*.csv</code> immediately.</p>
 <p>Language <select id=lang><option>en</option></select> Theme <select id=theme></select> Status <select id=status><option value="">all</option><option>pending</option><option>keep</option><option>drop</option><option>unsure</option></select>
 Your name <input id=who size=14 placeholder="reviewer name"></p><div id=cov></div><p id=msg role=status></p><table id=t></table>
 <script>
@@ -134,7 +135,56 @@ for(const i of ['lang','theme','status'])$(i).onchange=load;load();
 </script>"""
 
 
-def make_handler(root: Path, port_getter):
+READING_PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Reading review</title>
+<style>body{font:15px system-ui;margin:16px;max-width:1100px}.row{border-bottom:1px solid #ddd;padding:6px;cursor:pointer}.row:hover{background:#f4f4f4}
+.approved{background:#e8f5e9}.rejected{background:#fdecea}.needs-correction{background:#fff8e1}.in-review{background:#eef3fb}fieldset{margin:10px 0;border:1px solid #ccc}
+input[type=text],textarea{width:100%;box-sizing:border-box;font:inherit}.s{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:3px 0}code{font-size:12px;color:#555}button{margin:2px;padding:4px 8px}
+.warn{color:#b00020}.tag{display:inline-block;padding:1px 6px;border-radius:8px;background:#eee;font-size:12px}</style>
+<p><a href="/">&larr; Starter lists</a></p><h1>Reading passages review</h1>
+<p>Generated drafts stay <b>pending</b> until a person approves <b>each part</b>. A passage enters a production pack only when all six parts are approved. Editing any text resets that part to pending. Labels are curated (<b>Reading (curated)</b>), never CEFR/TOCFL.</p>
+<p>Your name <input id=who size=14 placeholder="reviewer name"> Language <select id=lang><option>en</option><option>zh</option></select></p><div id=cov></div><p id=msg role=status></p>
+<div id=list></div><div id=detail></div>
+<script>
+const $=id=>document.getElementById(id),H={'X-Review':'1','Content-Type':'application/json'};
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function api(p,o){const r=await fetch(p,o);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+$('who').value=localStorage.who||'';$('who').oninput=()=>localStorage.who=$('who').value;
+const post=(p,b)=>api(p,{method:'POST',headers:H,body:JSON.stringify(b)});
+async function loadList(){const c=await api('/api/rd/coverage');const x=c.languages[$('lang').value];
+$('cov').textContent=`${$('lang').value}: ${x.drafts} drafts, ${x.approved} approved, ${x['in-review']} in review, ${x.pending} pending, ${x['needs-correction']} need correction, ${x.rejected} rejected; ${x.questions} questions.`;
+const l=await api('/api/rd/list?lang='+$('lang').value);$('list').innerHTML='';
+for(const p of l){const d=document.createElement('div');d.className='row '+p.overall;d.innerHTML=`<b>${esc(p.title)}</b> <span class=tag>${esc(p.overall)}</span> <code>${esc(p.slug)} · ${esc(p.topic)} · ${esc(p.levelLabel)}</code>`;d.onclick=()=>open_(p.slug);$('list').append(d)}}
+async function open_(slug){const lang=$('lang').value;const d=await api(`/api/rd/passage?lang=${lang}&slug=${slug}`);const dr=d.draft;let h='';
+h+=`<h2>${esc(dr.title)}</h2><p>${esc(dr.summary)}</p><p><span class=tag>${esc(dr.curationLabel)} ${esc(dr.levelLabel)}</span> <span class=tag>topic: ${esc(dr.topic)}</span></p>`;
+h+=`<p><b>Generation:</b> ${esc(dr.generation.method)} · ${esc(dr.generation.tool)} · ${esc(dr.generation.date)}<br>${esc(dr.generation.note||'')}</p>`;
+h+='<fieldset><legend>Text and Vietnamese translation (edit if needed, then Save edits)</legend>';let i=0;
+dr.paragraphs.forEach((para,pi)=>{h+=`<div><code>paragraph ${pi+1}</code></div>`;for(const s of para){h+=`<div class=s><input type=text data-k=t data-i=${i} value="${esc(s.text)}"><input type=text data-k=v data-i=${i} value="${esc(s.vi)}"></div>`;i++}});
+h+='</fieldset><fieldset><legend>Vocabulary references</legend>';
+for(const v of d.vocab){h+=`<div>${esc(v.surface)} → <b>${esc(v.headword)}</b> ${v.status==='resolved'?'<span class=tag>resolved</span> '+esc(v.candidates[0].pos)+': '+esc(v.candidates[0].gloss):`<span class=warn>${esc(v.status)}</span> ${v.candidates.map(c=>esc(c.lemma+' ('+c.pos+')')).join(', ')}`}</div>`}
+h+='</fieldset><fieldset><legend>Comprehension questions</legend>';
+dr.questions.forEach((q,qi)=>{h+=`<div style="margin:8px 0"><code>${esc(q.kind)}</code><input type=text data-k=qp data-i=${qi} value="${esc(q.prompt)}">`;
+q.choices.forEach((c,j)=>{h+=`<div>${q.kind==='cloze'?'answer':`<input type=radio name=q${qi} data-k=qc data-i=${qi} data-j=${j} ${c.correct?'checked':''}>`} <input type=text style="width:60%" data-k=qch data-i=${qi} data-j=${j} value="${esc(c.text)}"></div>`});
+h+=`<input type=text data-k=qe data-i=${qi} value="${esc(q.explanation)}" placeholder=explanation></div>`});
+h+='</fieldset><p><button id=saveEdits>Save edits</button> (needs your name; resets the touched parts to pending)</p>';
+h+='<fieldset><legend>Review decisions</legend>';
+for(const f of ['text','translation','vocab','questions','labels','source']){const r=dr.reviews[f];h+=`<div class="row ${r.status}" style="cursor:default"><b>${f}</b>: ${esc(r.status)} ${r.by?`(${esc(r.by)} ${esc(r.on)})`:''} <input type=text style="width:30%" id=n_${f} value="${esc(r.note)}" placeholder=note> `;
+for(const dd of [['approved','approve'],['needs-correction','needs correction'],['rejected','reject'],['pending','reset']])h+=`<button data-f=${f} data-d=${dd[0]}>${dd[1]}</button>`;h+='</div>'}
+h+='</fieldset>';$('detail').innerHTML=h;
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=async()=>{try{await post('/api/rd/review',{lang,slug,facet:b.dataset.f,decision:b.dataset.d,reviewer:$('who').value,note:$('n_'+b.dataset.f).value});$('msg').textContent='Saved '+b.dataset.f;await loadList();open_(slug)}catch(x){$('msg').textContent='Error: '+x.message}});
+$('saveEdits').onclick=async()=>{const patch={sentences:[],questions:[],fields:{}};const orig=dr;let k=0;const flat=[].concat(...dr.paragraphs);
+document.querySelectorAll('input[data-k]').forEach(e=>{const i=+e.dataset.i,j=+e.dataset.j;const kk=e.dataset.k;
+if(kk==='t'&&e.value!==flat[i].text)patch.sentences.push({i,field:'text',value:e.value});
+if(kk==='v'&&e.value!==flat[i].vi)patch.sentences.push({i,field:'vi',value:e.value});
+if(kk==='qp'&&e.value!==dr.questions[i].prompt)patch.questions.push({i,field:'prompt',value:e.value});
+if(kk==='qe'&&e.value!==dr.questions[i].explanation)patch.questions.push({i,field:'explanation',value:e.value});
+if(kk==='qch'&&e.value!==dr.questions[i].choices[j].text)patch.questions.push({i,j,field:'choice',value:e.value});
+if(kk==='qc'&&e.checked&&!dr.questions[i].choices[j].correct)patch.questions.push({i,j,field:'correct',value:''})});
+try{await post('/api/rd/edit',{lang,slug,reviewer:$('who').value,patch});$('msg').textContent='Edits saved; affected parts are pending again';await loadList();open_(slug)}catch(x){$('msg').textContent='Error: '+x.message}}}
+$('lang').onchange=()=>{$('detail').innerHTML='';loadList()};loadList();
+</script>"""
+
+
+def make_handler(root: Path, port_getter, dictionary: Path | None = None):
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
             pass
@@ -163,31 +213,51 @@ def make_handler(root: Path, port_getter):
             try:
                 if u.path == "/":
                     return self._send(200, PAGE.encode(), "text/html")
+                if u.path == "/reading":
+                    return self._send(200, READING_PAGE.encode(), "text/html")
+                if u.path == "/api/rd/coverage":
+                    return self._send(200, ct.coverage(root))
+                if u.path == "/api/rd/list":
+                    out = []
+                    for sl in ct.list_slugs(root, q.get("lang", "en")):
+                        d = ct.load(root, q["lang"], sl)
+                        out.append({"slug": sl, "title": d["title"], "topic": d["topic"], "levelLabel": d["levelLabel"], "overall": ct.overall(d)})
+                    return self._send(200, out)
+                if u.path == "/api/rd/passage":
+                    d = ct.load(root, q.get("lang", "en"), q.get("slug", ""))
+                    info = ct.resolve(ct.copy_of(d), dictionary) if dictionary else [{"headword": v["headword"], "status": "resolved" if v.get("lexemeRef") else "unresolved", "candidates": [{"lemma": v["headword"], "pos": v.get("pos", ""), "gloss": ""}]} for v in d.get("vocab", [])]
+                    return self._send(200, {"draft": d, "vocab": [{"surface": v["surface"], **i} for v, i in zip(d.get("vocab", []), info)]})
                 if u.path == "/api/coverage":
                     return self._send(200, coverage(root, q.get("lang", "en")))
                 if u.path == "/api/rows":
                     return self._send(200, load_rows(root, q.get("lang", "en"), q.get("theme") or None, q.get("status") or None))
-            except ReviewError as e:
+            except (ReviewError, ct.ContentError) as e:
                 return self._send(400, {"error": str(e)})
             self._send(404, {"error": "not found"})
 
         def do_POST(self):
             if not self._host_ok():
                 return self._send(403, {"error": "bad host"})
-            if self.path != "/api/review" or self.headers.get("X-Review") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
+            if self.path not in ("/api/review", "/api/rd/review", "/api/rd/edit") or self.headers.get("X-Review") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
                 return self._send(400, {"error": "bad request"})
             n = int(self.headers.get("Content-Length") or 0)
             if n <= 0 or n > MAX_BODY:
                 return self._send(413, {"error": "bad size"})
             try:
                 b = json.loads(self.rfile.read(n))
+                if self.path == "/api/rd/review":
+                    d = ct.apply_facet(root, str(b.get("lang", "")), str(b.get("slug", "")), str(b.get("facet", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
+                    return self._send(200, {"overall": ct.overall(d)})
+                if self.path == "/api/rd/edit":
+                    d = ct.apply_edit(root, str(b.get("lang", "")), str(b.get("slug", "")), b.get("patch") or {}, str(b.get("reviewer", "")))
+                    return self._send(200, {"overall": ct.overall(d)})
                 r = apply_review(root, str(b.get("lang", "")), str(b.get("theme", "")), str(b.get("key", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
                 return self._send(200, r)
-            except (ReviewError, ValueError, AttributeError) as e:
+            except (ReviewError, ct.ContentError, ValueError, AttributeError, KeyError, IndexError, TypeError) as e:
                 return self._send(400, {"error": str(e)})
     return H
 
 
-def serve(root: Path, port: int = 8765) -> ThreadingHTTPServer:
-    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(Path(root), None))
+def serve(root: Path, port: int = 8765, dictionary: Path | None = None) -> ThreadingHTTPServer:
+    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(Path(root), None, Path(dictionary) if dictionary else None))
     return srv

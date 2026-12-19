@@ -153,3 +153,31 @@
 - Old pack versions are deleted only when the pointer names the new version (`staleVersionsToDelete`); a failed swap leaves the previous pack and the user data intact.
 - English definitions are shown as WordNet senses in WordNet order; the UI states they are not matched to the CEFR-J sense. No sense matching is guessed.
 - Bottom tab labels do not scale with the system font (five labels share one row); everything else does.
+
+## 2026-12-19 Phase 8 slice A: reading pack kind (owner: language-sqlite-packs)
+- **A new pack kind `reading` (`reading.sqlite`, schema `data/schema/reading.sql` v1), not a v2 learning pack.** Reason: the app validates learning packs against an exact table list and schema version 1, so extending `learning.sql` would break every existing learning pack. Trade-off: a second small loader; it reuses the learning-pack manifest shape, source_release/source_record provenance, evidence classes, `dictionaryCompatible` and `bundledPackProblem` instead of duplicating them.
+- **Unapproved content cannot be stored.** `passage.review_status` is `CHECK = 'approved'` with reviewer and date NOT NULL; the builder refuses `pending|unsure|drop|keep|rejected` (one such passage blocks the whole pack); the app re-checks at open time. Questions carry `source|reviewed` evidence only: generated questions never ship.
+- **Length and reading time are computed at build time** (en words, zh Han characters; 120 words/min and 150 characters/min as an estimate shown as "about N min"), and the validator recomputes them from the stored text.
+- **Level labels:** scale `reading-curated` requires the label "Reading (curated)"; any other scale must match a source release, so an official-looking label (CEFR, TOCFL, TBCL, TOEIC) without a source is refused. User-imported texts have no level.
+- **Sentences are explicit in the spec** (paragraphs are lists of sentences): no segmenter is needed at build time and a reviewer sees exactly what is stored. Vocabulary references carry the surface form and a stable `lexeme_ref`, checked against the dictionary pack.
+- No user-schema change in slice A (progress, bookmarks and analytics are slice D).
+
+## 2026-12-19 Phase 8 slices B–F (owner: language-learning-engine / language-dictionary)
+- **User schema v6 and v7 (additive).** v6 `reading_state(source_kind, source_id, language_code, position, total, bookmarked, completed_at_utc, last_read_at_utc, seconds_read)`; v7 `quiz_result` and `reading_event(lookup|save|known)`. Reading time reuses `study_session` (activity `reading`). Pack passages are keyed by the stable passage id (independent of the pack version). No existing row is modified.
+- **Vocabulary state is derived, not stored:** saved = `saved_word`; learning = at least one non-undone `review_log` entry (or status `learning`); known = `saved_word.status='known'`; unknown = dictionary entry not saved; not in dictionary = no entry. Languages are independent (every query is scoped). Highest state wins for homographs.
+- **"Known" suspends, never deletes.** `setKnown` sets `status='known'` and suspends the card; `ensureCards` skips known words; "Not known" restores it. History is untouched. No second scheduler.
+- **English base forms are guesses.** Evidence class `inferred`: shown only as "a possible base form, a guess from the word ending", used to carry a word's state, never stored or shipped. No irregular-verb list is invented.
+- **Chinese unrecognised characters are tappable** and shown muted; segmentation is the existing greedy longest match.
+- **Reader preferences** (highlight, text size, line spacing) are global settings in the `setting` table; theme stays the app-wide light/dark setting.
+- **Questions never auto-generate.** `exercises.ts` only grades questions stored in an approved pack; cloze accepts the listed answers (case-insensitive for English, exact for Chinese).
+- **Pack importers write the manifest in place** (a moved file went missing on Android); an install folder without a manifest is deleted on the next import.
+
+## 2026-12-19 Phase 8 closure and content track
+- **Crash:** the React Native `onHostPause` assertion is treated as a framework/emulator lifecycle race (not reproducible, no project frame); no app change. Re-open if it reproduces on a physical device.
+- **Content track reuses the existing pipeline.** Drafts are JSON files in `curriculum/` (reading drafts), validated by `etl/content.py`, reviewed in the existing review server, assembled into the existing reading pack. No new pack kind, no second review tool.
+- **Per-facet review, all facets required.** Six facets (text, translation, vocab, questions, labels, source); a passage is production-eligible only when all are approved by a named person; any edit resets the touched facet. Generated content is never auto-approved.
+- **Curated labels are `Reading (curated) Beginner 1|2`,** not A1/A2, to avoid reading as CEFR.
+- **Preview sideload pack instead of bundling.** For device testing of unreviewed drafts a `--preview` fixture pack is built and sideloaded; the APK bundles no reading content. The pack schema's `evidence='reviewed'` is a schema requirement, so the app overrides the label to "UNREVIEWED draft" when the reviewer field starts with "UNREVIEWED".
+- **Not packed yet:** grammar references, audio/transcript references, Vietnamese explanations (kept in drafts for Phase 9/10 schema work).
+- **Original-content licence** is an owner decision (SOURCES.json entry `project-original-drafts`); the source release is `redistributable: false` until set.
+

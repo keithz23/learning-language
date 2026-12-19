@@ -1,0 +1,180 @@
+{
+ "slug": "en-a-rainy-day",
+ "language": "en",
+ "title": "A rainy day",
+ "summary": "What a person does on a cold, rainy day.",
+ "topic": "weather",
+ "topicTitleEn": "Weather",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 4,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "Today it is rainy and cold.",
+    "vi": "Hôm nay trời mưa và lạnh."
+   },
+   {
+    "text": "I take my umbrella and wear a coat.",
+    "vi": "Tôi mang ô và mặc áo khoác."
+   }
+  ],
+  [
+   {
+    "text": "The streets are wet, and the bus is full.",
+    "vi": "Đường phố ướt và xe buýt đông kín người."
+   },
+   {
+    "text": "At home I drink hot tea and read a book.",
+    "vi": "Ở nhà tôi uống trà nóng và đọc sách."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "rainy",
+   "headword": "rainy",
+   "lexemeRef": "20bb5760-171f-519f-8e12-c4e2fb7e4c95"
+  },
+  {
+   "surface": "cold",
+   "headword": "cold",
+   "pos": "adjective",
+   "lexemeRef": "03bc284e-0f7e-5761-865e-247896d4103b"
+  },
+  {
+   "surface": "umbrella",
+   "headword": "umbrella",
+   "lexemeRef": "250ef8fd-9488-56fa-a51a-ad8473b61ad2"
+  },
+  {
+   "surface": "coat",
+   "headword": "coat",
+   "lexemeRef": "af77acff-7509-5386-a6c3-97ca5097c6b2"
+  },
+  {
+   "surface": "tea",
+   "headword": "tea",
+   "lexemeRef": "0f62d74c-751c-577f-9eac-d54919a7cca7"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "What is the weather like today?",
+   "choices": [
+    {
+     "text": "Rainy and cold",
+     "correct": true
+    },
+    {
+     "text": "Sunny and hot",
+     "correct": false
+    },
+    {
+     "text": "Windy and warm",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence.",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "The bus is empty.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": false
+    },
+    {
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "explanation": "The bus is full.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'wet' describes the…",
+   "choices": [
+    {
+     "text": "streets",
+     "correct": true
+    },
+    {
+     "text": "tea",
+     "correct": false
+    },
+    {
+     "text": "coat",
+     "correct": false
+    }
+   ],
+   "explanation": "The streets are wet.",
+   "sentence": 2
+  },
+  {
+   "kind": "cloze",
+   "prompt": "At home I drink hot ____ and read a book.",
+   "choices": [
+    {
+     "text": "tea",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "slug": "en-my-family",
+ "language": "en",
+ "title": "My family",
+ "summary": "A short description of a small family.",
+ "topic": "family",
+ "topicTitleEn": "Family",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 3,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "I have a small family.",
+    "vi": "Gia đình tôi nhỏ."
+   },
+   {
+    "text": "My father is a teacher and my mother is a nurse.",
+    "vi": "Bố tôi là giáo viên và mẹ tôi là y tá."
+   }
+  ],
+  [
+   {
+    "text": "I have one sister.",
+    "vi": "Tôi có một người chị (em) gái."
+   },
+   {
+    "text": "Her name is Lin.",
+    "vi": "Tên của cô ấy là Lin."
+   },
+   {
+    "text": "She is ten years old and she likes music.",
+    "vi": "Cô ấy mười tuổi và thích âm nhạc."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "family",
+   "headword": "family",
+   "lexemeRef": "26f734da-41ed-593a-9d91-75c19a904479"
+  },
+  {
+   "surface": "father",
+   "headword": "father",
+   "lexemeRef": "8c9f7dca-abb0-51cc-8b08-d98431e1beb0"
+  },
+  {
+   "surface": "mother",
+   "headword": "mother",
+   "lexemeRef": "cfc4a953-492f-5494-906f-2651689de963"
+  },
+  {
+   "surface": "nurse",
+   "headword": "nurse",
+   "pos": "noun",
+   "lexemeRef": "c91f9b8d-0b33-56c7-854f-8ae43c01f717"
+  },
+  {
+   "surface": "sister",
+   "headword": "sister",
+   "lexemeRef": "6e573221-e2d4-5382-9231-57e927a706ba"
+  },
+  {
+   "surface": "music",
+   "headword": "music",
+   "lexemeRef": "8f42b528-d757-5e3e-acaa-82237d04954f"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "What is the speaker's mother's job?",
+   "choices": [
+    {
+     "text": "She is a nurse",
+     "correct": true
+    },
+    {
+     "text": "She is a teacher",
+     "correct": false
+    },
+    {
+     "text": "She is a doctor",
+     "correct": false
+    }
+   ],
+   "explanation": "The second sentence says my mother is a nurse.",
+   "sentence": 1
+  },
+  {
+   "kind": "tf",
+   "prompt": "The speaker has two sisters.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": false
+    },
+    {
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "explanation": "The text says I have one sister.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'small' describes the…",
+   "choices": [
+    {
+     "text": "family",
+     "correct": true
+    },
+    {
+     "text": "music",
+     "correct": false
+    },
+    {
+     "text": "name",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence: a small family.",
+   "sentence": 0
+  },
+  {
+   "kind": "cloze",
+   "prompt": "She is ten years old and she likes ____.",
+   "choices": [
+    {
+     "text": "music",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 4
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

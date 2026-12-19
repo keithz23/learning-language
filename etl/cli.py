@@ -17,7 +17,9 @@ from etl.report import write_staging
 from etl.schema import create_content_db
 from etl import topics as topics_mod
 from etl import learning as learning_mod
+from etl import reading as reading_mod
 from etl import curriculum as curriculum_mod
+from etl import content as content_mod
 from etl import review as review_mod
 from etl import oewn as oewn_mod
 
@@ -339,8 +341,79 @@ def run_validate_learning(args) -> int:
     return 0
 
 
+def run_build_reading(args) -> int:
+    """Phase 8 slice A: build a reading pack from a JSON spec. Unapproved passages are refused."""
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    dictionary = Path(args.dictionary) if args.dictionary else None
+    pack = reading_mod.build_reading_pack(Path(args.store), spec, dictionary_pack_dir=dictionary, require_real=args.require_real)
+    print(f"reading pack: {pack}")
+    return 0
+
+
+def run_validate_reading(args) -> int:
+    dictionary = Path(args.dictionary) if args.dictionary else None
+    report = reading_mod.validate_reading_pack(Path(args.pack), dictionary, require_real=args.require_real)
+    print(json.dumps(report, sort_keys=True, ensure_ascii=False))
+    return 0
+
+
+def run_content(args) -> int:
+    """Content track: validate / resolve / coverage / build reading packs from reviewable drafts (curriculum/reading)."""
+    root = Path(args.root)
+    if args.action == "coverage":
+        print(json.dumps(content_mod.coverage(root), ensure_ascii=False, indent=1, sort_keys=True))
+        return 0
+    drafts = content_mod.load_all(root)
+    dictionary = Path(args.dictionary) if args.dictionary else None
+    bad = 0
+    for d in drafts:
+        for p in content_mod.validate(d):
+            print(f"{d.get('language')}/{d.get('slug')}: {p}")
+            bad += 1
+    if args.action == "validate":
+        if dictionary:
+            for d in drafts:
+                for p in content_mod.check_refs(d, dictionary):
+                    print(f"{d['language']}/{d['slug']}: {p}")
+                    bad += 1
+        print(f"{len(drafts)} drafts, {bad} problems")
+        return 1 if bad else 0
+    if bad:
+        raise PackError("fix the problems above first")
+    if not dictionary:
+        raise UsageError("--dictionary is required")
+    if args.action == "resolve":
+        unresolved = 0
+        for d in drafts:
+            res = content_mod.resolve(d, dictionary)
+            content_mod.save(root, d)
+            for r in res:
+                if r["status"] != "resolved":
+                    unresolved += 1
+                    print(f"{d['language']}/{d['slug']}: {r['headword']}: {r['status']} " + "; ".join(f"{c['lemma']} ({c['pos']}): {c['gloss'][:40]}" for c in r["candidates"][:4]))
+        print(f"resolved references written; {unresolved} unresolved")
+        return 1 if unresolved else 0
+    # build
+    ref = pack_mod_ref(dictionary)
+    spec, included, skipped = content_mod.assemble(drafts, pack_id=args.pack_id, pack_version=args.pack_version, dictionary_ref=ref, preview=args.preview)
+    for k, v in sorted(skipped.items()):
+        print(f"skipped {k}: {v}")
+    if not included:
+        print("nothing to build: no draft is approved on every facet", file=sys.stderr)
+        return 3
+    pack = reading_mod.build_reading_pack(Path(args.store), spec, dictionary_pack_dir=dictionary, require_real=not args.preview)
+    print(f"reading pack: {pack}  ({len(included)} passages{', PREVIEW: unreviewed drafts, fixture, never bundle' if args.preview else ''})")
+    return 0
+
+
+def pack_mod_ref(dictionary: Path) -> dict:
+    m = json.loads((dictionary / "manifest.json").read_text(encoding="utf-8"))
+    base = (m.get("derivedFrom") or {}).get("packId", m["packId"])
+    return {"packId": base, "minPackVersion": str(m["packVersion"]), "schemaVersion": m["schemaVersion"]}
+
+
 def run_review_server(args) -> int:
-    srv = review_mod.serve(Path(args.root), args.port)
+    srv = review_mod.serve(Path(args.root), args.port, Path(args.dictionary) if getattr(args, 'dictionary', None) else None)
     print(f"review tool: http://127.0.0.1:{srv.server_address[1]}/  (Ctrl+C to stop; edits curriculum CSVs in {args.root})")
     try:
         srv.serve_forever()
@@ -434,6 +507,23 @@ def main(argv=None) -> int:
     vl.add_argument("pack")
     vl.add_argument("--dictionary")
     vl.add_argument("--require-real", action="store_true")
+    br = sub.add_parser("build-reading", help="build a reading pack from a JSON spec (Phase 8 slice A)")
+    br.add_argument("--spec", required=True)
+    br.add_argument("--store", default="processed")
+    br.add_argument("--dictionary", help="dictionary pack directory (refs are checked against it)")
+    br.add_argument("--require-real", action="store_true", help="refuse a fixture pack")
+    vr = sub.add_parser("validate-reading", help="validate a reading pack directory (Phase 8 slice A)")
+    vr.add_argument("pack")
+    vr.add_argument("--dictionary")
+    vr.add_argument("--require-real", action="store_true")
+    ct = sub.add_parser("content", help="content track: reviewable draft reading passages (curriculum/reading)")
+    ct.add_argument("action", choices=["validate", "resolve", "coverage", "build"])
+    ct.add_argument("--root", default="curriculum")
+    ct.add_argument("--dictionary", help="dictionary pack directory (lexeme references are resolved/checked against it)")
+    ct.add_argument("--store", default="processed")
+    ct.add_argument("--pack-id", default="reading-original")
+    ct.add_argument("--pack-version", default=None)
+    ct.add_argument("--preview", action="store_true", help="UNREVIEWED drafts into a labelled fixture pack for sideloading onto a test device")
     cu = sub.add_parser("curriculum", help="generate/validate/summarize English starter lists (slice C)")
     cu.add_argument("--candidates", default="curriculum/en/_candidates")
     cu.add_argument("--out", default="curriculum/en")
@@ -448,6 +538,7 @@ def main(argv=None) -> int:
     cu.add_argument("--generate", action="store_true", help="create or refresh the lists from candidates")
     rv = sub.add_parser("review-server", help="local review tool for the starter lists (127.0.0.1 only)")
     rv.add_argument("--root", default="curriculum")
+    rv.add_argument("--dictionary", help="dictionary pack directory: shows vocabulary candidates in the reading review")
     rv.add_argument("--port", type=int, default=8765)
     try:
         args = parser.parse_args(argv)
@@ -466,6 +557,14 @@ def main(argv=None) -> int:
             return run_build_learning(args)
         if args.cmd == "validate-learning":
             return run_validate_learning(args)
+        if args.cmd == "content":
+            if args.action == "build" and not args.pack_version:
+                args.pack_version = datetime.date.today().strftime("%Y%m%d")
+            return run_content(args)
+        if args.cmd == "build-reading":
+            return run_build_reading(args)
+        if args.cmd == "validate-reading":
+            return run_validate_reading(args)
         return run_derive_device(args) if args.cmd == "derive-device" else run_build(args)
     except UsageError as e:
         print(f"usage error: {e}", file=sys.stderr)

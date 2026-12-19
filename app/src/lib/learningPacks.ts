@@ -24,11 +24,27 @@ async function openChecked(dir: Directory, manifest: LearningManifest): Promise<
   }
 }
 
+/**
+ * Clean up what an install cut short (app killed, storage full) leaves behind: `.tmp-*` staging folders, and a version folder with no
+ * manifest (the manifest is written last, so such a folder never held a usable pack). Holds no user data. Failures are ignored: the next launch retries.
+ */
+export function sweepInterrupted(root: Directory): void {
+  try {
+    for (const d of root.list()) {
+      if (!(d instanceof Directory)) continue;
+      if (d.name.startsWith(".tmp-")) { d.delete(); continue; }
+      if (d.name.startsWith(".")) continue;
+      for (const v of d.list()) if (v instanceof Directory && !v.name.startsWith(".") && !new File(v, "manifest.json").exists) v.delete();
+    }
+  } catch {}
+}
+
 /** Open every installed learning pack that matches the active dictionary. Problems are returned, not thrown. */
 export async function loadLearningPacks(active: { packId: string; packVersion: string }): Promise<{ packs: OpenLearningPack[]; issues: LearningPackIssue[] }> {
   const packs: OpenLearningPack[] = [], issues: LearningPackIssue[] = [];
   const root = learningDir();
   if (!root.exists) return { packs, issues };
+  sweepInterrupted(root);
   for (const idDir of root.list()) {
     if (!(idDir instanceof Directory) || idDir.name.startsWith(".")) continue;
     for (const verDir of idDir.list()) {
@@ -68,12 +84,14 @@ async function sha256File(file: File): Promise<string> {
 export async function installLearningPack(picked: File[], active: { packId: string; packVersion: string }): Promise<LearningManifest> {
   const mf = picked.find((f) => f.name === "manifest.json"), dbf = picked.find((f) => f.name === "learning.sqlite");
   if (!mf || !dbf) throw new LearningPackError("Select both manifest.json and learning.sqlite.");
-  const m = parseLearningManifest(await mf.text());
+  const mtext = await mf.text();
+  const m = parseLearningManifest(mtext);
   if (!dictionaryCompatible(m, active)) throw new LearningPackError("This pack was built for a different dictionary version.");
   if ((dbf.size ?? -1) !== m.artifact.bytes) throw new LearningPackError("learning.sqlite size does not match the manifest.");
   const root = learningDir();
   root.create({ intermediates: true, idempotent: true });
   const finalDir = new Directory(root, m.packId, m.packVersion);
+  if (finalDir.exists && !new File(finalDir, "manifest.json").exists) finalDir.delete(); // leftover of an install that was cut short
   if (finalDir.exists) throw new LearningPackError("This learning pack version is already installed.");
   const tmp = new Directory(root, `.tmp-${Date.now()}`);
   try {
@@ -81,13 +99,14 @@ export async function installLearningPack(picked: File[], active: { packId: stri
     const tdb = new File(tmp, "learning.sqlite");
     await dbf.copy(tdb);
     if (tdb.size !== m.artifact.bytes || (await sha256File(tdb)) !== m.artifact.sha256) throw new LearningPackError("Hash check failed: the file is damaged or was changed.");
-    new File(tmp, "manifest.json").write(await mf.text());
+    new File(tmp, "manifest.json").write(mtext);
     const probe = await openChecked(tmp, m);
     await probe.closeAsync();
     new Directory(root, m.packId).create({ intermediates: true, idempotent: true });
     finalDir.create({ intermediates: true, idempotent: true });
     tdb.move(new File(finalDir, "learning.sqlite"));
-    new File(tmp, "manifest.json").move(new File(finalDir, "manifest.json"));
+    // Written in place (as the dictionary installer does), not moved: a moved manifest went missing on a real device.
+    new File(finalDir, "manifest.json").write(mtext);
     return m;
   } catch (e) {
     if (finalDir.exists && !new File(finalDir, "manifest.json").exists) finalDir.delete();

@@ -1,0 +1,184 @@
+{
+ "slug": "en-my-morning",
+ "language": "en",
+ "title": "My morning",
+ "summary": "A simple morning: waking up, breakfast and going to work.",
+ "topic": "daily-routines",
+ "topicTitleEn": "Daily routines",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 1,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "I wake up at seven o'clock.",
+    "vi": "Tôi thức dậy lúc bảy giờ."
+   },
+   {
+    "text": "I brush my teeth and wash my face.",
+    "vi": "Tôi đánh răng và rửa mặt."
+   },
+   {
+    "text": "Then I eat breakfast with my family.",
+    "vi": "Sau đó tôi ăn sáng cùng gia đình."
+   }
+  ],
+  [
+   {
+    "text": "At eight o'clock I go to work by bus.",
+    "vi": "Lúc tám giờ tôi đi làm bằng xe buýt."
+   },
+   {
+    "text": "I like my morning because it is quiet.",
+    "vi": "Tôi thích buổi sáng của mình vì nó yên tĩnh."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "breakfast",
+   "headword": "breakfast",
+   "lexemeRef": "db017915-24b6-5b2a-a4cd-0a75ee7b920e"
+  },
+  {
+   "surface": "family",
+   "headword": "family",
+   "lexemeRef": "26f734da-41ed-593a-9d91-75c19a904479"
+  },
+  {
+   "surface": "bus",
+   "headword": "bus",
+   "lexemeRef": "a42b52eb-5cb1-538a-9ec4-aa75ec524321"
+  },
+  {
+   "surface": "work",
+   "headword": "work",
+   "pos": "noun",
+   "lexemeRef": "ad8b449a-5b8d-5fba-9cab-99e0fc374114"
+  },
+  {
+   "surface": "teeth",
+   "headword": "tooth",
+   "lexemeRef": "cd825bb0-f6fd-5c66-95f4-fc4e745a4a43"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "What time does the speaker wake up?",
+   "choices": [
+    {
+     "text": "At seven",
+     "correct": true
+    },
+    {
+     "text": "At six",
+     "correct": false
+    },
+    {
+     "text": "At eight",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence says seven o'clock.",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "The speaker goes to work by bus.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": true
+    },
+    {
+     "text": "False",
+     "correct": false
+    }
+   ],
+   "explanation": "The fourth sentence says the speaker goes to work by bus.",
+   "sentence": 3
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'quiet' describes the…",
+   "choices": [
+    {
+     "text": "morning",
+     "correct": true
+    },
+    {
+     "text": "bus",
+     "correct": false
+    },
+    {
+     "text": "breakfast",
+     "correct": false
+    }
+   ],
+   "explanation": "The speaker likes the morning because it is quiet.",
+   "sentence": 4
+  },
+  {
+   "kind": "cloze",
+   "prompt": "Then I eat ____ with my family.",
+   "choices": [
+    {
+     "text": "breakfast",
+     "correct": true
+    }
+   ],
+   "explanation": "The third sentence.",
+   "sentence": 2
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "slug": "zh-my-family",
+ "language": "zh",
+ "title": "我的家人",
+ "summary": "A person introduces five family members and what they like.",
+ "topic": "zh-family",
+ "topicTitleEn": "Family",
+ "topicTitleZh": "家人",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 3,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "我家有五個人：爸爸、媽媽、哥哥、妹妹和我。",
+    "vi": "Nhà tôi có năm người: bố, mẹ, anh trai, em gái và tôi."
+   },
+   {
+    "text": "爸爸是老師，媽媽在醫院工作。",
+    "vi": "Bố là giáo viên, mẹ làm việc ở bệnh viện."
+   }
+  ],
+  [
+   {
+    "text": "哥哥喜歡打籃球，妹妹喜歡畫畫。",
+    "vi": "Anh trai thích chơi bóng rổ, em gái thích vẽ."
+   },
+   {
+    "text": "我們每天晚上一起吃飯。",
+    "vi": "Mỗi tối cả nhà cùng ăn cơm."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "爸爸",
+   "headword": "爸爸",
+   "lexemeRef": "55dc676e-5f8d-58cd-b8b3-1b8c61743519"
+  },
+  {
+   "surface": "媽媽",
+   "headword": "媽媽",
+   "lexemeRef": "9ff2c305-4146-5fcb-a248-53970e5e3bb6"
+  },
+  {
+   "surface": "哥哥",
+   "headword": "哥哥",
+   "lexemeRef": "e03e702a-5f99-579d-a802-c308213da071"
+  },
+  {
+   "surface": "妹妹",
+   "headword": "妹妹",
+   "lexemeRef": "8662ee1f-70d9-580e-bbe1-eaf6c84f4e9c"
+  },
+  {
+   "surface": "醫院",
+   "headword": "醫院",
+   "lexemeRef": "02fbda46-ffb9-5006-8f03-071a23c26bad"
+  },
+  {
+   "surface": "老師",
+   "headword": "老師",
+   "lexemeRef": "dec8d871-968b-5a45-b126-4a80d0c5bab5"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "爸爸做什麼工作？",
+   "choices": [
+    {
+     "text": "老師",
+     "correct": true
+    },
+    {
+     "text": "醫生",
+     "correct": false
+    },
+    {
+     "text": "學生",
+     "correct": false
+    }
+   ],
+   "explanation": "The second sentence: 爸爸是老師.",
+   "sentence": 1
+  },
+  {
+   "kind": "tf",
+   "prompt": "他家有四個人。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": false
+    },
+    {
+     "text": "錯",
+     "correct": true
+    }
+   ],
+   "explanation": "The text says 五個人 (five people).",
+   "sentence": 0
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「妹妹喜歡畫畫」的「畫畫」是什麼意思？",
+   "choices": [
+    {
+     "text": "to draw or paint",
+     "correct": true
+    },
+    {
+     "text": "to sing",
+     "correct": false
+    },
+    {
+     "text": "to cook",
+     "correct": false
+    }
+   ],
+   "explanation": "畫畫 means drawing or painting.",
+   "sentence": 2
+  },
+  {
+   "kind": "cloze",
+   "prompt": "我們每天晚上一起____。",
+   "choices": [
+    {
+     "text": "吃飯",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

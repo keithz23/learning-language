@@ -77,3 +77,7 @@ Validate hashes, path containment, file sizes, supported schema, MIME/allowed ex
 
 ## Suggested implementation boundary
 ETL Python on Mac builds portable pack. Android only validates/reads pack; use pure TS shared logic and platform-specific filesystem/SQLite adapters. Avoid runtime bulk import. Start with manual offline file transfer. User export/import and any later sync must keep stable IDs and reconcile conflicts; do not copy a live SQLite DB without safe backup/checkpoint.
+
+## Authored reading content (Phase 8 content track)
+Original passages are authored as reviewable drafts in `curriculum/reading/<lang>/<slug>.json` and assembled into a reading pack (`reading.sqlite` v1) by `etl.content` + `etl.reading`. Draft fields beyond the pack schema (`grammar`, `audio`, `explanationVi`) are validated and kept, not packed. Evidence: vocabulary references and questions ship as `reviewed` only after a named person approved that facet; sentence translations (Vietnamese) likewise. `generated` never ships. AI-assisted drafts record `generation.method`; the curated level is `reading-curated` / "Reading (curated)" with labels `Beginner 1|2`. See `docs/CONTENT_REVIEW.md`.
+

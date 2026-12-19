@@ -1,6 +1,63 @@
 # Status
 
+**Phase 8 closed 2026-12-19 (local checkpoint commit, not pushed). Content track established: 20 draft passages, all pending review. Latest APK for device testing: `dist/learning-language-p8b-debugsigned.apk` + sideload pack `dist/phase8-draft-preview/`.**
+
+**Phase 8 (reading and immersion) implemented, uncommitted, awaiting your review; see the Phase 8 section first.**
+
 **Phase 0–6.2 A–C are committed (latest `aff10f8`, unpushed). Uncommitted: Phase 7 and Phase 7.1 (text learning, credits, review tool, starter-pack pipeline, English definitions from Open English WordNet, bundled learning-pack support, new APK). Phase 7 is NOT complete: no starter content is approved. Final stabilization (p71d) fixed a P1 upgrade defect and the 4 open observations are resolved or deferred with reasons (see "Phase 7.1 final stabilization"). Content release is blocked on human review of the 475 starter entries.** See the "Phase 7.1" section.
+
+## Phase 8 closure and content track (2026-12-19)
+### Crash investigation
+- `java.lang.AssertionError: Pausing an activity that is not the current activity` in `ReactHostImpl.onHostPause` (Phase 7.1 S6 upgrade test and logcat 11:15): thrown inside React Native 0.85 / Expo lifecycle glue (`ReactHostImpl.kt:283` via `ReactActivityDelegateWrapper`), with no project frame in the stack. It occurred during `adb install -r` / `am start` while the emulator itself was unstable (the same crash buffer shows `com.android.phone` DeadSystemException at 11:05 and a Bluetooth SIGABRT at 11:07). **Not reproduced**: 16 home/relaunch cycles, 3 task-switch/back cycles and 2 reinstalls with immediate relaunch gave no crash. Classified framework/emulator-lifecycle race, not an application defect; no fix possible in project code; kept as a watch item (BACKLOG). The phone/Bluetooth entries are Android system processes, not the app.
+- Reading-position persistence with a passage longer than one screen (40+ paragraphs): scrolled to ≈paragraph 10, left, force-stopped and relaunched: library showed "Continue reading … 18% read"; reopening resumed at paragraph 9. PASS.
+- Interrupted pack install: a real kill-during-copy could not be driven on the emulator (the APK is not debuggable, so `run-as` cannot create a half-installed folder). Found and fixed by inspection a gap: `.tmp-*` staging folders from a killed install were never cleaned. New `sweepInterrupted()` (reading and learning pack loaders) deletes `.tmp-*` folders and version folders without a manifest (the manifest is written last) at every launch. Device simulation of the interrupted state **NOT RUN**; the sweep is untested glue code (reviewed only).
+
+### Regression after the changes
+App `npm test` 145/145, `tsc` clean; Python full suite 487 tests OK (231 s) including 15 new content-track tests.
+
+### Content track
+- `etl/content.py` + `curriculum/reading/<lang>/*.json`: reviewable drafts with per-facet review (text, translation, vocab, questions, labels, source), generation provenance, vocabulary resolution against the dictionary, assembly into the existing reading pack. CLI `content validate|resolve|coverage|build`. Review tool: `review-server` now also serves `/reading` (edit, approve, reject, request correction; edits reset the touched facet). Procedure: `docs/CONTENT_REVIEW.md`.
+- **Draft coverage: 10 English + 10 Traditional Chinese beginner passages (91 sentences, 80 questions, 102 vocabulary references, all resolved to dictionary lexemes), daily-life topics, Vietnamese translation of every sentence. Approved: 0.** Authored by an AI assistant; nobody has checked naturalness, the Vietnamese or answer keys.
+- Device test build: `content build --preview` makes a labelled fixture pack (refused by `--require-real` and by the app's bundling gate), kept OUT of the APK and sideloaded; the app shows "UNREVIEWED DRAFT" on every such passage and translation.
+
+## Phase 8 — Advanced Reading & Immersion (2026-12-19, slices A–F implemented, uncommitted; baseline `e3468dd`; physical device NOT RUN)
+Phase 7.1 checkpoint was committed as `e3468dd` (not pushed). Phase 8 changes are uncommitted and not pushed. **Latest APK: `dist/learning-language-p8a-debugsigned.apk`** (184,011,830 B, sha256 `7be6fca05cdfaf11a1a42f7de1e09602b1434379daaa21e595758cb11f74e744`, Android Debug certificate `fac61745…3b9c` (not a release signature), only the internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, no INTERNET, arm64-v8a, bundled dictionary `phase0-real` 20261219, no reading or learning packs bundled). `p71c` still has the upgrade defect; `p71d` is superseded.
+
+### Feature completion matrix
+| Requirement | State | Evidence |
+|---|---|---|
+| Reading pack kind, builder, validator (A) | Done | `etl/reading.py`, `data/schema/reading.sql`, CLI `build-reading` / `validate-reading`; 20 Python tests; refs checked against the real 20261219 dictionary |
+| Pending content cannot enter a pack | Done | builder refuses any status but `approved`; schema `CHECK review_status='approved'`; app re-checks at open; tests |
+| Library: both languages, built-in + imported, topics, difficulty labels, reading time, progress, recent, bookmarks, continue (B) | Done, emulator-verified with a synthetic fixture pack | `library.ts`, `readingState.ts`, `(tabs)/read.tsx`; user schema v6 |
+| Level labels: curated never posed as official | Done | `reading-curated` → "Reading (curated) A1"; official-looking scale without a source release is refused by the builder |
+| Tap-to-lookup, multiple senses, save, mark known, add to review (C) | Done, emulator-verified | `LookupSheet.tsx`; saving adds to the Saved deck (existing FSRS); "known" suspends the card, never deletes history |
+| English inflections | Partial, honest | the dictionary has no English inflection table; rule-based base-form guesses (`morphology.ts`) are labelled as guesses, used for lookup and colouring only. Irregular forms (went, children) are NOT handled |
+| Chinese segmentation | Done, tested | longest match against the dictionary; non-matching Han characters are "not in dictionary"; known limitation: "說明天" splits greedily (no frequency data), adjacent underlined words show no visible boundary |
+| Pinyin | Shown in the lookup sheet where the dictionary has it; not shown above the text |
+| Sentence selection | Done (long-press), translation shown only if the pack stores a source/reviewed one |
+| Font size, line spacing, light/dark, highlight off | Done (`readerPrefs.ts`); dark mode checked on emulator |
+| Vocabulary states unknown/saved/learning/known/not-in-dictionary, per language | Done, emulator-verified | `vocabState.ts` reads `saved_word`, `card`, `review_log`; no second engine |
+| Reading position survives restart | Done, emulator-verified (finished state persisted across app restart) |
+| Comprehension: mcq, true/false, vocabulary in context, cloze, explanations, score (E) | Done, emulator-verified | `exercises.ts`, `quiz/[id].tsx`, `quiz_result` (user schema v7) |
+| Analytics: completed, time, progress, discovered, saved, accuracy, per language (D) | Done, shown on Home | `readingStats.ts` over `reading_state`, `study_session` (activity `reading`), `quiz_result`, `reading_event`; no new analytics store |
+| Offline | Verified on emulator in airplane mode (library, English and Chinese lookup, quiz) |
+| Imported text still supported | Yes; same reader, sentence split and progress |
+| Existing dictionary / lessons / review / FSRS | Not regressed: app 145/145, Python 472/472; S5→S7 user data migrated in place on the emulator (saved word, review, goal, streak, imported text all present) |
+| Dataset / device checks | Physical device, TalkBack, interrupted-install recovery NOT RUN |
+
+### Defect found and fixed on the emulator
+Importing a pack file left no `manifest.json` in the final folder (moved files went missing), so the pack was skipped with "FileSystemFile.textSync … ENOENT". Fixed in `readingPacks.ts` **and `learningPacks.ts`** (the learning-pack importer had the same code and had never run on a device): the manifest is now written in place, and a folder left without a manifest is cleaned up on the next import. Re-verified.
+
+### Reading content coverage, dataset and licensing
+- **No real reading content exists. Production reading packs: 0. Approved passages: 0.** The only passages are three SYNTHETIC fixture passages written for tests (`tests/fixtures/reading/fixture-reading-spec.json`, fixture pack refused by the bundling gate, never in the APK).
+- Sources investigated (web search only; nothing downloaded; licences must be read on the original pages): adapted Sherlock Holmes stories at B1 (public-domain originals; the adaptation site's terms unchecked), an adapted *A Christmas Carol* at A2 (CC BY-NC-SA: non-commercial and share-alike, so not bundleable without a decision), Du Chinese / That's Mandarin open texts (CC BY-NC-SA 4.0, text only, simplified/traditional unclear), Linguapress (no licence found), UniversalCEFR (research collection; per-dataset terms). **No clearly redistributable Traditional Chinese graded source was found.** Public-domain originals (Project Gutenberg, Wikisource) are candidates but are not graded; a person would have to select, level and review them.
+- Next content step needs your decision: which source(s) to download (each download needs approval), or to author original passages, or user-supplied local packs (non-redistributable).
+
+### Tests
+App `npm test` 145/145, `tsc --noEmit` clean; Python full suite 472 tests OK (225 s); related reading-pack tests 20. APK built offline with Gradle.
+
+### Remaining limitations
+Sentence and word UI uses nested `Text` (TalkBack behaviour NOT RUN); adjacent unknown Chinese words are not visually separated; after importing a reading pack the app reloads and lands on Home; Chinese pinyin is not shown above the text; one-time Android `onHostPause` crash from the S6 upgrade test (Phase 7.1) still unexplained; reading-pack delete/management UI does not exist yet (the files can be removed by clearing app data).
 
 ## Phase 6.1/6.2 checkpoint (2026-12-19, planning only; documents uncommitted)
 

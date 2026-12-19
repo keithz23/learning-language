@@ -1,0 +1,184 @@
+{
+ "slug": "en-at-the-market",
+ "language": "en",
+ "title": "At the market",
+ "summary": "A Saturday trip to the market to buy food.",
+ "topic": "shopping",
+ "topicTitleEn": "Shopping",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 2,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "On Saturday I go to the market with my mother.",
+    "vi": "Vào thứ Bảy, tôi đi chợ cùng mẹ."
+   },
+   {
+    "text": "We buy apples, bread and milk.",
+    "vi": "Chúng tôi mua táo, bánh mì và sữa."
+   },
+   {
+    "text": "The apples are red and cheap.",
+    "vi": "Những quả táo màu đỏ và rẻ."
+   }
+  ],
+  [
+   {
+    "text": "My mother pays and I carry the bag.",
+    "vi": "Mẹ trả tiền còn tôi xách túi."
+   },
+   {
+    "text": "We go home at noon.",
+    "vi": "Chúng tôi về nhà lúc giữa trưa."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "market",
+   "headword": "market",
+   "pos": "noun",
+   "lexemeRef": "795b4631-4672-5667-a01f-c874e392d904"
+  },
+  {
+   "surface": "apples",
+   "headword": "apple",
+   "lexemeRef": "65195955-f237-5f86-a66d-03368c827e19"
+  },
+  {
+   "surface": "bread",
+   "headword": "bread",
+   "lexemeRef": "374ada3b-2aaa-5f3d-a058-82707b478e30"
+  },
+  {
+   "surface": "milk",
+   "headword": "milk",
+   "lexemeRef": "5be48f58-ab39-57e4-91e1-68825059c3b7"
+  },
+  {
+   "surface": "bag",
+   "headword": "bag",
+   "lexemeRef": "fae8f1ca-b4fb-5e45-a942-eb3bf5d2d897"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "Who goes to the market with the speaker?",
+   "choices": [
+    {
+     "text": "The speaker's mother",
+     "correct": true
+    },
+    {
+     "text": "The speaker's sister",
+     "correct": false
+    },
+    {
+     "text": "A teacher",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence says with my mother.",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "The apples are expensive.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": false
+    },
+    {
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "explanation": "The apples are red and cheap.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'cheap' means…",
+   "choices": [
+    {
+     "text": "not expensive",
+     "correct": true
+    },
+    {
+     "text": "very old",
+     "correct": false
+    },
+    {
+     "text": "very big",
+     "correct": false
+    }
+   ],
+   "explanation": "Cheap describes the price of the apples.",
+   "sentence": 2
+  },
+  {
+   "kind": "cloze",
+   "prompt": "My mother pays and I carry the ____.",
+   "choices": [
+    {
+     "text": "bag",
+     "correct": true
+    }
+   ],
+   "explanation": "The fourth sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

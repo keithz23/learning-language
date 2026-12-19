@@ -11,6 +11,7 @@ import type { SQLiteDatabase } from "expo-sqlite";
 import { ActivePack, ensureBundledPack, ensurePacksDir, getActivePack, Progress, removeAllPacks, sweepTemp } from "./packs";
 import { LangPrefs, Mode, Settings } from "./logic";
 import { openContent } from './openContent';
+import { installBundledReadingPacks, loadReadingPacks, OpenReadingPack, ReadingPackIssue } from "./readingPacks";
 import { installBundledLearningPacks, LearningPackIssue, loadLearningPacks, OpenLearningPack } from "./learningPacks";
 import { loadSettings, openUserDb, saveEnglishLevel, saveLangPrefs, saveSettings } from "./userDb";
 
@@ -25,6 +26,8 @@ type State =
       user: SQLiteDatabase;
       learning: OpenLearningPack[]; // approved learning packs matching this dictionary (usually none yet)
       learningIssues: LearningPackIssue[];
+      reading: OpenReadingPack[]; // approved reading packs matching this dictionary (usually none yet)
+      readingIssues: ReadingPackIssue[];
     }
   | { status: "error"; message: string };
 
@@ -53,6 +56,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [settings, setSettings] = useState<Settings | null>(null);
   const learningRef = useRef<OpenLearningPack[]>([]);
+  const readingRef = useRef<OpenReadingPack[]>([]);
   const userRef = useRef<SQLiteDatabase | null>(null); // settings only need the user database, whatever the dictionary state is
   const reload = useCallback(async () => {
     // Loads run one after another across the app: a second, concurrent one would race the first on the dictionary files.
@@ -85,7 +89,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
       catch (e: any) { learningIssues = [{ where: "learning-packs", message: String(e?.message ?? e) }]; } // never blocks the dictionary
       learningRef.current = learning;
-      setState({ status: "ready", pack, content, user, learning, learningIssues });
+      for (const old of readingRef.current) await old.db.closeAsync().catch(() => {});
+      let reading: OpenReadingPack[] = [], readingIssues: ReadingPackIssue[] = [];
+      try {
+        const bundledIssues = await installBundledReadingPacks(pack);
+        ({ packs: reading, issues: readingIssues } = await loadReadingPacks(pack));
+        readingIssues = [...bundledIssues, ...readingIssues];
+      }
+      catch (e: any) { readingIssues = [{ where: "reading-packs", message: String(e?.message ?? e) }]; } // never blocks the dictionary
+      readingRef.current = reading;
+      setState({ status: "ready", pack, content, user, learning, learningIssues, reading, readingIssues });
     } catch (e: any) {
       setState({ status: "error", message: String(e?.message ?? e) });
     }

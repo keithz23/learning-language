@@ -1,0 +1,184 @@
+{
+ "slug": "en-lunch-time",
+ "language": "en",
+ "title": "Lunch time",
+ "summary": "Ordering lunch at a small restaurant.",
+ "topic": "food-drinks",
+ "topicTitleEn": "Food and drinks",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 5,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "It is twelve o'clock, and I am hungry.",
+    "vi": "Bây giờ là mười hai giờ và tôi đói."
+   },
+   {
+    "text": "I go to a small restaurant near my office.",
+    "vi": "Tôi đến một nhà hàng nhỏ gần văn phòng."
+   }
+  ],
+  [
+   {
+    "text": "I order rice, soup and fish.",
+    "vi": "Tôi gọi cơm, canh và cá."
+   },
+   {
+    "text": "The food is hot and very good.",
+    "vi": "Đồ ăn nóng và rất ngon."
+   },
+   {
+    "text": "I pay and walk back to work.",
+    "vi": "Tôi trả tiền rồi đi bộ về chỗ làm."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "hungry",
+   "headword": "hungry",
+   "lexemeRef": "15530635-910a-51f1-8d9c-17db9d0f6caa"
+  },
+  {
+   "surface": "restaurant",
+   "headword": "restaurant",
+   "lexemeRef": "eb51bc0f-756b-5b6b-b155-88533358a0b7"
+  },
+  {
+   "surface": "rice",
+   "headword": "rice",
+   "lexemeRef": "8f528ac9-6332-57ff-b8f5-5ac4775489ad"
+  },
+  {
+   "surface": "soup",
+   "headword": "soup",
+   "lexemeRef": "475941eb-31f7-5e0d-aefa-f1d57bef33fd"
+  },
+  {
+   "surface": "fish",
+   "headword": "fish",
+   "pos": "noun",
+   "lexemeRef": "346eefd4-e90d-5903-a807-b6a0b542c37e"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "Where is the restaurant?",
+   "choices": [
+    {
+     "text": "Near the speaker's office",
+     "correct": true
+    },
+    {
+     "text": "Near the speaker's house",
+     "correct": false
+    },
+    {
+     "text": "Near a school",
+     "correct": false
+    }
+   ],
+   "explanation": "The second sentence says near my office.",
+   "sentence": 1
+  },
+  {
+   "kind": "tf",
+   "prompt": "The speaker orders meat.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": false
+    },
+    {
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "explanation": "The speaker orders rice, soup and fish.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'hungry' means the speaker wants…",
+   "choices": [
+    {
+     "text": "to eat",
+     "correct": true
+    },
+    {
+     "text": "to sleep",
+     "correct": false
+    },
+    {
+     "text": "to walk",
+     "correct": false
+    }
+   ],
+   "explanation": "At twelve o'clock the speaker is hungry, so goes to a restaurant.",
+   "sentence": 0
+  },
+  {
+   "kind": "cloze",
+   "prompt": "I order rice, soup and ____.",
+   "choices": [
+    {
+     "text": "fish",
+     "correct": true
+    }
+   ],
+   "explanation": "The third sentence.",
+   "sentence": 2
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

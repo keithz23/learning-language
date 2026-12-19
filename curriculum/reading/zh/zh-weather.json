@@ -1,0 +1,180 @@
+{
+ "slug": "zh-weather",
+ "language": "zh",
+ "title": "今天的天氣",
+ "summary": "A rainy, cold day on the way home.",
+ "topic": "zh-weather",
+ "topicTitleEn": "Weather",
+ "topicTitleZh": "天氣",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 4,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "今天下雨，天氣很冷。",
+    "vi": "Hôm nay trời mưa và rất lạnh."
+   },
+   {
+    "text": "我穿了外套，也帶了雨傘。",
+    "vi": "Tôi mặc áo khoác và cũng mang theo ô."
+   }
+  ],
+  [
+   {
+    "text": "路上有很多車，公車也很擠。",
+    "vi": "Trên đường có nhiều xe, xe buýt cũng rất đông."
+   },
+   {
+    "text": "回到家，我喝了一杯熱茶。",
+    "vi": "Về đến nhà, tôi uống một tách trà nóng."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "下雨",
+   "headword": "下雨",
+   "lexemeRef": "68c1744d-7b66-5dc7-91d2-3a9f463e770e"
+  },
+  {
+   "surface": "天氣",
+   "headword": "天氣",
+   "lexemeRef": "fcd05cdf-13c9-59a0-8b45-17713ed6e405"
+  },
+  {
+   "surface": "外套",
+   "headword": "外套",
+   "lexemeRef": "ba2ff9b5-0129-593d-8ed6-32491dc9046a"
+  },
+  {
+   "surface": "雨傘",
+   "headword": "雨傘",
+   "lexemeRef": "f8fbc796-943e-5fc1-9e9b-3eee77445fe2"
+  },
+  {
+   "surface": "公車",
+   "headword": "公車",
+   "lexemeRef": "33da6ede-d42b-5172-9971-9f2e633aa9a1"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "今天的天氣怎麼樣？",
+   "choices": [
+    {
+     "text": "下雨，很冷",
+     "correct": true
+    },
+    {
+     "text": "很熱",
+     "correct": false
+    },
+    {
+     "text": "很晴朗",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence: 下雨,天氣很冷.",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "公車很擠。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": true
+    },
+    {
+     "text": "錯",
+     "correct": false
+    }
+   ],
+   "explanation": "The third sentence says 公車也很擠.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「擠」在這裡的意思是？",
+   "choices": [
+    {
+     "text": "crowded",
+     "correct": true
+    },
+    {
+     "text": "empty",
+     "correct": false
+    },
+    {
+     "text": "new",
+     "correct": false
+    }
+   ],
+   "explanation": "公車很擠: the bus is full of people.",
+   "sentence": 2
+  },
+  {
+   "kind": "cloze",
+   "prompt": "回到家，我喝了一杯____茶。",
+   "choices": [
+    {
+     "text": "熱",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

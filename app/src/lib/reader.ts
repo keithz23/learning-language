@@ -91,6 +91,39 @@ export async function addText(db: SQLiteDatabase, lang: Lang, title: string, bod
 }
 export const listTexts = (db: SQLiteDatabase, lang: Lang) =>
   db.getAllAsync<ReaderText>("SELECT id, language_code, title, '' AS body, created_at_utc FROM reader_text WHERE language_code = ? ORDER BY created_at_utc DESC", [lang]);
+/** Titles with their length in characters (for the library), without loading every body. */
+export const listTextSummaries = (db: SQLiteDatabase, lang: Lang) =>
+  db.getAllAsync<Omit<ReaderText, "body"> & { chars: number }>("SELECT id, language_code, title, created_at_utc, LENGTH(body) AS chars FROM reader_text WHERE language_code = ? ORDER BY created_at_utc DESC", [lang]);
 export const getText = (db: SQLiteDatabase, id: string) =>
   db.getFirstAsync<ReaderText>("SELECT id, language_code, title, body, created_at_utc FROM reader_text WHERE id = ?", [id]);
 export const deleteText = async (db: SQLiteDatabase, id: string) => { await db.runAsync("DELETE FROM reader_text WHERE id = ?", [id]); };
+
+const SENTENCE_END = /[^.!?。！？…]*(?:[.!?。！？…]+["'”’)）」』]*|$)\s*/gu;
+/**
+ * Split a paragraph into sentences for sentence selection in imported texts. Terminators: . ! ? … 。！？ (a closing quote or bracket
+ * stays with its sentence). English "." inside a number or abbreviation is not detected as special: a rare wrong split only changes
+ * which words are highlighted when a sentence is selected. Concatenating the pieces always gives back the paragraph.
+ */
+export function splitSentences(paragraph: string): string[] {
+  const out: string[] = [];
+  for (const m of paragraph.matchAll(SENTENCE_END)) if (m[0]) out.push(m[0]);
+  return out.length ? out : paragraph ? [paragraph] : [];
+}
+
+export type ReadToken = { text: string; kind: "word" | "unrecognized" | "plain"; key: string | null };
+/** Normalised dictionary key of a surface form: English is case-folded, Chinese is used as is. */
+export const wordKey = (surface: string, lang: Lang): string => (lang === "en" ? surface.normalize("NFC").toLowerCase() : surface);
+/**
+ * Tokens for display. Chinese: dictionary words by longest match; every other Han character is "unrecognized" (no dictionary entry)
+ * and tappable; English: every word is a "word" until the dictionary says otherwise (see vocabState.ts).
+ */
+export function readTokens(text: string, lang: Lang, known: Set<string>): ReadToken[] {
+  const out: ReadToken[] = [];
+  const plain = (t: string) => { const l = out[out.length - 1]; if (l && l.kind === "plain") l.text += t; else out.push({ text: t, kind: "plain", key: null }); };
+  for (const t of tokenize(text, lang, known)) {
+    if (t.word) out.push({ text: t.text, kind: "word", key: wordKey(t.text, lang) });
+    else if (lang === "zh") for (const ch of [...t.text]) { if (CJK.test(ch)) out.push({ text: ch, kind: "unrecognized", key: ch }); else plain(ch); }
+    else plain(t.text);
+  }
+  return out;
+}

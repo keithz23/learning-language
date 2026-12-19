@@ -141,3 +141,20 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Unmatched OEWN cases (254 words with a WordNet POS, e.g. compounds spelled differently, derived adverbs) could be mapped by a reviewed alias table; not guessed.
 - No Vietnamese glosses, IPA, zhuyin, audio or sentences yet; Chinese has no levels and no lessons (`curriculum/zh/README.md`).
 - `app/android/app/build` intermediates were deleted to free disk; the next Gradle build regenerates them (about 1 GB).
+
+## Phase 8 follow-ups (2026-12-19)
+- **Content (blocks a content release):** no approved reading passages; choose sources (each download needs approval) or author original passages; a review workflow for reading passages (the existing review tool covers starter vocabulary only; slice A defines `review.status` in the spec but there is no passage review UI).
+- Reading-pack management UI (list, remove) and a retry that does not drop to Home after import.
+- English irregular inflections (needs a sourced list); Chinese pinyin above text; visible word boundaries between adjacent Chinese words.
+- Sentence translations: none stored anywhere yet (Tatoeba is the planned source, needs approval).
+- TalkBack check of tappable words inside paragraphs (NOT RUN); physical-device pass; interrupted pack-install recovery test.
+- Quiz: no per-question history, spaced re-asking of missed questions, or vocabulary-question → card link.
+
+## Phase 8 closure follow-ups (2026-12-19)
+- **Content blockers:** no passage is approved. Needs a Traditional Chinese (Taiwan) reviewer and a Vietnamese reviewer; the owner must set the licence of original content (then `redistributable` can become true and a reviewed pack can be bundled).
+- Draft improvements: `explanationVi`, grammar references, example sentences beyond the passage's own sentences, audio/transcript references (pack schema v2 together with Phase 9).
+- Review tool: no per-question "approve/reject" granularity (facet level only); no diff view; no reviewer-assignment; vocabulary candidate picking is by `pos`/`hint` in the draft file, not a dropdown.
+- Library rows do not yet show an "unreviewed" tag (the passage screen does).
+- `sweepInterrupted` and the interrupted-install path are not covered by an automated or device test (needs a debuggable build or an injectable file layer).
+- Watch item: RN `onHostPause` assertion (see STATUS); retest on a physical device.
+

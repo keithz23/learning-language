@@ -54,3 +54,12 @@ export async function isSaved(
   );
 }
 
+
+/**
+ * Mark a saved word as known (the learner already knows it) or undo that. A known word leaves the review queue: its card is
+ * suspended, never deleted, so review history stays intact and "not known after all" restores it. No second scheduler is involved.
+ */
+export async function setKnown(db: SQLiteDatabase, savedWordId: string, known: boolean): Promise<void> {
+  await db.runAsync("UPDATE saved_word SET status = ? WHERE id = ?", [known ? "known" : "new", savedWordId]);
+  await db.runAsync("UPDATE card SET suspended = ? WHERE saved_word_id = ?", [known ? 1 : 0, savedWordId]);
+}

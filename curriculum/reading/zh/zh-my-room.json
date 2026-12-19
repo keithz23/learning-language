@@ -1,0 +1,184 @@
+{
+ "slug": "zh-my-room",
+ "language": "zh",
+ "title": "我的房間",
+ "summary": "A description of a small, tidy room.",
+ "topic": "zh-home",
+ "topicTitleEn": "Home",
+ "topicTitleZh": "居家",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "我的房間不大，可是很乾淨。",
+    "vi": "Phòng của tôi không lớn nhưng rất sạch sẽ."
+   },
+   {
+    "text": "裡面有一張床、一張書桌和一個書櫃。",
+    "vi": "Bên trong có một cái giường, một cái bàn học và một cái tủ sách."
+   }
+  ],
+  [
+   {
+    "text": "書桌在窗戶旁邊。",
+    "vi": "Bàn học ở cạnh cửa sổ."
+   },
+   {
+    "text": "我晚上在那裡寫功課。",
+    "vi": "Buổi tối tôi làm bài tập ở đó."
+   },
+   {
+    "text": "我很喜歡我的房間。",
+    "vi": "Tôi rất thích căn phòng của mình."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "房間",
+   "headword": "房間",
+   "lexemeRef": "3659fb4b-fa8b-5259-8be0-68a0a6ead660"
+  },
+  {
+   "surface": "乾淨",
+   "headword": "乾淨",
+   "lexemeRef": "53e314b2-092a-58f8-a994-4546159e365c"
+  },
+  {
+   "surface": "書桌",
+   "headword": "書桌",
+   "lexemeRef": "44d9737e-18ed-5fbd-8a82-68fdff29dc00"
+  },
+  {
+   "surface": "窗戶",
+   "headword": "窗戶",
+   "lexemeRef": "65676165-4f1d-5eed-8373-40a0c1d649d7"
+  },
+  {
+   "surface": "功課",
+   "headword": "功課",
+   "lexemeRef": "f7f1854a-847d-52a6-aa7e-fbe7b95be132"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "書桌在哪裡？",
+   "choices": [
+    {
+     "text": "窗戶旁邊",
+     "correct": true
+    },
+    {
+     "text": "床上",
+     "correct": false
+    },
+    {
+     "text": "門外",
+     "correct": false
+    }
+   ],
+   "explanation": "The third sentence: 書桌在窗戶旁邊.",
+   "sentence": 2
+  },
+  {
+   "kind": "tf",
+   "prompt": "他的房間很大。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": false
+    },
+    {
+     "text": "錯",
+     "correct": true
+    }
+   ],
+   "explanation": "The text says 不大 (not big).",
+   "sentence": 0
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「乾淨」的意思是？",
+   "choices": [
+    {
+     "text": "clean",
+     "correct": true
+    },
+    {
+     "text": "noisy",
+     "correct": false
+    },
+    {
+     "text": "cold",
+     "correct": false
+    }
+   ],
+   "explanation": "房間不大,可是很乾淨: small but clean.",
+   "sentence": 0
+  },
+  {
+   "kind": "cloze",
+   "prompt": "我晚上在那裡寫____。",
+   "choices": [
+    {
+     "text": "功課",
+     "correct": true
+    }
+   ],
+   "explanation": "The fourth sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

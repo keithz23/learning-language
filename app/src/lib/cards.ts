@@ -54,7 +54,7 @@ export async function ensureCards(db: SQLiteDatabase, lang: Lang, deckId: string
             COALESCE(json_extract(s.snapshot_json, '$.lemma'), ''), COALESCE(json_extract(s.snapshot_json, '$.glosses[0]'), ''),
             ?, ?, ?, ?, 0
        FROM saved_word s
-      WHERE s.language_code = ?
+      WHERE s.language_code = ? AND s.status <> 'known'
         AND EXISTS (SELECT 1 FROM deck_word w WHERE w.saved_word_id = s.id ${deckId ? "AND w.deck_id = ?" : ""})
         AND NOT EXISTS (SELECT 1 FROM card c WHERE c.saved_word_id = s.id)`,
     deckId ? [iso(now), SCHEDULER_VERSION, empty, iso(now), lang, deckId] : [iso(now), SCHEDULER_VERSION, empty, iso(now), lang],

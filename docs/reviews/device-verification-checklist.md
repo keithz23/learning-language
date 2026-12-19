@@ -31,3 +31,31 @@ APK inspection done without a device: contains `assets/pack/manifest.json` (pack
 **Defects found by this run, fixed in p71b** (`dist/learning-language-p71b-debugsigned.apk`, 183,918,706 B, sha256 `e5be5654…65b3`): Study cards and lesson recall omitted the English definition; onboarding showed "Step 5 of 4"; "appears 1 times". **Open:** bottom tab labels cut at 2.0x font; "說明天" longest-match split; first-sense definitions can differ from the CEFR-J sense ("bat"); an empty phonetics line leaves a gap on the recall card.
 
 **Upgrade defect (P1), found by step 2 on p71c, fixed in p71d** (`dist/learning-language-p71d-debugsigned.apk`, 183,920,554 B, sha256 `91092926…67a4f4`): the app ended with an empty dictionary after an S6 upgrade. See STATUS "Phase 7.1 final stabilization" for root cause and verification. Still NOT RUN: step 15 (TalkBack), a physical device; steps 13 and 14 only partly. Open (deferred, with reasons in STATUS and BACKLOG): "說明天" segmentation; first-sense definitions not matched to the CEFR-J sense.
+
+## Phase 8 reading (emulator `ClaudeTest`, APK `p8a`, 2026-12-19; synthetic fixture reading pack imported through the system file picker)
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 18 | Upgrade p71d → p8a keeps data | saved word, review, goal 1/20, streak and the imported text survive; user schema 5 → 7 | PASS |
+| 19 | Import a reading pack (manifest.json + reading.sqlite) | pack installs and its passages are listed | PASS after fixing a defect (moved manifest went missing); also fixed in the learning-pack importer |
+| 20 | Library | English shows only English passages with topic, "Reading (curated) A1", length, "about 1 min"; Chinese shows only the Chinese passage; filters, bookmark, progress, "Finished" | PASS (filters: layout checked; bookmark toggle present; Saved filter not exercised) |
+| 21 | Reader | tap word → sheet with state, senses, Save, Mark as known; highlight colours/underline update after an action; long-press → sentence sheet (no translation shown when the pack has none) | PASS |
+| 22 | Inflection guess | "lessons" → "lesson" labelled as a guess | PASS |
+| 23 | Controls | text size, line spacing, highlight on/off with key | PASS (size and spacing, highlight key shown); highlight Off not exercised |
+| 24 | Progress persistence | finish, force-restart: item still "Finished" | PASS; resume-from-middle NOT RUN (the fixture passages fit on one screen) |
+| 25 | Comprehension quiz | mcq, true/false, vocabulary and cloze graded, explanations shown, result 3 of 4 stored and shown on Home | PASS |
+| 26 | Offline | airplane mode: Chinese passage opens, "學校 xué xiào" lookup works | PASS |
+| 27 | Dark mode | reader readable | PASS |
+| 28 | TalkBack on tappable words and quiz | reads and operates | NOT RUN |
+| 29 | Physical device | all of the above | NOT RUN |
+| 30 | Interrupted reading-pack install recovery | next import cleans a folder without a manifest | NOT RUN (code written, unit-untested) |
+
+## Phase 8 closure additions (emulator, 2026-12-19, APK p8b)
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 31 | Lifecycle stress: 16 home/relaunch cycles, 3 task-switch/back, reinstall + relaunch | no app crash | PASS (the earlier `onHostPause` assertion did not reproduce) |
+| 32 | Long passage (40+ paragraphs): scroll, leave, force-stop, relaunch | library "Continue reading … 18% read"; reopen resumes near the same paragraph | PASS (resumed at paragraph 9 after leaving near 10) |
+| 33 | Sideload draft preview pack (20 passages) via the picker | installs; English and Chinese lists; passage shows "UNREVIEWED DRAFT" | PASS |
+| 34 | Chinese draft passage: sentence sheet | Vietnamese translation shown, labelled UNREVIEWED | PASS ("Translation (vi, UNREVIEWED draft)"; checked on the earlier build of the pack, whose Chinese text still used half-width commas, since fixed in the drafts) |
+| 35 | Interrupted reading-pack install recovery | next launch removes `.tmp-*` and manifest-less folders | NOT RUN (APK not debuggable; code added, untested) |
+| 36 | Physical device, TalkBack | all of the above | NOT RUN |
+

@@ -1,0 +1,318 @@
+{
+ "packId": "fixture-reading",
+ "packVersion": "20261219",
+ "fixture": true,
+ "redistributable": false,
+ "dictionaryPack": {
+  "packId": "phase0-real",
+  "minPackVersion": "20261218",
+  "schemaVersion": 2
+ },
+ "sourceReleases": [
+  {
+   "slug": "synthetic-fixture",
+   "version": "1",
+   "url": null,
+   "license": "SYNTHETIC (written for tests; not real content)",
+   "attribution": "Synthetic development fixture",
+   "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "retrievedAt": "2026-12-19",
+   "redistributable": false
+  }
+ ],
+ "topics": [
+  {
+   "slug": "school-life",
+   "language": "en",
+   "titleEn": "School life"
+  },
+  {
+   "slug": "home",
+   "language": "en",
+   "titleEn": "Home and family"
+  },
+  {
+   "slug": "zh-school",
+   "language": "zh",
+   "titleEn": "School",
+   "titleZh": "學校"
+  }
+ ],
+ "passages": [
+  {
+   "slug": "fx-anna-school",
+   "language": "en",
+   "title": "Anna at school (fixture)",
+   "summary": "Synthetic development text.",
+   "topic": "school-life",
+   "levelScale": "reading-curated",
+   "levelLabel": "A1",
+   "curationLabel": "Reading (curated)",
+   "order": 1,
+   "source": {
+    "release": "synthetic-fixture",
+    "key": "anna-school"
+   },
+   "review": {
+    "status": "approved",
+    "by": "fixture",
+    "on": "2026-12-19"
+   },
+   "paragraphs": [
+    [
+     "Anna goes to school every morning.",
+     "Her teacher is kind and the lessons are short."
+    ],
+    [
+     "After school she walks home with her neighbor."
+    ]
+   ],
+   "vocab": [
+    {
+     "sentence": 0,
+     "surface": "school",
+     "lexemeRef": "58db4323-b267-52d0-9b4b-7764d7ee6db0",
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19"
+    },
+    {
+     "sentence": 1,
+     "surface": "teacher",
+     "lexemeRef": "d1010559-abf6-5c9b-a54f-384ab79911f5",
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19"
+    },
+    {
+     "sentence": 2,
+     "surface": "neighbor",
+     "lexemeRef": "2b9bdd29-f6e6-53d2-be6c-6c9408099901",
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "prompt": "When does Anna go to school?",
+     "explanation": "The first sentence says every morning.",
+     "choices": [
+      {
+       "text": "Every morning",
+       "correct": true
+      },
+      {
+       "text": "Every evening",
+       "correct": false
+      },
+      {
+       "text": "Only on Saturday",
+       "correct": false
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 0
+    },
+    {
+     "kind": "tf",
+     "prompt": "Anna walks home alone.",
+     "explanation": "She walks home with her neighbor.",
+     "choices": [
+      {
+       "text": "True",
+       "correct": false
+      },
+      {
+       "text": "False",
+       "correct": true
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 2
+    },
+    {
+     "kind": "vocab",
+     "prompt": "In the text, 'kind' describes the…",
+     "explanation": "The teacher is described as kind.",
+     "choices": [
+      {
+       "text": "teacher",
+       "correct": true
+      },
+      {
+       "text": "lessons",
+       "correct": false
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 1
+    },
+    {
+     "kind": "cloze",
+     "prompt": "After school she walks home with her ____.",
+     "explanation": "Last sentence.",
+     "choices": [
+      {
+       "text": "neighbor",
+       "correct": true
+      },
+      {
+       "text": "neighbour",
+       "correct": true
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 2
+    }
+   ]
+  },
+  {
+   "slug": "fx-saturday",
+   "language": "en",
+   "title": "Saturday breakfast (fixture)",
+   "summary": "Synthetic development text.",
+   "topic": "home",
+   "order": 2,
+   "source": {
+    "release": "synthetic-fixture",
+    "key": "saturday"
+   },
+   "review": {
+    "status": "approved",
+    "by": "fixture",
+    "on": "2026-12-19"
+   },
+   "paragraphs": [
+    [
+     "On Saturday the family eats breakfast together.",
+     "Her mother makes tea and bread."
+    ],
+    [
+     "Anna likes the quiet kitchen in the morning."
+    ]
+   ],
+   "vocab": [
+    {
+     "sentence": 1,
+     "surface": "mother",
+     "lexemeRef": "cfc4a953-492f-5494-906f-2651689de963",
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "prompt": "Who makes tea and bread?",
+     "explanation": "Her mother does.",
+     "choices": [
+      {
+       "text": "Her mother",
+       "correct": true
+      },
+      {
+       "text": "Her teacher",
+       "correct": false
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 1
+    }
+   ]
+  },
+  {
+   "slug": "fx-wo-de-xuexiao",
+   "language": "zh",
+   "title": "我的學校（測試）",
+   "topic": "zh-school",
+   "order": 3,
+   "source": {
+    "release": "synthetic-fixture",
+    "key": "zh-school"
+   },
+   "review": {
+    "status": "approved",
+    "by": "fixture",
+    "on": "2026-12-19"
+   },
+   "paragraphs": [
+    [
+     "我喜歡我的學校。",
+     "老師很好，同學也很好。"
+    ],
+    [
+     "我們每天早上八點上課。"
+    ]
+   ],
+   "vocab": [],
+   "questions": [
+    {
+     "kind": "mcq",
+     "prompt": "我們幾點上課？",
+     "explanation": "最後一句說早上八點。",
+     "choices": [
+      {
+       "text": "早上八點",
+       "correct": true
+      },
+      {
+       "text": "晚上八點",
+       "correct": false
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 2
+    },
+    {
+     "kind": "tf",
+     "prompt": "老師不好。",
+     "explanation": "第二句說老師很好。",
+     "choices": [
+      {
+       "text": "對",
+       "correct": false
+      },
+      {
+       "text": "錯",
+       "correct": true
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 1
+    },
+    {
+     "kind": "cloze",
+     "prompt": "我喜歡我的____。",
+     "explanation": "第一句。",
+     "choices": [
+      {
+       "text": "學校",
+       "correct": true
+      }
+     ],
+     "evidence": "reviewed",
+     "reviewedBy": "fixture",
+     "reviewedOn": "2026-12-19",
+     "sentence": 0
+    }
+   ]
+  }
+ ]
+}

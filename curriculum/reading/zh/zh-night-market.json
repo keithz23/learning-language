@@ -1,0 +1,181 @@
+{
+ "slug": "zh-night-market",
+ "language": "zh",
+ "title": "逛夜市",
+ "summary": "A weekend evening at a night market with friends.",
+ "topic": "zh-shopping",
+ "topicTitleEn": "Shopping and eating out",
+ "topicTitleZh": "購物與外食",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 2,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "週末晚上，我和朋友去夜市。",
+    "vi": "Tối cuối tuần, tôi cùng bạn đi chợ đêm."
+   },
+   {
+    "text": "夜市裡人很多，也很熱鬧。",
+    "vi": "Trong chợ đêm có rất nhiều người và rất náo nhiệt."
+   }
+  ],
+  [
+   {
+    "text": "我們吃了小籠包，也喝了珍珠奶茶。",
+    "vi": "Chúng tôi ăn bánh bao nhỏ (tiểu long bao) và uống trà sữa trân châu."
+   },
+   {
+    "text": "小籠包很好吃，奶茶很甜。",
+    "vi": "Bánh bao rất ngon, trà sữa rất ngọt."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "週末",
+   "headword": "週末",
+   "lexemeRef": "69044605-39aa-586a-9fc4-e32e449909e5"
+  },
+  {
+   "surface": "朋友",
+   "headword": "朋友",
+   "lexemeRef": "90ea483d-d9ab-5c7e-a387-68fd2f1e4172"
+  },
+  {
+   "surface": "夜市",
+   "headword": "夜市",
+   "lexemeRef": "73e869f3-8e3c-57ab-91b9-6fb25541ab00"
+  },
+  {
+   "surface": "熱鬧",
+   "headword": "熱鬧",
+   "lexemeRef": "22e0005a-4add-59d6-b37d-0ac292e6234c"
+  },
+  {
+   "surface": "好吃",
+   "headword": "好吃",
+   "hint": "tasty",
+   "lexemeRef": "c2ad08dc-dd7d-57b6-977c-92c4981138b0"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "他們什麼時候去夜市？",
+   "choices": [
+    {
+     "text": "週末晚上",
+     "correct": true
+    },
+    {
+     "text": "星期一早上",
+     "correct": false
+    },
+    {
+     "text": "星期五中午",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence says 週末晚上.",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "夜市裡人很少。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": false
+    },
+    {
+     "text": "錯",
+     "correct": true
+    }
+   ],
+   "explanation": "The text says 人很多 (many people).",
+   "sentence": 1
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「熱鬧」的意思是？",
+   "choices": [
+    {
+     "text": "lively， full of people and noise",
+     "correct": true
+    },
+    {
+     "text": "quiet",
+     "correct": false
+    },
+    {
+     "text": "far away",
+     "correct": false
+    }
+   ],
+   "explanation": "夜市裡人很多,也很熱鬧: the market is busy and lively.",
+   "sentence": 1
+  },
+  {
+   "kind": "cloze",
+   "prompt": "小籠包很____，奶茶很甜。",
+   "choices": [
+    {
+     "text": "好吃",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

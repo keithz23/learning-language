@@ -1,0 +1,180 @@
+{
+ "slug": "zh-morning",
+ "language": "zh",
+ "title": "我的早晨",
+ "summary": "A simple morning: getting up, breakfast and riding to work.",
+ "topic": "zh-daily-routines",
+ "topicTitleEn": "Daily routines",
+ "topicTitleZh": "日常生活",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 1",
+ "curationLabel": "Reading (curated)",
+ "order": 1,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "我每天早上七點起床。",
+    "vi": "Mỗi sáng tôi thức dậy lúc bảy giờ."
+   },
+   {
+    "text": "我先刷牙洗臉，然後吃早餐。",
+    "vi": "Tôi đánh răng rửa mặt trước, rồi ăn sáng."
+   }
+  ],
+  [
+   {
+    "text": "八點我騎機車去上班。",
+    "vi": "Tám giờ tôi đi xe máy đến chỗ làm."
+   },
+   {
+    "text": "早上的空氣很好，我很喜歡。",
+    "vi": "Không khí buổi sáng rất trong lành, tôi rất thích."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "起床",
+   "headword": "起床",
+   "lexemeRef": "d6b1d3fa-e549-595a-9ec8-321cfbd843f4"
+  },
+  {
+   "surface": "早餐",
+   "headword": "早餐",
+   "lexemeRef": "b59319a0-1aa8-5301-902c-8bea30410b2f"
+  },
+  {
+   "surface": "上班",
+   "headword": "上班",
+   "lexemeRef": "6aadd29f-9c67-5f07-b878-6a01966e4d97"
+  },
+  {
+   "surface": "空氣",
+   "headword": "空氣",
+   "lexemeRef": "fe8f85ed-91b2-53fd-aa8f-15300ee73a7d"
+  },
+  {
+   "surface": "喜歡",
+   "headword": "喜歡",
+   "lexemeRef": "3c204c14-cb9d-57a3-9578-6c3309887405"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "我幾點起床？",
+   "choices": [
+    {
+     "text": "七點",
+     "correct": true
+    },
+    {
+     "text": "六點",
+     "correct": false
+    },
+    {
+     "text": "八點",
+     "correct": false
+    }
+   ],
+   "explanation": "The first sentence says 七點 (seven o'clock).",
+   "sentence": 0
+  },
+  {
+   "kind": "tf",
+   "prompt": "我騎機車去上班。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": true
+    },
+    {
+     "text": "錯",
+     "correct": false
+    }
+   ],
+   "explanation": "The third sentence: 我騎機車去上班.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「空氣很好」的「空氣」是什麼？",
+   "choices": [
+    {
+     "text": "air",
+     "correct": true
+    },
+    {
+     "text": "rain",
+     "correct": false
+    },
+    {
+     "text": "bread",
+     "correct": false
+    }
+   ],
+   "explanation": "空氣 means air.",
+   "sentence": 3
+  },
+  {
+   "kind": "cloze",
+   "prompt": "我先刷牙洗臉，然後吃____。",
+   "choices": [
+    {
+     "text": "早餐",
+     "correct": true
+    }
+   ],
+   "explanation": "The second sentence.",
+   "sentence": 1
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

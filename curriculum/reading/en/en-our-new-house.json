@@ -1,0 +1,184 @@
+{
+ "slug": "en-our-new-house",
+ "language": "en",
+ "title": "Our new house",
+ "summary": "A family describes its new house and garden.",
+ "topic": "home",
+ "topicTitleEn": "Home",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "We have a new house.",
+    "vi": "Chúng tôi có một ngôi nhà mới."
+   },
+   {
+    "text": "It has two bedrooms, a kitchen and a small garden.",
+    "vi": "Nhà có hai phòng ngủ, một nhà bếp và một khu vườn nhỏ."
+   }
+  ],
+  [
+   {
+    "text": "My room is on the second floor.",
+    "vi": "Phòng của tôi ở tầng hai."
+   },
+   {
+    "text": "I put my desk near the window.",
+    "vi": "Tôi đặt bàn học gần cửa sổ."
+   },
+   {
+    "text": "In the garden we plant flowers.",
+    "vi": "Trong vườn chúng tôi trồng hoa."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "house",
+   "headword": "house",
+   "pos": "noun",
+   "lexemeRef": "747eb18b-523e-5d22-8073-7e973b66b283"
+  },
+  {
+   "surface": "bedrooms",
+   "headword": "bedroom",
+   "lexemeRef": "a84ba7eb-cb36-5476-9a16-1b702456e5ff"
+  },
+  {
+   "surface": "kitchen",
+   "headword": "kitchen",
+   "lexemeRef": "4439f9ab-0b63-5918-b625-a2cf5b9d35b2"
+  },
+  {
+   "surface": "garden",
+   "headword": "garden",
+   "lexemeRef": "df4a40af-cc94-5819-aa31-92999aac65d1"
+  },
+  {
+   "surface": "flowers",
+   "headword": "flower",
+   "lexemeRef": "2293c9da-25df-5d0b-8a0e-13d4d365e7af"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "How many bedrooms does the house have?",
+   "choices": [
+    {
+     "text": "Two",
+     "correct": true
+    },
+    {
+     "text": "One",
+     "correct": false
+    },
+    {
+     "text": "Three",
+     "correct": false
+    }
+   ],
+   "explanation": "The second sentence says two bedrooms.",
+   "sentence": 1
+  },
+  {
+   "kind": "tf",
+   "prompt": "The speaker's room is on the first floor.",
+   "choices": [
+    {
+     "text": "True",
+     "correct": false
+    },
+    {
+     "text": "False",
+     "correct": true
+    }
+   ],
+   "explanation": "It is on the second floor.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "In the text, 'plant' means to…",
+   "choices": [
+    {
+     "text": "put flowers in the ground",
+     "correct": true
+    },
+    {
+     "text": "cut a tree",
+     "correct": false
+    },
+    {
+     "text": "water a desk",
+     "correct": false
+    }
+   ],
+   "explanation": "In the garden we plant flowers.",
+   "sentence": 4
+  },
+  {
+   "kind": "cloze",
+   "prompt": "My room is on the second ____.",
+   "choices": [
+    {
+     "text": "floor",
+     "correct": true
+    }
+   ],
+   "explanation": "The third sentence.",
+   "sentence": 2
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}

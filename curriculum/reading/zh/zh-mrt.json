@@ -1,0 +1,180 @@
+{
+ "slug": "zh-mrt",
+ "language": "zh",
+ "title": "搭捷運",
+ "summary": "Xiaomei takes the metro to school every day.",
+ "topic": "zh-transportation",
+ "topicTitleEn": "Transportation",
+ "topicTitleZh": "交通",
+ "levelScale": "reading-curated",
+ "levelLabel": "Beginner 2",
+ "curationLabel": "Reading (curated)",
+ "order": 6,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner text from a request for daily-life passages; not copied from any source. A person must still check naturalness, the Vietnamese translations, questions, answer keys and the curated level before approval."
+ },
+ "paragraphs": [
+  [
+   {
+    "text": "小美每天搭捷運上學。",
+    "vi": "Tiểu Mỹ mỗi ngày đi tàu điện ngầm (MRT) đến trường."
+   },
+   {
+    "text": "從她家到學校要三十分鐘。",
+    "vi": "Từ nhà cô ấy đến trường mất ba mươi phút."
+   }
+  ],
+  [
+   {
+    "text": "捷運很方便，也很準時。",
+    "vi": "Tàu điện rất tiện lợi và cũng rất đúng giờ."
+   },
+   {
+    "text": "她在車上聽音樂，有時候也看書。",
+    "vi": "Cô ấy nghe nhạc trên tàu, đôi khi cũng đọc sách."
+   }
+  ]
+ ],
+ "vocab": [
+  {
+   "surface": "捷運",
+   "headword": "捷運",
+   "lexemeRef": "40aa38b3-9079-5086-96d2-9999c8e460c8"
+  },
+  {
+   "surface": "學校",
+   "headword": "學校",
+   "lexemeRef": "f824e6e7-5027-5108-98ce-26a70f24eef1"
+  },
+  {
+   "surface": "方便",
+   "headword": "方便",
+   "lexemeRef": "609d64df-24bb-5821-9256-6984845b855a"
+  },
+  {
+   "surface": "準時",
+   "headword": "準時",
+   "lexemeRef": "b92f87e1-09db-5930-8345-c6fe838acd2b"
+  },
+  {
+   "surface": "音樂",
+   "headword": "音樂",
+   "lexemeRef": "07a1bc94-df98-5ae5-854c-2e7e1524ecac"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "mcq",
+   "prompt": "從小美家到學校要多久？",
+   "choices": [
+    {
+     "text": "三十分鐘",
+     "correct": true
+    },
+    {
+     "text": "十分鐘",
+     "correct": false
+    },
+    {
+     "text": "兩個小時",
+     "correct": false
+    }
+   ],
+   "explanation": "The second sentence says 三十分鐘.",
+   "sentence": 1
+  },
+  {
+   "kind": "tf",
+   "prompt": "捷運不準時。",
+   "choices": [
+    {
+     "text": "對",
+     "correct": false
+    },
+    {
+     "text": "錯",
+     "correct": true
+    }
+   ],
+   "explanation": "The text says 捷運很準時.",
+   "sentence": 2
+  },
+  {
+   "kind": "vocab",
+   "prompt": "「方便」的意思是？",
+   "choices": [
+    {
+     "text": "convenient",
+     "correct": true
+    },
+    {
+     "text": "expensive",
+     "correct": false
+    },
+    {
+     "text": "dangerous",
+     "correct": false
+    }
+   ],
+   "explanation": "捷運很方便: the metro is convenient.",
+   "sentence": 2
+  },
+  {
+   "kind": "cloze",
+   "prompt": "她在車上聽____，有時候也看書。",
+   "choices": [
+    {
+     "text": "音樂",
+     "correct": true
+    }
+   ],
+   "explanation": "The last sentence.",
+   "sentence": 3
+  }
+ ],
+ "grammar": [],
+ "audio": {
+  "status": "none"
+ },
+ "reviews": {
+  "text": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "translation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "questions": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": ""
+  }
+ }
+}
