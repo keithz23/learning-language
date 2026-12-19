@@ -26,11 +26,12 @@ EXPECTED_COUNTS = {"lexeme": 135352, "form": 213707, "sense": 199606, "gloss": 1
 ID_TABLES = ("lexeme", "sense", "gloss", "form", "pronunciation")
 
 
+PINNED = "20261218"  # EXPECTED_COUNTS describe this immutable Phase 0.1 pack; the OEWN-enriched 20261219 pack is covered by test_oewn_real
+
+
 def _find_full_pack():
-    if not REAL_ROOT.is_dir():
-        return None
-    dirs = sorted(d for d in REAL_ROOT.iterdir() if (d / "manifest.json").is_file())
-    return dirs[-1] if dirs else None
+    d = REAL_ROOT / PINNED
+    return d if (d / "manifest.json").is_file() else None
 
 
 def _ro_rows(db, sql, *a):

@@ -1,6 +1,6 @@
 # Status
 
-**Phase 0 (`ad7bb7b`), Phase 0.1 (`d7890e3`), Phase 1 Android MVP (`3d776c1`) and the user-facing MVP slices S1–S5 plus the bundled dictionary with first-launch setup (`f347bb2`, `73b6c5f`; pushed to `origin/main`) are done and verified on an emulator only. Current checkpoint: Phase 6.1/6.2 planning (audit, dataset research, license evidence, learning-content plan); documents are uncommitted and nothing is implemented.** See "Phase 6.1/6.2 checkpoint" below. Not started: desktop app, TBCL/TOCFL (restricted), Tatoeba, Kaikki, audio, grammar, learning pack.
+**Phase 0–6.2 A–C are committed (latest `aff10f8`, unpushed). Uncommitted: Phase 7 and Phase 7.1 (text learning, credits, review tool, starter-pack pipeline, English definitions from Open English WordNet, bundled learning-pack support, new APK). Phase 7 is NOT complete: no starter content is approved. The 2026-12-19 emulator run passed most checks and found one defect, now fixed (see Phase 7.1).** See the "Phase 7.1" section.
 
 ## Phase 6.1/6.2 checkpoint (2026-12-19, planning only; documents uncommitted)
 
@@ -81,6 +81,72 @@ Totals 475 rows (the counts equal slice A's A1/A2 candidates; a test asserts it)
 | Bundled dictionary pack | hash still equals its manifest (278,908,928 B); `raw/` verified unchanged by the `topics` run; no download |
 
 Limits: lists are only as good as the review; candidate quality is limited by loose CEFR-J tags and nouns-only coverage; no B1/B2 in starter files (they stay in `_candidates/`); English items still have no meaning until definitions are enriched; no Chinese list (needs a permitted basis, decision 3 of the plan).
+
+## Phase 7.1 — Completion, content readiness, device verification (2026-12-19, uncommitted)
+
+**Built**
+- Learn from text (`textlearn.ts`, `/text-words`): UTF-8 `.txt` import (BOM stripped; UTF-16, Big5/GBK, binary, empty, >30,000 characters or >400 KB refused with a message) plus the existing paste form; `extractVocabulary` lists unsaved dictionary words of a text by frequency (ties: first appearance), English by exact headword/variant (no stemming), Chinese by longest match incl. Simplified variants, surname/variant-only entries dropped; picks feed the existing lesson flow (`kind: picks`) and so `completeLesson`/FSRS. It is the reusable base for Phase 8 reading.
+- Credits (`/credits`, from Settings): licenses and attributions read from the installed packs' `source_release` rows (not hard-coded), plus ts-fsrs and a "not included" note (no TOCFL/TBCL/HSK/TOEIC).
+- English definitions (Open English WordNet 2026, CC BY 4.0): `etl/oewn.py` (adapter, matcher, loader, coverage, dry run), CLI `oewn-report` (read-only dry run) and `build --pack real --oewn <path under raw/>`. Definitions go to `sense.definition` (`definition_language='en'`), never to `gloss`; shown as "English definition" in lessons, lookup, search and word detail, separate from translations. There are still no Vietnamese glosses.
+- Review tool (`etl/review.py`, `python3 -m etl.cli review-server`): stdlib HTTP server on 127.0.0.1 only, edits `curriculum/en/*.csv` in place through `validate_file`; filter by theme/status, source evidence, per-theme coverage, keep / drop / needs correction (`unsure`) / reset, name required, date stamped, atomic write, nothing auto-approved; POST needs a custom header and JSON, Host must be loopback.
+- Starter pack pipeline (`etl.curriculum.to_spec`, `python3 -m etl.cli curriculum --build-pack`): only `keep` rows with reviewer and date, evidence `reviewed`, label "Starter (curated)", lessons of 10 per theme and level; any invalid file blocks the build; exit 3 with "BLOCKED" when nothing is approved (today).
+- Bundled learning packs: `stageLearningPacks` (APK assets `learning-packs/`; refuses fixture, non-redistributable, mismatched or tampered packs; absent folder = nothing staged) and `installBundledLearningPacks` (first launch/upgrade, never overwrites a newer or different pack, problems reported not thrown). Manual import unchanged.
+- Chinese: `curriculum/zh/README.md` records the legal path; no Chinese lessons, no levels.
+
+**English definition coverage by level (real device pack `phase0-real-device` 20261219; counts are level assignments, 9,853 in total)**
+
+| Level | With definition | Total | % | No WordNet part of speech | Has a WordNet POS but no match |
+|---|---|---|---|---|---|
+| A1 | 979 | 1,164 | 84.1 | 176 | 9 |
+| A2 | 1,327 | 1,411 | 94.0 | 69 | 15 |
+| B1 | 2,368 | 2,446 | 96.8 | 45 | 33 |
+| B2 | 2,681 | 2,778 | 96.5 | 23 | 74 |
+| C1 | 1,011 | 1,064 | 95.0 | 5 | 48 |
+| C2 | 913 | 990 | 92.2 | 2 | 75 |
+| All | 9,279 | 9,853 | 94.2 | 320 | 254 |
+
+30,155 senses attached to 9,184 lexemes (185,181 OEWN senses read, 150,440 out of scope, 4,587 of the in-scope senses found no matching lexeme and were dropped, 0 rejected). Missing are function words (pronouns, prepositions, determiners, conjunctions, numbers, auxiliaries: WordNet has none) and spelling mismatches (e.g. "film-maker", "well-organized", "carbon footprint", "hairdryer") or POS mismatches ("why" adverb). Nothing was filled in by guessing. Pack `phase0-real` 20261219 (378,814,464 B) and device pack 20261219 (294,211,584 B, sha256 `46148d7c…6919`, +15.3 MB over 20261218) were built beside the old ones; 20261218 is untouched and still matches its manifest. Raw: `raw/oewn/2026-edition/english-wordnet-2026.xml.gz` (11,306,835 B, sha256 `4be64823…1c5c`), registered in `raw/SHA256SUMS.txt` with its own `RETRIEVED_AT.txt`; `raw/` was made writable only for this approved download and locked read-only again; existing raw files and sums lines are unchanged.
+
+**Curriculum review status:** 475 starter entries, 0 reviewed, 475 pending (shopping 186, food-drinks 97, education 69, work 59, family 35, transportation 17, daily-routines 12, greetings 0). No approved content, so **no starter learning pack exists**; the app's starter lessons show the truthful empty state. Blocker: human review.
+
+| Check | Result |
+|---|---|
+| App `npm test` / `tsc --noEmit` | PASS 109 / PASS |
+| Python new and touched suites (oewn 14, review 10, starter pack 6, curriculum, learning pack, topics) | PASS 123 |
+| Python full suite | 443 tests: all pass except **2 NOT RUN-equivalent errors, "No space left on device"** (`test_gate8_determinism_and_full_unchanged`, `test_real_build_twice_logically_equal`; the Mac had ~1 GB free; both passed at the Phase 7 baseline). `tests/test_device_real.py` is now pinned to the 20261218 pack its counts describe; `tests/test_oewn_real.py` covers 20261219. |
+| Release APK, first build (`gradlew --offline assembleRelease`, arm64-v8a) | `dist/learning-language-p71-debugsigned.apk`, 183,916,602 B, sha256 `a98c84ed…c711`, debug-signed, git-ignored. **Superseded** by p71b: on the emulator its Study cards and lesson recall showed no English definition |
+| Release APK p71b (`gradlew assembleRelease`, arm64-v8a, run with network: the Gradle dependency cache had been deleted; a corrupt `~/.gradle/caches/9.3.1/transforms` was removed) | PASS: `dist/learning-language-p71b-debugsigned.apk`, 183,918,706 B, sha256 `e5be565481c980ca622f5a9f4f4ae70c027796701589d0d41ff746f1a12665b3`, debug-signed, git-ignored; contains pack 20261219; `apksigner` not run; the INTERNET permission is absent (checked on the installed package) |
+| Emulator (AVD `ClaudeTest`, Android 37, arm64), checklist run 2026-12-19 | **PARTIAL**: PASS steps 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17. Defect found and fixed in p71b: Study cards (`review.tsx`) and lesson recall (`lesson.tsx`) did not show the English definition (Study now looks it up live from the installed pack, so cards saved earlier show it too); re-checked on p71b ("begin" card, "skill" recall). Smaller fixes: onboarding no longer shows "Step 5 of 4", "appears 1 time" (checked in code only, not re-viewed). **NOT RUN:** step 2 (upgrade from the S6 APK), step 15 (TalkBack), a physical device. Steps 13 and 14 only partly: dark mode on Home, 2.0x font on Home and lesson preview, not every screen. Manual list: `docs/reviews/device-verification-checklist.md` |
+| Emulator observations, not fixed | bottom tab labels are cut at 2.0x font ("Searc…", "Librar…"); Chinese longest-match splits "說明天" as 說明 + 天; the first WordNet sense per part of speech can differ from the CEFR-J sense (e.g. "bat" shows the animal); an empty phonetics line leaves a gap above the definition on the recall card |
+
+## Phase 7 — Content discovery and guided learning (2026-12-19, implemented, uncommitted, device NOT RUN)
+
+Starting point: Phase 6.2 A–C committed as `aff10f8`. 6.2 checkpoint additions after that commit: `python3 -m etl.cli curriculum --checklist` writes `docs/reviews/starter-review-checklist.md` (generated, output only, cannot approve anything; 475 rows pending, 0 approved). Approved and pending stay separate: the app never reads `curriculum/` (a test scans `app/src`), and a learning pack can only contain reviewed/source/mapped items.
+
+**What was built (app only; no ETL, content pack or `user.sqlite` schema change):**
+- Per-language preferences (`dailyGoal_<lang>`, `newPerDay_<lang>`, `level_en` as `setting` keys, fall back to the old shared values so existing users see no change); onboarding now 4 steps (language, level, daily plan, done); Settings has one block per language.
+- Discover screen (`/discover`, reached from Home and Search): English level chips with verified counts (scale shown as stored: CEFR-J A1–B2, CEFR-J-Octanove C1–C2), part-of-speech filter, alphabetical paged browse; Chinese pinyin-initial browse with surname/variant/cross-reference entries hidden by default (toggle), multi-select of up to 20 words; theme lessons from installed approved learning packs; honest empty state otherwise.
+- Guided lesson (`/lesson`): preview, learn pass (lemma, pinyin, verified glosses, level with its scale, optional own note), recall pass (reveal-and-grade when a verified gloss exists, spelling recall when not), summary with per-word add toggles, completion screen.
+- Engine integration: finishing a lesson saves words with the same snapshot the Save button stores, adds them to the default deck and creates cards through the existing `ensureCards`; scheduling is untouched (cards start New and flow through the normal FSRS queue under the daily new-card limit). Atomic, idempotent, per language; a lesson is recorded as a `study_session` (activity `lesson`).
+- Home: "Start here"/"Your learning plan" card (English: level progress from verified counts, continue last lesson; Chinese: honest next steps), existing review/goal cards unchanged.
+- Learning pack reader and installer (`learningPack.ts`, `learningPacks.ts`): strict manifest parse, SHA-256 and size check, dictionary compatibility, runtime table/meta/evidence checks, redirect-aware ref resolution, unresolved refs skipped. A Python-built pack was verified through the TS gate (interop check, scratch).
+- `saveWord`/`snapshotOf`/`isSaved` moved to `saved.ts` (re-exported from `userDb.ts`, behaviour identical).
+
+| Check | Result |
+|---|---|
+| App `npm test` | PASS 95 (63 before): learn 16, lessons 9, learningpack 6, per-language settings 1, rest unchanged |
+| `tsc --noEmit` | PASS |
+| Metro bundle `npx expo export --platform android` | PASS (3.7 MB hbc) — proves the new screens compile and bundle; not an APK |
+| Python suite | PASS 416 (415 + checklist test) |
+| Mutation checks on lessons/planner/pack reader (9 breaks) | all CAUGHT |
+| Real-pack checks | level counts equal 1,164/1,411/2,446/2,778/1,064/990; A1 pages cover each word exactly once; A1 lesson planned in 7 ms; Chinese initial b: 7,409 entries, 376 hidden as noise, every sampled hidden entry has only pointer/surname glosses |
+| Bundled dictionary pack | hash still equals its manifest; saved words, cards, review history preserved (tests) |
+| Emulator / physical device | **NOT RUN** (no device attached; no APK built this session) |
+| TalkBack, large font, light/dark visual pass | **NOT RUN** (components use theme tokens, text labels, 44–48 dp targets; unverified on screen) |
+
+**Deviations from the Phase 7 plan, with reasons:** (1) No automatic Chinese lesson: "shortest first" was tried against the real pack and returned rare characters (䰾 丷 蚆), so Chinese lessons come only from words the learner picks (or approved packs); recorded in `learn.ts`. (2) Themes are offered only through approved learning packs (none bundled: all 475 starter rows are pending review), so on a fresh install the Themes section shows an honest empty state. (3) "Learn words from a pasted text" and `.txt` import (P7-4, P7-6) were not built; credits screen not built. (4) Lesson completion reuses `study_session`; no migration.
+
+**Honest limits:** English lessons have no meanings (the pack has none); recall there is spelling only. Chinese has no levels. Pronunciation is pinyin text only (no audio). No example sentences (none verified in the pack). Theme browsing by CEFR-J tag is not shown, because it would present unreviewed mapped tags as a curriculum.
 
 ## Evidence (2026-12-18, Mac, Python 3.14, stdlib only)
 

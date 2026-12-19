@@ -47,7 +47,9 @@ export function LookupSheet({ term, lang, onClose }: { term: string | null; lang
             <View key={h.id} style={{ marginTop: 12 }}>
               <Text style={s.lemma}>{h.lemma}{h.readings.length ? `  ${h.readings[0]}` : ""}</Text>
               {h.pos && h.pos !== "unknown" ? <View style={{ flexDirection: "row", marginVertical: 4 }}><Chip text={h.pos} /></View> : null}
-              {h.preview.length ? <Text style={s.p}>{h.preview.join("; ")}</Text> : <Text style={s.muted}>No definition in this pack. Add your own note on the word page.</Text>}
+              {h.preview.length ? <Text style={s.p}>{h.preview.join("; ")}</Text> : null}
+              {h.definition ? <Text style={s.p}><Text style={s.muted}>English definition: </Text>{h.definition}</Text> : null}
+              {!h.preview.length && !h.definition ? <Text style={s.muted}>No definition in this pack. Add your own note on the word page.</Text> : null}
               <View style={{ flexDirection: "row", gap: 12, marginTop: 8 }}>
                 <View style={{ flex: 1 }}>
                   <Button label={saved.has(h.id) ? "Saved" : "Save word"} disabled={saved.has(h.id)} onPress={() => void save(h)} />

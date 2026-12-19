@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { DeckStudy, deckStudyCounts, ensureCards } from "@/lib/cards";
-import { startOfLocalDay } from "@/lib/logic";
+import { prefsFor, startOfLocalDay } from "@/lib/logic";
 import { useUi } from "@/lib/theme";
 import { Button } from "@/lib/ui";
 
@@ -18,7 +18,7 @@ export default function Study() {
       void (async () => {
         const now = new Date();
         await ensureCards(state.user, settings.mode, null, now);
-        setData(await deckStudyCounts(state.user, { lang: settings.mode, now, dayStart: startOfLocalDay(now), newLimit: settings.newPerDay }));
+        setData(await deckStudyCounts(state.user, { lang: settings.mode, now, dayStart: startOfLocalDay(now), newLimit: prefsFor(settings, settings.mode).newPerDay }));
       })();
     }, [state, settings]),
   );

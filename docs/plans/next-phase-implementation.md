@@ -1,6 +1,6 @@
 # Phase 7 implementation plan — first-launch content and discovery (proposal, awaiting approval)
 
-> **Status:** this is the Phase 7 (Guided Learning) plan, to be re-scoped after Phase 6.2 slices A–C. It is sequenced after `docs/plans/phase-6-2-data-foundation-plan.md`; Reader loose ends such as `.txt` import now belong to Phase 8 (Reading and Immersion) in `docs/roadmap/updated-roadmap.md`. Its data assumptions are partly out of date: English topic tags exist in the raw CEFR-J file (2,157 tagged rows, nouns only), so topic browsing is possible for those after review. Re-scope before approval.
+> **Status:** implemented in reduced form on 2026-12-19; see `docs/STATUS.md` (Phase 7) for what was built and the deviations (no automatic Chinese lessons, no text-import slice, themes only via approved packs). Original text follows. Previously: this is the Phase 7 (Guided Learning) plan, to be re-scoped after Phase 6.2 slices A–C. It is sequenced after `docs/plans/phase-6-2-data-foundation-plan.md`; Reader loose ends such as `.txt` import now belong to Phase 8 (Reading and Immersion) in `docs/roadmap/updated-roadmap.md`. Its data assumptions are partly out of date: English topic tags exist in the raw CEFR-J file (2,157 tagged rows, nouns only), so topic browsing is possible for those after review. Re-scope before approval.
 
 Date: 2026-12-19. Spec basis: `docs/audits/phase-6-feature-audit.md`, `docs/roadmap/updated-roadmap.md`. No implementation has started.
 

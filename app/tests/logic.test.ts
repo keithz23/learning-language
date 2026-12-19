@@ -97,12 +97,27 @@ test("parseSettings: empty store gives defaults, not onboarded", () => {
 });
 test("parseSettings: valid values round-trip through serializeSetting", () => {
   const kv = { theme: "dark", mode: "en", dailyGoal: serializeSetting(40), newPerDay: serializeSetting(0), onboarded: serializeSetting(true) };
-  assert.deepEqual(parseSettings(kv), { theme: "dark", mode: "en", dailyGoal: 40, newPerDay: 0, onboarded: true });
+  assert.deepEqual(parseSettings(kv), { theme: "dark", mode: "en", dailyGoal: 40, newPerDay: 0, onboarded: true, langPrefs: { en: { dailyGoal: 40, newPerDay: 0 }, zh: { dailyGoal: 40, newPerDay: 0 } }, levelEn: "A1" });
 });
 test("parseSettings: invalid, out-of-range or hostile values fall back to defaults", () => {
   const r = parseSettings({ theme: "neon", mode: "fr", dailyGoal: "-3", newPerDay: "1e9", onboarded: "yes" });
   assert.deepEqual(r, DEFAULT_SETTINGS);
   assert.equal(parseSettings({ dailyGoal: "20.5" }).dailyGoal, DEFAULT_SETTINGS.dailyGoal);
+});
+
+import { langKey, prefsFor } from "../src/lib/logic.ts";
+test("per-language prefs: fall back to the shared value, override independently, reject bad values", () => {
+  const base = { dailyGoal: "30", newPerDay: "7" };
+  const r = parseSettings({ ...base, [langKey("dailyGoal", "zh")]: "80", [langKey("newPerDay", "en")]: "0", level_en: "B1" });
+  assert.deepEqual(prefsFor(r, "en"), { dailyGoal: 30, newPerDay: 0 });
+  assert.deepEqual(prefsFor(r, "zh"), { dailyGoal: 80, newPerDay: 7 });
+  assert.equal(r.levelEn, "B1");
+  const bad = parseSettings({ ...base, dailyGoal_en: "1", newPerDay_zh: "999", level_en: "Z9" });
+  assert.deepEqual(prefsFor(bad, "en"), { dailyGoal: 30, newPerDay: 7 });
+  assert.deepEqual(prefsFor(bad, "zh"), { dailyGoal: 30, newPerDay: 7 });
+  assert.equal(bad.levelEn, "A1");
+  assert.equal(parseSettings({ level_en: "C2" }).levelEn, "C2");
+  assert.equal(parseSettings({ level_zh: "HSK3" } as any).levelEn, "A1"); // no Chinese level exists
 });
 
 import { USER_MIGRATIONS } from "../src/lib/userMigrations.ts";

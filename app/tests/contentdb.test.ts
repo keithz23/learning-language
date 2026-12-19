@@ -25,7 +25,7 @@ test('resolveRef: active, redirect chain, cycle, unavailable, hop limit', async 
   assert.deepEqual(await resolveRef(db, 'h0'), { status: 'unavailable', id: null }); // > MAX hops
 });
 
-const PACK = new URL('../../processed/phase0-real-device/20261218/content.sqlite', import.meta.url);
+const PACK = new URL('../../processed/phase0-real-device/20261219/content.sqlite', import.meta.url);
 const real = existsSync(PACK);
 const open = () => adapt(new DatabaseSync(PACK.pathname, { readOnly: true }));
 const t = real ? test : test.skip;

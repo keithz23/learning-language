@@ -97,12 +97,16 @@ export const MAX_REDIRECT_HOPS = 10;
 // ---- app settings (stored as key/value text in user.sqlite `setting`) ----
 export type ThemePref = "system" | "light" | "dark";
 export type Mode = "en" | "zh";
+export type LangPrefs = { dailyGoal: number; newPerDay: number };
+export const EN_LEVEL_LABELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 export type Settings = {
   theme: ThemePref;
   mode: Mode;
-  dailyGoal: number; // reviews per day
-  newPerDay: number; // new cards per day
+  dailyGoal: number; // reviews per day (default for a language without its own value)
+  newPerDay: number; // new cards per day (same)
   onboarded: boolean;
+  langPrefs: Record<Mode, LangPrefs>; // independent per language; falls back to the two defaults above
+  levelEn: string; // chosen English level (CEFR-J label). Chinese has no level data, so no Chinese level exists.
 };
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
@@ -110,7 +114,12 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyGoal: 20,
   newPerDay: 5,
   onboarded: false,
+  langPrefs: { en: { dailyGoal: 20, newPerDay: 5 }, zh: { dailyGoal: 20, newPerDay: 5 } },
+  levelEn: "A1",
 };
+export const prefsFor = (s: Settings, lang: Mode): LangPrefs => s.langPrefs[lang];
+/** Setting keys for one language's preferences, e.g. dailyGoal_en. */
+export const langKey = (base: "dailyGoal" | "newPerDay", lang: Mode) => `${base}_${lang}`;
 const clampInt = (v: string | undefined, lo: number, hi: number, d: number) => {
   const n = Number(v);
   return v !== undefined && Number.isInteger(n) && n >= lo && n <= hi ? n : d;
@@ -118,12 +127,20 @@ const clampInt = (v: string | undefined, lo: number, hi: number, d: number) => {
 /** Tolerant parse: unknown or invalid stored values fall back to defaults. */
 export function parseSettings(kv: Record<string, string>): Settings {
   const D = DEFAULT_SETTINGS;
+  const dailyGoal = clampInt(kv.dailyGoal, 5, 200, D.dailyGoal);
+  const newPerDay = clampInt(kv.newPerDay, 0, 50, D.newPerDay);
+  const prefs = (lang: Mode): LangPrefs => ({
+    dailyGoal: clampInt(kv[langKey("dailyGoal", lang)], 5, 200, dailyGoal),
+    newPerDay: clampInt(kv[langKey("newPerDay", lang)], 0, 50, newPerDay),
+  });
   return {
     theme: (["system", "light", "dark"] as const).includes(kv.theme as ThemePref) ? (kv.theme as ThemePref) : D.theme,
     mode: kv.mode === "en" || kv.mode === "zh" ? kv.mode : D.mode,
-    dailyGoal: clampInt(kv.dailyGoal, 5, 200, D.dailyGoal),
-    newPerDay: clampInt(kv.newPerDay, 0, 50, D.newPerDay),
+    dailyGoal,
+    newPerDay,
     onboarded: kv.onboarded === "1",
+    langPrefs: { en: prefs("en"), zh: prefs("zh") },
+    levelEn: (EN_LEVEL_LABELS as readonly string[]).includes(kv.level_en) ? kv.level_en : D.levelEn,
   };
 }
 export const serializeSetting = (v: string | number | boolean): string =>

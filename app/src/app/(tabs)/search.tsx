@@ -47,7 +47,13 @@ export function SearchScreen({ initialQuery = "" }: { initialQuery?: string }) {
         data={hits ?? []}
         keyExtractor={(h) => h.id}
         keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={hits != null ? <Text style={[s.muted, { marginTop: 24 }]}>No exact match. Search finds a headword, a variant or numbered pinyin.</Text> : null}
+        ListEmptyComponent={hits != null ? <Text style={[s.muted, { marginTop: 24 }]}>No exact match. Search finds a headword, a variant or numbered pinyin.</Text> : (
+          <View style={{ marginTop: 16 }}>
+            <Text style={s.h2}>Not sure what to search?</Text>
+            <Text style={[s.muted, { marginTop: 4 }]}>{settings?.mode === "en" ? "Search an English word, or a Chinese word, character or pinyin like ping2 guo3." : "Search a character or word, pinyin with tone numbers (ping2 guo3), or an English word to find Chinese entries."}</Text>
+            <Button label={settings?.mode === "en" ? "Browse words by level" : "Browse and pick words"} onPress={() => router.push("/discover" as any)} />
+          </View>
+        )}
         renderItem={({ item }) => (
           <Pressable style={s.row} accessibilityLabel={`Result ${item.lemma}`} onPress={() => router.push({ pathname: "/word/[id]", params: { id: item.id } })}>
             <Text style={s.lemma}>{item.lemma}{item.readings.length ? `  ${item.readings[0]}` : ""}</Text>
@@ -56,7 +62,7 @@ export function SearchScreen({ initialQuery = "" }: { initialQuery?: string }) {
               {item.pos && item.pos !== "unknown" ? <Chip text={item.pos} /> : null}
               {item.matchedBy !== "headword" ? <Chip text={`matched ${item.matchedBy}`} /> : null}
             </View>
-            <Text style={s.muted} numberOfLines={2}>{item.preview.join("; ")}</Text>
+            <Text style={s.muted} numberOfLines={2}>{item.preview.length ? item.preview.join("; ") : item.definition ?? ""}</Text>
           </Pressable>
         )}
       />

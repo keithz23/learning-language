@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE LexicalResource SYSTEM "http://globalwordnet.github.io/schemas/WN-LMF-1.3.dtd">
+<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
+  <Lexicon id="oewn" label="Open English WordNet (fixture)" language="en" email="x@example.invalid" license="https://creativecommons.org/licenses/by/4.0/" version="fixture-1" url="https://example.invalid/oewn">
+    <LexicalEntry id="oewn-apple-n"><Lemma writtenForm="apple" partOfSpeech="n"/><Sense id="oewn-apple__1.13.00::" synset="s-apple-fruit"/><Sense id="oewn-apple__1.20.00::" synset="s-apple-tree"/></LexicalEntry>
+    <LexicalEntry id="oewn-march-n"><Lemma writtenForm="March" partOfSpeech="n"/><Sense id="oewn-March__1.28.00::" synset="s-march-month"/></LexicalEntry>
+    <LexicalEntry id="oewn-march-n2"><Lemma writtenForm="march" partOfSpeech="n"/><Sense id="oewn-march__1.04.00::" synset="s-march-walk"/></LexicalEntry>
+    <LexicalEntry id="oewn-light-a"><Lemma writtenForm="light" partOfSpeech="a"/><Sense id="oewn-light__3.00.00::" synset="s-light-adj"/></LexicalEntry>
+    <LexicalEntry id="oewn-light-s"><Lemma writtenForm="light" partOfSpeech="s"/><Sense id="oewn-light__5.00.00::" synset="s-light-sat"/></LexicalEntry>
+    <LexicalEntry id="oewn-light-n"><Lemma writtenForm="light" partOfSpeech="n"/><Sense id="oewn-light__1.00.00::" synset="s-light-noun"/></LexicalEntry>
+    <LexicalEntry id="oewn-the-d"><Lemma writtenForm="the" partOfSpeech="n"/><Sense id="oewn-the__1.00.00::" synset="s-the"/></LexicalEntry>
+    <LexicalEntry id="oewn-zebra-n"><Lemma writtenForm="zebra" partOfSpeech="n"/><Sense id="oewn-zebra__1.00.00::" synset="s-zebra"/></LexicalEntry>
+    <LexicalEntry id="oewn-bad-n"><Lemma writtenForm="bad" partOfSpeech="n"/><Sense id="oewn-bad__1.00.00::" synset="s-missing"/><Sense id="oewn-bad__2.00.00::" synset="s-empty"/></LexicalEntry>
+    <Synset id="s-apple-fruit" ili="i1" partOfSpeech="n"><Definition>fruit with red or yellow or green skin and sweet to tart crisp whitish flesh</Definition><Example>an apple a day</Example></Synset>
+    <Synset id="s-apple-tree" ili="i2" partOfSpeech="n"><Definition>native Eurasian tree widely cultivated in many varieties for its firm rounded edible fruits</Definition></Synset>
+    <Synset id="s-march-month" ili="i3" partOfSpeech="n"><Definition>the month following February and preceding April</Definition></Synset>
+    <Synset id="s-march-walk" ili="i4" partOfSpeech="n"><Definition>the act of marching; walking with regular steps</Definition></Synset>
+    <Synset id="s-light-adj" ili="i5" partOfSpeech="a"><Definition>of comparatively little physical weight or density</Definition></Synset>
+    <Synset id="s-light-sat" ili="i6" partOfSpeech="s"><Definition>(used of color) having a relatively small amount of coloring agent</Definition></Synset>
+    <Synset id="s-light-noun" ili="i7" partOfSpeech="n"><Definition>(physics) electromagnetic radiation that can produce a visual sensation</Definition></Synset>
+    <Synset id="s-the" ili="i8" partOfSpeech="n"><Definition>a made-up noun sense that must not attach to a determiner</Definition></Synset>
+    <Synset id="s-zebra" ili="i9" partOfSpeech="n"><Definition>any of several fleet black-and-white striped African equines</Definition></Synset>
+    <Synset id="s-empty" ili="i10" partOfSpeech="n"></Synset>
+  </Lexicon>
+</LexicalResource>

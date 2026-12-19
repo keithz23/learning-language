@@ -33,6 +33,10 @@ function Shell() {
         <Stack.Screen name="settings" options={{ title: "Settings" }} />
         <Stack.Screen name="import" options={{ title: "Import dictionary" }} />
         <Stack.Screen name="review" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="credits" options={{ title: "Sources and licenses" }} />
+        <Stack.Screen name="text-words" options={{ title: "Words in this text" }} />
+        <Stack.Screen name="discover" options={{ title: "Learn" }} />
+        <Stack.Screen name="lesson" options={{ title: "Lesson", gestureEnabled: false }} />
         <Stack.Screen name="deck/[id]" options={{ title: "Deck" }} />
         <Stack.Screen name="word/[id]" options={{ title: "Word" }} />
         <Stack.Screen name="q/[term]" options={{ title: "Search" }} />

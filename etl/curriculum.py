@@ -177,3 +177,106 @@ def summarize(curriculum_dir: Path, themes, *, thin_below: int = THIN_BELOW) -> 
                       "pending": c["pending"], "keep": keep, "drop": c["drop"], "unsure": c["unsure"],
                       "reviewed": len(rows) - c["pending"], "thin": keep < thin_below}
     return out
+
+
+def checklist_markdown(curriculum_dir: Path, themes) -> str:
+    """A printable review checklist. Reviewing means editing the CSV (decision, reviewer, reviewed_on); this
+    file is generated and never read back, so it cannot approve anything."""
+    out = ["# Starter vocabulary review checklist (generated; do not edit)", "",
+           f"Label for approved content: **{LABEL}**. Generated from `curriculum/en/<theme>.csv`; "
+           "approve by editing the CSV, then re-run `python3 -m etl.cli curriculum --checklist`.", "",
+           "How to review a row: keep it only if the theme is a core everyday association of the word "
+           "(criteria in each CSV header). Set `decision` to keep / drop / unsure, and fill `reviewer` "
+           "and `reviewed_on` (YYYY-MM-DD). Rows with flags need an explicit look.", ""]
+    for theme in sorted(themes):
+        p = Path(curriculum_dir) / f"{theme}.csv"
+        if not p.exists():
+            out += [f"## {theme}", "", "_file missing_", ""]
+            continue
+        _, rows = _read(p)
+        c = Counter(r["decision"] for r in rows)
+        out += [f"## {theme} — {len(rows)} rows: {c['keep']} approved (keep), {c['drop']} dropped, "
+                f"{c['unsure']} unsure, {c['pending']} pending", ""]
+        if not rows:
+            out += ["No source tag exists for this theme; nothing to review until a licensed or "
+                    "hand-authored source is supplied.", ""]
+            continue
+        out += ["| Status | Word | POS | Level | Source tag | Flags |", "|---|---|---|---|---|---|"]
+        for r in rows:
+            mark = {"keep": "[x] keep", "drop": "[-] drop", "unsure": "[?] unsure"}.get(r["decision"], "[ ] pending")
+            out.append(f"| {mark} | {r['headword']} | {r['pos']} | {r['cefr']} | "
+                       f"{r['source_fields']}: {r['source_labels']} | {r['flags']} |")
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+LESSON_SIZE = 10
+
+
+def load_titles(themes_csv: Path) -> dict:
+    with open(themes_csv, encoding="utf-8", newline="") as fh:
+        out = {}
+        for r in csv.DictReader(fh):
+            if not r.get("title"):
+                raise CurriculumError(f"theme {r['theme']!r} has no title in {themes_csv.name}")
+            out[r["theme"]] = r["title"]
+        return out
+
+
+def approved_rows(curriculum_dir: Path, theme: str) -> list:
+    """Rows a person approved (decision keep with reviewer and date). Nothing else can enter a pack."""
+    p = Path(curriculum_dir) / f"{theme}.csv"
+    if not p.exists():
+        return []
+    problems = validate_file(p)
+    if problems:
+        raise CurriculumError(f"{p.name} is invalid, refusing to build from it: {problems[0]}")
+    return [r for r in _read(p)[1] if r["decision"] == "keep"]
+
+
+def to_spec(curriculum_dir: Path, candidates_dir: Path, themes_csv: Path, source: dict, *, pack_id: str,
+            pack_version: str, dictionary: dict | None = None) -> dict:
+    """Learning-pack spec from approved rows only. Raises CurriculumError when nothing is approved."""
+    titles = load_titles(themes_csv)
+    topics, lessons, members = [], [], []
+    for order, theme in enumerate(sorted(titles)):
+        rows = approved_rows(curriculum_dir, theme)
+        if not rows:
+            continue
+        cand = {}
+        cp = Path(candidates_dir) / f"{theme}.csv"
+        if cp.exists():
+            with open(cp, encoding="utf-8", newline="") as fh:
+                cand = {r["lexeme_key"]: r for r in csv.DictReader(fh)}
+        topics.append({"slug": theme, "language": "en", "titleEn": titles[theme], "order": order})
+        for level in LEVELS:
+            at = [r for r in rows if r["cefr"] == level]
+            for n in range(0, len(at), LESSON_SIZE):
+                chunk = at[n:n + LESSON_SIZE]
+                items = []
+                for r in chunk:
+                    c = cand.get(r["lexeme_key"])
+                    if c is None:
+                        raise CurriculumError(f"{theme}: {r['lexeme_key']} has no source record in the candidates")
+                    items.append({"lexemeRef": stable_id(r["lexeme_key"]), "evidence": "reviewed",
+                                  "reviewedBy": r["reviewer"], "reviewedOn": r["reviewed_on"],
+                                  "source": {"release": source["slug"], "key": c["source_key"], "locator": c["source_locator"]}})
+                    members.append({"topic": theme, "lexemeRef": stable_id(r["lexeme_key"]), "evidence": "reviewed",
+                                    "reviewedBy": r["reviewer"], "reviewedOn": r["reviewed_on"],
+                                    "source": {"release": source["slug"], "key": c["source_key"], "locator": c["source_locator"]}})
+                part = n // LESSON_SIZE + 1
+                lessons.append({"slug": f"starter-{theme}-{level.lower()}-{part}", "language": "en", "topic": theme,
+                                "titleEn": f"{titles[theme]} · {level} · {part}", "levelScale": SCALE, "levelLabel": level,
+                                "curationLabel": LABEL, "order": order * 100 + LEVELS.index(level) * 10 + part, "items": items})
+    if not lessons:
+        raise CurriculumError("no approved entries: nothing to build (every row is pending, dropped or unsure)")
+    seen, uniq = set(), []
+    for m in members:  # a word kept in two lessons of one theme is still one member
+        k = (m["topic"], m["lexemeRef"])
+        if k not in seen:
+            seen.add(k); uniq.append(m)
+    spec = {"packId": pack_id, "packVersion": pack_version, "fixture": False, "redistributable": bool(source.get("redistributable", False)),
+            "locales": ["en"], "sourceReleases": [dict(source)], "topics": topics, "members": uniq, "lessons": lessons}
+    if dictionary:
+        spec["dictionaryPack"] = dictionary
+    return spec

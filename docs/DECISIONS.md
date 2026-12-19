@@ -130,3 +130,20 @@
 - The generator never sets a decision, reviewer or date. `pending` rows may not carry a reviewer; any other decision requires a reviewer and an ISO date. Only non-pending rows count as reviewed; "thin" means fewer than 20 reviewed `keep` rows.
 - The files contain no meanings, translations or examples; the column set is closed and enforced.
 - Not built: loading reviewed lists into a learning pack (needs reviewed content first), a Chinese list.
+
+## 2026-12-19 — Phase 7 decisions
+- Guided lessons are built from verified dictionary data (English by CEFR-J level, hash order, no meaning) or from learning packs that carry only source/mapped/reviewed items. The app does not read `curriculum/` at all; pending content cannot appear by construction.
+- Chinese gets no automatic "next words" list: without level or frequency data every automatic order surfaces obscure characters (measured). Learners pick words by pinyin or use approved packs.
+- Preferences are per language via additive `setting` keys with fallback to the previous shared keys (no migration, no behaviour change for existing users).
+- Lessons reuse saved_word/deck/card/FSRS. A lesson never writes a review: cards start New and obey the daily new-card limit, so lessons cannot distort scheduling or history. Lesson completion is a `study_session` row with activity `lesson`.
+- A curated lesson level is displayed as "Starter (curated) <label>", never with an official scale name; the reader shows a level only as stored.
+- Learning packs install from a user-picked manifest.json + learning.sqlite, verified in a temp folder (hash, size, schema table set, lp_meta, evidence) before an atomic move; existing packs are never overwritten.
+
+## 2026-12-19 — Phase 7.1 decisions
+- **English definitions live in `sense.definition`, not `gloss`.** Glosses are translations (CC-CEDICT English, future Vietnamese); a WordNet definition is a monolingual definition. The UI labels it "English definition". Rejected: storing as `gloss` with language `en` (would blur with Chinese→English glosses and with Vietnamese).
+- **OEWN is enrichment only.** It attaches to existing lexemes by lemma + POS; it creates no lexemes or levels (the dictionary stays CEFR-J/Octanove/CC-CEDICT-defined, stable ids unchanged). Exact-case lemma beats case-fold; no stemming. All senses are kept in WordNet order; screens show the first one or two.
+- **New pack version instead of editing 20261218.** The Phase 0.1 pack is immutable; `phase0-real` 20261219 and `phase0-real-device` 20261219 are built from raw with `--oewn`. The app's existing bundled-upgrade path replaces the old dictionary and keeps `user.sqlite`.
+- **Per-dataset retrieval stamp.** `raw/RETRIEVED_AT.txt` belongs to the first batch; a later dataset carries its own `RETRIEVED_AT.txt` next to its file, listed in `SHA256SUMS.txt`. The OEWN license is read from the file's `<Lexicon license>` and a mismatch refuses the build.
+- **Review tool is local-only stdlib.** No framework, no database, no auth: it edits the canonical CSVs the validator already guards, and refuses anything that does not validate. A decision needs a reviewer name; there is no bulk approve. Rejected: a web app or spreadsheet sync.
+- **Nothing is bundled unless approved and redistributable.** `stageLearningPacks` and `bundledPackProblem` refuse fixtures and `redistributable: false`; an empty source folder stages nothing.
+- **`raw/` unlock.** Adding a dataset needs writing under `raw/`, which is read-only; it was unlocked just for the user-approved download and sums registration, then re-locked.

@@ -10,6 +10,7 @@ export type Hit = {
   matchedBy: "headword" | "form" | "pinyin";
   readings: string[];
   preview: string[];
+  definition: string | null; // first English definition (English words only); separate from translations
 };
 export type Detail = {
   id: string;
@@ -88,6 +89,12 @@ export async function search(
     `SELECT lexeme_id, value FROM pronunciation WHERE type = 'pinyin-marked' AND lexeme_id IN (${ph(ids.length)})`,
     ids,
   );
+  const defRows = await db.getAllAsync<{ lexeme_id: string; definition: string }>(
+    `SELECT lexeme_id, definition FROM sense WHERE lexeme_id IN (${ph(ids.length)}) AND definition_language = 'en' AND definition IS NOT NULL AND definition <> '' ORDER BY source_sense_key`,
+    ids,
+  );
+  const firstDef = new Map<string, string>();
+  for (const d of defRows) if (!firstDef.has(d.lexeme_id)) firstDef.set(d.lexeme_id, d.definition);
   const byId = new Map(lex.map((l) => [l.id, l]));
   const order = { headword: 0, form: 1, pinyin: 2 } as const;
   return ids
@@ -109,6 +116,7 @@ export async function search(
           .filter((g) => g.lexeme_id === id)
           .map((g) => g.text)
           .slice(0, 3),
+        definition: firstDef.get(id) ?? null,
       } as Hit;
     })
     .sort(

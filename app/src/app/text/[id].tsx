@@ -44,6 +44,7 @@ export default function TextScreen() {
         data={paragraphs}
         keyExtractor={(p) => p.key}
         contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+        ListHeaderComponent={<Button label="Learn words from this text" onPress={() => router.push({ pathname: "/text-words", params: { id: text.id } } as any)} />}
         ListFooterComponent={<Button label="Delete text" kind="plain" onPress={remove} />}
         renderItem={({ item, index }) => (
           <Text style={{ fontSize: zh ? 22 : 19, lineHeight: zh ? 38 : 30, color: c.text, marginBottom: item.tokens.length ? 14 : 8 }}>

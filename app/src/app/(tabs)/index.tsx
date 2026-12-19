@@ -8,13 +8,16 @@ import { useUi } from "@/lib/theme";
 import { Button, Segmented } from "@/lib/ui";
 import { deckStudyCounts, ensureCards } from "@/lib/cards";
 import { currentStreak, reviewsToday } from "@/lib/stats";
-import { startOfLocalDay } from "@/lib/logic";
+import { englishLevelProgress, EnLevel } from "@/lib/learn";
+import { getLastLesson, lessonsCompleted, LastLesson } from "@/lib/lessons";
+import { prefsFor, startOfLocalDay } from "@/lib/logic";
 
 export default function Home() {
   const { c, s } = useUi();
   const { state, settings, updateSettings } = useApp();
   const router = useRouter();
   const top = useSafeAreaInsets().top;
+  const [learn, setLearn] = useState<{ saved: number; total: number; lessons: number; last: LastLesson | null } | null>(null);
   const [stats, setStats] = useState<{ today: number; streak: number; due: number; fresh: number; decks: number } | null>(null);
   useFocusEffect(
     useCallback(() => {
@@ -26,13 +29,18 @@ export default function Home() {
         const [today, streak, counts] = await Promise.all([
           reviewsToday(state.user, settings.mode, dayStart),
           currentStreak(state.user, settings.mode, now),
-          deckStudyCounts(state.user, { lang: settings.mode, now, dayStart, newLimit: settings.newPerDay }),
+          deckStudyCounts(state.user, { lang: settings.mode, now, dayStart, newLimit: prefs.newPerDay }),
         ]);
+        const [lessons, last] = await Promise.all([lessonsCompleted(state.user, settings.mode), getLastLesson(state.user, settings.mode)]);
+        let lp = { saved: 0, total: 0 };
+        if (settings.mode === "en" && state.status === "ready") lp = (await englishLevelProgress(state.content, state.user))[settings.levelEn as EnLevel];
+        setLearn({ ...lp, lessons, last });
         setStats({ today, streak, due: counts.total.due, fresh: counts.total.fresh, decks: counts.decks.length });
       })();
     }, [state, settings]),
   );
   if (!settings) return null;
+  const prefs = prefsFor(settings, settings.mode);
   const ready = state.status === "ready";
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, paddingTop: top + 12 }}>
@@ -58,20 +66,39 @@ export default function Home() {
           <Button label="Open Settings" onPress={() => router.push("/settings")} />
         </View>
       ) : null}
+      {ready && stats && learn ? (
+        <View style={s.card}>
+          <Text style={s.h2}>{stats.decks || learn.lessons ? "Your learning plan" : "Start here"}</Text>
+          {settings.mode === "en" ? (
+            <>
+              <Text style={[s.muted, { marginTop: 2 }]}>Level {settings.levelEn}: {learn.saved.toLocaleString()} of {learn.total.toLocaleString()} words saved{learn.lessons ? ` · ${learn.lessons} ${learn.lessons === 1 ? "lesson" : "lessons"} completed` : ""}</Text>
+              <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: learn.total, now: learn.saved }} style={{ height: 8, backgroundColor: c.chip, borderRadius: 4, marginTop: 8, overflow: "hidden" }}>
+                <View style={{ height: 8, width: `${learn.total ? Math.min(100, (learn.saved / learn.total) * 100) : 0}%`, backgroundColor: c.primary }} />
+              </View>
+              <Button label={learn.last?.kind === "level" ? `Continue: next ${learn.last.level} words` : `Learn new ${settings.levelEn} words`}
+                onPress={() => router.push({ pathname: "/lesson", params: { kind: "level", level: learn.last?.kind === "level" ? learn.last.level : settings.levelEn } } as any)} />
+            </>
+          ) : (
+            <Text style={[s.muted, { marginTop: 2 }]}>{learn.lessons ? `${learn.lessons} ${learn.lessons === 1 ? "lesson" : "lessons"} completed. ` : ""}Chinese has no verified level data yet: pick words by pinyin, or read a text and tap words you do not know.</Text>
+          )}
+          <Button kind="plain" label={settings.mode === "en" ? "Browse levels and themes" : "Pick words to learn"} onPress={() => router.push("/discover" as any)} />
+          {settings.mode === "zh" ? <Button kind="plain" label="Read a text" onPress={() => router.push("/read")} /> : null}
+        </View>
+      ) : null}
       {stats ? (
         <>
           <View style={s.card}>
             <Text style={s.h2}>Today's goal</Text>
             <View style={{ flexDirection: "row", alignItems: "baseline", marginTop: 6 }}>
-              <Text accessibilityLabel={`${stats.today} of ${settings.dailyGoal} reviews today`} style={{ fontSize: 34, fontWeight: "700", color: c.text }}>{stats.today}</Text>
-              <Text style={[s.muted, { marginLeft: 6 }]}>/ {settings.dailyGoal} reviews</Text>
+              <Text accessibilityLabel={`${stats.today} of ${prefs.dailyGoal} reviews today`} style={{ fontSize: 34, fontWeight: "700", color: c.text }}>{stats.today}</Text>
+              <Text style={[s.muted, { marginLeft: 6 }]}>/ {prefs.dailyGoal} reviews</Text>
             </View>
-            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: settings.dailyGoal, now: Math.min(stats.today, settings.dailyGoal) }}
+            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: prefs.dailyGoal, now: Math.min(stats.today, prefs.dailyGoal) }}
               style={{ height: 10, backgroundColor: c.chip, borderRadius: 5, marginTop: 10, overflow: "hidden" }}>
-              <View style={{ height: 10, width: `${Math.min(100, (stats.today / settings.dailyGoal) * 100)}%`, backgroundColor: c.primary, borderRadius: 5 }} />
+              <View style={{ height: 10, width: `${Math.min(100, (stats.today / prefs.dailyGoal) * 100)}%`, backgroundColor: c.primary, borderRadius: 5 }} />
             </View>
             <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 10 }}>
-              <Text style={s.muted}>{stats.today >= settings.dailyGoal ? "Goal reached" : `${settings.dailyGoal - stats.today} to go`}</Text>
+              <Text style={s.muted}>{stats.today >= prefs.dailyGoal ? "Goal reached" : `${prefs.dailyGoal - stats.today} to go`}</Text>
               <Text style={{ fontSize: 14, color: stats.streak ? c.accent : c.muted }}>
                 <Ionicons name="flame-outline" size={14} /> {stats.streak ? `${stats.streak}-day streak` : "No streak yet"}
               </Text>

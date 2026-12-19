@@ -9,9 +9,10 @@ import React, {
 } from "react";
 import type { SQLiteDatabase } from "expo-sqlite";
 import { ActivePack, ensureBundledPack, ensurePacksDir, getActivePack, Progress, removeAllPacks, sweepTemp } from "./packs";
-import { Settings } from "./logic";
+import { LangPrefs, Mode, Settings } from "./logic";
 import { openContent } from './openContent';
-import { loadSettings, openUserDb, saveSettings } from "./userDb";
+import { installBundledLearningPacks, LearningPackIssue, loadLearningPacks, OpenLearningPack } from "./learningPacks";
+import { loadSettings, openUserDb, saveEnglishLevel, saveLangPrefs, saveSettings } from "./userDb";
 
 type State =
   | { status: "loading" }
@@ -22,6 +23,8 @@ type State =
       pack: ActivePack;
       content: SQLiteDatabase;
       user: SQLiteDatabase;
+      learning: OpenLearningPack[]; // approved learning packs matching this dictionary (usually none yet)
+      learningIssues: LearningPackIssue[];
     }
   | { status: "error"; message: string };
 
@@ -29,13 +32,17 @@ const Ctx = createContext<{
   state: State;
   settings: Settings | null;
   reload: () => Promise<void>;
-  updateSettings: (patch: Partial<Settings>) => Promise<void>;
+  updateSettings: (patch: Partial<Omit<Settings, "langPrefs" | "levelEn">>) => Promise<void>;
+  updateLangPrefs: (lang: Mode, patch: Partial<LangPrefs>) => Promise<void>;
+  setEnglishLevel: (level: string) => Promise<void>;
   removeDictionary: () => Promise<void>;
 }>({
   state: { status: "loading" },
   settings: null,
   reload: async () => {},
   updateSettings: async () => {},
+  updateLangPrefs: async () => {},
+  setEnglishLevel: async () => {},
   removeDictionary: async () => {},
 });
 export const useApp = () => useContext(Ctx);
@@ -45,6 +52,7 @@ let reloadChain: Promise<void> = Promise.resolve();
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [settings, setSettings] = useState<Settings | null>(null);
+  const learningRef = useRef<OpenLearningPack[]>([]);
   const userRef = useRef<SQLiteDatabase | null>(null); // settings only need the user database, whatever the dictionary state is
   const reload = useCallback(async () => {
     // Loads run one after another across the app: a second, concurrent one would race the first on the dictionary files.
@@ -68,7 +76,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
       if (!pack) return setState({ status: "needs-import", user });
       const content = await openContent(pack);
-      setState({ status: "ready", pack, content, user });
+      for (const old of learningRef.current) await old.db.closeAsync().catch(() => {});
+      let learning: OpenLearningPack[] = [], learningIssues: LearningPackIssue[] = [];
+      try {
+        const bundledIssues = await installBundledLearningPacks(pack);
+        ({ packs: learning, issues: learningIssues } = await loadLearningPacks(pack));
+        learningIssues = [...bundledIssues, ...learningIssues];
+      }
+      catch (e: any) { learningIssues = [{ where: "learning-packs", message: String(e?.message ?? e) }]; } // never blocks the dictionary
+      learningRef.current = learning;
+      setState({ status: "ready", pack, content, user, learning, learningIssues });
     } catch (e: any) {
       setState({ status: "error", message: String(e?.message ?? e) });
     }
@@ -78,7 +95,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     void reload();
   }, [reload]);
   const updateSettings = useCallback(
-    async (patch: Partial<Settings>) => {
+    async (patch: Partial<Omit<Settings, "langPrefs" | "levelEn">>) => {
       const user = userRef.current;
       if (!user) throw new Error("The app is still starting; try again in a moment.");
       await saveSettings(user, patch);
@@ -86,14 +103,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     [],
   );
+  const updateLangPrefs = useCallback(async (lang: Mode, patch: Partial<LangPrefs>) => {
+    const user = userRef.current;
+    if (!user) throw new Error("The app is still starting; try again in a moment.");
+    await saveLangPrefs(user, lang, patch);
+    setSettings((s) => (s ? { ...s, langPrefs: { ...s.langPrefs, [lang]: { ...s.langPrefs[lang], ...patch } } } : s));
+  }, []);
+  const setEnglishLevel = useCallback(async (level: string) => {
+    const user = userRef.current;
+    if (!user) throw new Error("The app is still starting; try again in a moment.");
+    await saveEnglishLevel(user, level);
+    setSettings((s) => (s ? { ...s, levelEn: level } : s));
+  }, []);
   const removeDictionary = useCallback(async () => {
     if (state.status === "ready") await state.content.closeAsync();
     removeAllPacks();
     await reload();
   }, [state, reload]);
   const value = useMemo(
-    () => ({ state, settings, reload, updateSettings, removeDictionary }),
-    [state, settings, reload, updateSettings, removeDictionary],
+    () => ({ state, settings, reload, updateSettings, updateLangPrefs, setEnglishLevel, removeDictionary }),
+    [state, settings, reload, updateSettings, updateLangPrefs, setEnglishLevel, removeDictionary],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -5,8 +5,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "@/lib/AppContext";
 import { endSession, ensureCards, getCardState, getQueue, previewIntervals, QueueCard, rateCard, Rating, startSession, undoReview } from "@/lib/cards";
-import { formatInterval, startOfLocalDay, uuid4 } from "@/lib/logic";
+import { formatInterval, prefsFor, startOfLocalDay, uuid4 } from "@/lib/logic";
 import { resolveRef } from "@/lib/contentDb";
+import { definitionsFor } from "@/lib/learn";
 import { useUi } from "@/lib/theme";
 import { Button } from "@/lib/ui";
 
@@ -38,7 +39,7 @@ export default function Review() {
       const lang = settings.mode;
       const deckId = deck && deck !== "all" ? deck : null;
       await ensureCards(state.user, lang, deckId, now);
-      setQueue(await getQueue(state.user, { lang, deckId, now, dayStart: startOfLocalDay(now), newLimit: settings.newPerDay }));
+      setQueue(await getQueue(state.user, { lang, deckId, now, dayStart: startOfLocalDay(now), newLimit: prefsFor(settings, lang).newPerDay }));
       session.current = { id: await startSession(state.user, lang, now), start: now };
     })().catch((e) => setError(String(e?.message ?? e)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -53,6 +54,21 @@ export default function Review() {
   }, [state, router]);
 
   const card = queue && pos < queue.length ? queue[pos] : null;
+  // English definitions come from the installed dictionary (sense.definition), so cards saved before they existed show them too.
+  const [defs, setDefs] = useState<string[]>([]);
+  const cardRef = card?.contentRef ?? null;
+  useEffect(() => {
+    let live = true;
+    setDefs([]);
+    if (!cardRef || state.status !== "ready") return;
+    (async () => {
+      const r = await resolveRef(state.content, cardRef);
+      if (!r.id) return;
+      const m = await definitionsFor(state.content, [r.id]);
+      if (live) setDefs((m.get(r.id) ?? []).slice(0, 2));
+    })().catch(() => {});
+    return () => { live = false; };
+  }, [cardRef, state]);
   const finished = queue != null && !card;
   useEffect(() => {
     if (finished && session.current && state.status !== "loading" && state.status !== "error") {
@@ -148,7 +164,7 @@ export default function Review() {
   const now = new Date();
   const prev = revealed ? previewIntervals(card!.stateJson, now) : null;
   const snap = card!.snapshot;
-  const hasMeaning = snap.glosses.length > 0 || !!card!.note;
+  const hasMeaning = snap.glosses.length > 0 || defs.length > 0 || !!card!.note;
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       {header}
@@ -164,6 +180,12 @@ export default function Review() {
             <View style={{ marginTop: 20, alignItems: "center", alignSelf: "stretch", borderTopWidth: 1, borderTopColor: c.line, paddingTop: 16 }}>
               {snap.readings.length ? <Text style={{ fontSize: 20, color: c.text, marginBottom: 8 }}>{snap.readings.join(" · ")}</Text> : null}
               {snap.glosses.map((g, i) => <Text key={i} style={[s.p, { textAlign: "center" }]}>{g}</Text>)}
+              {defs.length ? (
+                <View style={{ marginTop: snap.glosses.length ? 8 : 0, alignSelf: "stretch" }} accessible accessibilityLabel={`English definition: ${defs.join(". ")}`}>
+                  <Text style={[s.muted, { textAlign: "center" }]}>English definition</Text>
+                  {defs.map((d, i) => <Text key={i} style={[s.p, { textAlign: "center" }]}>{defs.length > 1 ? `${i + 1}. ` : ""}{d}</Text>)}
+                </View>
+              ) : null}
               {card!.note ? <Text style={[s.p, { textAlign: "center", marginTop: 8, color: c.primary }]}>{card!.note}</Text> : null}
               {!hasMeaning ? <Text style={[s.muted, { textAlign: "center" }]}>No meaning saved for this word yet. Add your own meaning as a note.</Text> : null}
               <Pressable accessibilityRole="button" onPress={editNote} style={{ minHeight: 48, justifyContent: "center" }}>

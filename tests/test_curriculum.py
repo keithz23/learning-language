@@ -185,6 +185,20 @@ class SummaryTests(Base):
         self.assertIn("ghost", probs[0])
 
 
+class ChecklistTests(Base):
+    def test_checklist_shows_status_and_cannot_approve(self):
+        self.write_candidates("family", [cand("mother"), cand("aunt")])
+        cu.generate(self.cands, self.out)
+        self.edit("family", lambda r: r[0].update(decision="keep", reviewer="tester", reviewed_on="2026-12-19"))
+        md = cu.checklist_markdown(self.out, ["family", "greetings"])
+        self.assertIn("1 approved (keep)", md)
+        self.assertIn("[x] keep | aunt", md)
+        self.assertIn("[ ] pending | mother", md)
+        self.assertIn("_file missing_", md)  # greetings has no file here
+        # the checklist is output only: no function reads it back
+        self.assertFalse(hasattr(cu, "read_checklist"))
+
+
 class CliTests(Base):
     def test_cli_exit_codes(self):
         self.write_candidates("family", [cand("mother")])

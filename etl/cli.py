@@ -18,6 +18,8 @@ from etl.schema import create_content_db
 from etl import topics as topics_mod
 from etl import learning as learning_mod
 from etl import curriculum as curriculum_mod
+from etl import review as review_mod
+from etl import oewn as oewn_mod
 
 CEFRJ_H = ["headword", "pos", "CEFR", "CoreInventory 1", "CoreInventory 2", "Threshold"]
 OCT_H = ["headword", "pos", "CEFR", "notes"]
@@ -138,12 +140,38 @@ def _sources_real(raw: Path):
     }
 
 
+def oewn_source(raw: Path, rel: str) -> tuple:
+    """(ReleaseMeta, path) for a registered OEWN file under raw/. License and version come from the file's own <Lexicon>."""
+    path = (Path(raw) / rel)
+    if not _is_under(path, raw) or not path.is_file():
+        raise BuildError(f"--oewn must name an existing file under {raw}: {rel}")
+    digest = _sums_lookup(Path(raw)).get("raw/" + rel.replace("\\", "/"))
+    if digest is None:
+        raise BuildError(f"no SHA-256 entry for raw/{rel} in SHA256SUMS.txt (register the file first)")
+    try:
+        m = oewn_mod.read_lexicon_meta(path)
+    except oewn_mod.OewnError as e:
+        raise BuildError(str(e)) from e
+    if (m.get("license") or "").rstrip("/") != oewn_mod.CC_BY_4.rstrip("/"):
+        raise BuildError(f"OEWN license is {m.get('license')!r}, expected {oewn_mod.CC_BY_4}: refusing to build")
+    if not m.get("version"):
+        raise BuildError("OEWN file has no version")
+    stamp = path.parent / "RETRIEVED_AT.txt"  # each dataset carries its own retrieval time (raw/RETRIEVED_AT.txt is the first batch's)
+    if not stamp.is_file() or _sums_lookup(Path(raw)).get("raw/" + stamp.relative_to(raw).as_posix()) is None:
+        raise BuildError(f"{stamp} must exist next to the OEWN file and be listed in SHA256SUMS.txt")
+    retrieved = stamp.read_text(encoding="utf-8").strip()
+    attribution = (f"Open English WordNet {m['version']} ({m.get('url', '')}), copyright (c) 2019-present The Open English WordNet Team, "
+                   "licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Based on the Princeton University WordNet database; "
+                   "the original Princeton WordNet license terms apply to the underlying data (WNDB_License.txt in the Open English WordNet distribution).")
+    return ReleaseMeta("oewn", m["version"], m.get("url"), "CC BY 4.0", attribution, digest, retrieved), path
+
+
 def _is_under(path: Path, root: Path) -> bool:
     return Path(path).resolve().is_relative_to(Path(root).resolve())
 
 
 def reconcile(slug: str, counts: dict) -> None:
-    if counts["input"] != counts["imported"] + counts["rejected"] + counts["duplicate_collapsed"]:
+    if counts["input"] != counts["imported"] + counts["rejected"] + counts["duplicate_collapsed"] + counts.get("out_of_scope", 0):
         raise BuildError(f"reconciliation failed for {slug}: {counts}")
 
 
@@ -157,7 +185,12 @@ def run_build(args) -> int:
         if not raw.is_dir():
             raise BuildError(f"raw dir not found: {raw}")
         verify_raw(raw)
+    if args.oewn and not real:
+        raise UsageError("--oewn is only for --pack real")
     cfg = _sources_real(raw) if real else _sources_fixture(Path(args.fixtures))
+    oewn_path = None
+    if args.oewn:
+        cfg["meta"]["oewn"], oewn_path = oewn_source(raw, args.oewn)
     version = args.pack_version or datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d")
     target = store / cfg["pack_id"] / version
     if target.exists() or target.is_symlink():
@@ -176,6 +209,13 @@ def run_build(args) -> int:
                 reconcile(slug, res.counts)
                 results[slug] = res
                 (load_cedict if slug.endswith("cedict") else load_en_levels)(con, cfg["meta"][slug], res)
+            if oewn_path is not None:
+                wanted = {r[0] for r in con.execute("SELECT lookup_key FROM lexeme WHERE language_code='en'")}
+                res = oewn_mod.parse_oewn(oewn_path, wanted)
+                reconcile("oewn", res.counts)
+                results["oewn"] = res
+                oewn_stats = oewn_mod.load_oewn_definitions(con, cfg["meta"]["oewn"], res)
+                oewn_cov = oewn_mod.definition_coverage(con)
             if cfg["vi_path"] is not None:
                 slug = "fixture-synthetic-vi"
                 load_synthetic_vi(con, cfg["meta"][slug], cfg["vi_path"])
@@ -202,7 +242,37 @@ def run_build(args) -> int:
         c = res.counts
         print(f"{slug}: input={c['input']} imported={c['imported']} "
               f"rejected={c['rejected']} duplicate_collapsed={c['duplicate_collapsed']}")
+    if oewn_path is not None:
+        print(f"oewn: {oewn_stats}")
+        (Path(staging) / "oewn" / cfg["meta"]["oewn"].version).mkdir(parents=True, exist_ok=True)
+        (Path(staging) / "oewn" / cfg["meta"]["oewn"].version / "coverage.json").write_text(
+            json.dumps({"stats": oewn_stats, "coverage": oewn_cov}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"pack: {pack}")
+    return 0
+
+
+def run_oewn_report(args) -> int:
+    """Read-only dry run: how well would this OEWN file cover the dictionary's English lexemes, by level?"""
+    raw = Path(args.raw)
+    meta, path = oewn_source(raw, args.oewn)
+    from etl.sqlite_ro import connect_readonly
+    con = connect_readonly(Path(args.pack) / "content.sqlite")
+    try:
+        wanted = {r[0] for r in con.execute("SELECT lookup_key FROM lexeme WHERE language_code='en'")}
+        res = oewn_mod.parse_oewn(path, wanted)
+        reconcile("oewn", res.counts)
+        rep = oewn_mod.dry_run(con, res)
+    finally:
+        con.close()
+    rep["release"] = {"version": meta.version, "sha256": meta.input_sha256}
+    rep["parse_counts"] = res.counts
+    out = Path(args.staging) / "oewn" / meta.version
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "dry-run.json").write_text(json.dumps(rep, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    for lvl, c in rep["coverage"]["levels"].items():
+        print(f"{lvl}: {c['with_definition']}/{c['lexemes']} ({c['percent']}%)")
+    t = rep["coverage"]["total"]
+    print(f"total: {t['with_definition']}/{t['lexemes']} ({t['percent']}%); no WordNet POS: {t['without_wordnet_pos']}; unmatched: {t['wordnet_pos_but_no_match']}")
     return 0
 
 
@@ -269,6 +339,36 @@ def run_validate_learning(args) -> int:
     return 0
 
 
+def run_review_server(args) -> int:
+    srv = review_mod.serve(Path(args.root), args.port)
+    print(f"review tool: http://127.0.0.1:{srv.server_address[1]}/  (Ctrl+C to stop; edits curriculum CSVs in {args.root})")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+def _build_starter_pack(args, out: Path) -> int:
+    """Approved starter entries -> a learning pack. Refuses (exit 3) when nothing is approved."""
+    meta = _sources_real(Path(args.raw))["meta"]["cefr-j"]
+    source = {"slug": meta.slug, "version": meta.version, "url": meta.url, "license": meta.license, "attribution": meta.attribution,
+              "sha256": meta.input_sha256, "retrievedAt": meta.retrieved_at, "redistributable": True}
+    dictionary = None
+    if args.pack:
+        m = json.loads((Path(args.pack) / "manifest.json").read_text(encoding="utf-8"))
+        dictionary = {"packId": (m.get("derivedFrom") or {}).get("packId", m["packId"]), "minPackVersion": str(m["packVersion"]), "schemaVersion": m["schemaVersion"]}
+    try:
+        spec = curriculum_mod.to_spec(out, Path(args.candidates), Path(args.themes), source, pack_id="starter-en",
+                                      pack_version=args.pack_version or datetime.date.today().strftime("%Y%m%d"), dictionary=dictionary)
+    except curriculum_mod.CurriculumError as e:
+        print(f"BLOCKED: {e}", file=sys.stderr)
+        return 3
+    pack = learning_mod.build_learning_pack(Path(args.store), spec, dictionary_pack_dir=Path(args.pack) if args.pack else None, require_real=True)
+    print(f"learning pack: {pack}")
+    return 0
+
+
 def run_curriculum(args) -> int:
     """Slice C: generate (preserving human decisions), validate and summarize starter lists."""
     out, themes = Path(args.out), topics_mod.load_themes(Path(args.themes))
@@ -277,6 +377,13 @@ def run_curriculum(args) -> int:
         rep = curriculum_mod.generate(Path(args.candidates), out)
         for theme, r in sorted(rep.items()):
             print(f"{theme}: {r['rows']} rows {r['by_cefr']} preserved={r['preserved_decisions']} stale={len(r['stale'])}")
+    if args.checklist:
+        dest = Path(args.checklist_out)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(curriculum_mod.checklist_markdown(out, themes), encoding="utf-8")
+        print(f"checklist: {dest}")
+    if args.build_pack:
+        return _build_starter_pack(args, out)
     problems = []
     for theme in sorted(themes):
         f = out / f"{theme}.csv"
@@ -301,6 +408,12 @@ def main(argv=None) -> int:
     b.add_argument("--raw", default="raw")
     b.add_argument("--pack-version")
     b.add_argument("--fixtures", default="tests/fixtures")
+    b.add_argument("--oewn", help="path under raw/ of a registered Open English WordNet WN-LMF file (adds English definitions)")
+    o = sub.add_parser("oewn-report", help="read-only dry run of OEWN definition coverage by level")
+    o.add_argument("--oewn", required=True)
+    o.add_argument("--pack", required=True, help="pack directory (full or device) with English lexemes")
+    o.add_argument("--raw", default="raw")
+    o.add_argument("--staging", default="staging")
     d = sub.add_parser("derive-device", help="derive a device-profile pack from a full pack")
     d.add_argument("--source", required=True, help="full pack directory")
     d.add_argument("--store", default="processed")
@@ -326,7 +439,16 @@ def main(argv=None) -> int:
     cu.add_argument("--out", default="curriculum/en")
     cu.add_argument("--themes", default="taxonomy/starter_themes.csv")
     cu.add_argument("--pack", help="dictionary pack directory: keys must resolve in it")
+    cu.add_argument("--build-pack", action="store_true", help="build a learning pack from approved (keep) rows only")
+    cu.add_argument("--store", default="processed")
+    cu.add_argument("--raw", default="raw")
+    cu.add_argument("--pack-version")
+    cu.add_argument("--checklist", action="store_true", help="write the printable review checklist")
+    cu.add_argument("--checklist-out", default="docs/reviews/starter-review-checklist.md")
     cu.add_argument("--generate", action="store_true", help="create or refresh the lists from candidates")
+    rv = sub.add_parser("review-server", help="local review tool for the starter lists (127.0.0.1 only)")
+    rv.add_argument("--root", default="curriculum")
+    rv.add_argument("--port", type=int, default=8765)
     try:
         args = parser.parse_args(argv)
     except SystemExit as e:
@@ -334,6 +456,10 @@ def main(argv=None) -> int:
     try:
         if args.cmd == "topics":
             return run_topics(args)
+        if args.cmd == "oewn-report":
+            return run_oewn_report(args)
+        if args.cmd == "review-server":
+            return run_review_server(args)
         if args.cmd == "curriculum":
             return run_curriculum(args)
         if args.cmd == "build-learning":

@@ -85,9 +85,10 @@
       "url": "https://github.com/globalwordnet/english-wordnet",
       "format": "LMF XML/JSON/WNDB",
       "locale": "en",
-      "status": "candidate-needs-approval",
-      "license_note": "CC BY 4.0, derived from Princeton WordNet; attribute both; Princeton notice and no-endorsement clause apply. Terse, fine-grained senses; no IPA or Vietnamese. Download size not shown.",
-      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md"
+      "status": "in-pack",
+      "license_note": "CC BY 4.0, derived from Princeton WordNet; attribute both; Princeton notice and no-endorsement clause apply. Terse, fine-grained senses; no IPA or Vietnamese. Download size not shown. Integrated 2026-12-19 (Phase 7.1): english-wordnet-2026.xml.gz, 11,306,835 B, sha256 4be64823834af267cb311995bcd46fca7a64f1c7d5b5f21c3fd747f78b861c5c, registered in raw/SHA256SUMS.txt; stored in sense.definition (definition_language='en'), never in gloss.",
+      "evidence": "docs/evidence/source-license-evidence-2026-12-19.md",
+      "approved_download": "2026-12-19: english-wordnet-2026.xml.gz only (user-approved)"
     },
     {
       "id": "tocfl-reference-list",

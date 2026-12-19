@@ -5,6 +5,8 @@ import { useApp } from "@/lib/AppContext";
 import { addText, listTexts, MAX_BODY, ReaderError, ReaderText } from "@/lib/reader";
 import { useUi } from "@/lib/theme";
 import { Button } from "@/lib/ui";
+import { File } from "expo-file-system";
+import { decodeTxt, MAX_TXT_BYTES, TextImportError, titleFromFileName } from "@/lib/textlearn";
 
 export default function Screen() {
   const { state, settings } = useApp();
@@ -32,6 +34,20 @@ export default function Screen() {
       setErr(e instanceof ReaderError ? e.message : "Couldn't save the text");
     }
   };
+  const importTxt = async () => {
+    setErr(null);
+    try {
+      const r = await File.pickFileAsync({ multipleFiles: false, mimeTypes: ["text/plain"] });
+      if (r.canceled) return;
+      const f = r.result;
+      if ((f.size ?? 0) > MAX_TXT_BYTES) throw new TextImportError("That file is too large. Split it into smaller texts.");
+      const id = await addText(state.user, lang, titleFromFileName(f.name), decodeTxt(await f.bytes()));
+      await load();
+      router.push({ pathname: "/text/[id]", params: { id } } as any);
+    } catch (e) {
+      setErr(e instanceof ReaderError || e instanceof TextImportError ? e.message : "Couldn't import that file");
+    }
+  };
   if (adding)
     return (
       <View style={s.screen}>
@@ -48,8 +64,10 @@ export default function Screen() {
   return (
     <View style={s.screen}>
       <Text style={s.h1}>Read</Text>
-      <Text style={[s.muted, { marginBottom: 8 }]}>Paste your own text, then tap any word to look it up.</Text>
-      <Button label="Add text" onPress={() => setAdding(true)} />
+      <Text style={[s.muted, { marginBottom: 8 }]}>Paste text or import a .txt file, tap any word to look it up, or learn the new words in it.</Text>
+      <Button label="Paste text" onPress={() => setAdding(true)} />
+      <Button label="Import a .txt file" kind="plain" onPress={() => void importTxt()} />
+      {err ? <Text style={s.err}>{err}</Text> : null}
       <FlatList
         data={texts}
         keyExtractor={(t) => t.id}

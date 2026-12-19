@@ -1,0 +1,193 @@
+"""Local review tool for the starter lists: a tiny stdlib HTTP server bound to 127.0.0.1 plus pure functions.
+
+It edits the canonical curriculum/<lang>/<theme>.csv files in place (same format, same validator). It never approves
+anything by itself: a decision is only written when a person submits one with their name. No dependencies, no network.
+"""
+import csv
+import datetime
+import json
+import os
+import re
+import shutil
+import tempfile
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from etl import curriculum as cu
+
+LANGS = ("en",)
+DECISIONS = ("pending", "keep", "drop", "unsure")
+MAX_BODY = 8192
+_NAME = re.compile(r"[A-Za-z0-9 ._@-]{1,40}")
+_LOCK = threading.Lock()
+
+
+class ReviewError(Exception):
+    pass
+
+
+def _dir(root: Path, lang: str) -> Path:
+    if lang not in LANGS:
+        raise ReviewError(f"unknown language {lang!r}")
+    return Path(root) / lang
+
+
+def themes(root: Path, lang: str) -> list:
+    return sorted(p.stem for p in _dir(root, lang).glob("*.csv"))
+
+
+def _evidence(root: Path, lang: str, theme: str) -> dict:
+    p = _dir(root, lang) / "_candidates" / f"{theme}.csv"
+    if not p.exists():
+        return {}
+    with open(p, encoding="utf-8", newline="") as fh:
+        return {r["lexeme_key"]: r for r in csv.DictReader(fh)}
+
+
+def load_rows(root: Path, lang: str, theme: str | None = None, status: str | None = None) -> list:
+    out = []
+    for t in ([theme] if theme else themes(root, lang)):
+        p = _dir(root, lang) / f"{t}.csv"
+        if not p.exists():
+            raise ReviewError(f"unknown theme {t!r}")
+        ev = _evidence(root, lang, t)
+        for r in cu._read(p)[1]:
+            if status and r["decision"] != status:
+                continue
+            c = ev.get(r["lexeme_key"], {})
+            out.append({**r, "theme": t, "evidence": {"source_key": c.get("source_key", ""), "source_locator": c.get("source_locator", ""),
+                                                      "rule_ids": c.get("rule_ids", ""), "topic_slugs": c.get("topic_slugs", "")}})
+    return out
+
+
+def coverage(root: Path, lang: str) -> dict:
+    out = {}
+    for t in themes(root, lang):
+        rows = cu._read(_dir(root, lang) / f"{t}.csv")[1]
+        c = {d: 0 for d in DECISIONS}
+        for r in rows:
+            c[r["decision"]] += 1
+        out[t] = {"rows": len(rows), **c, "reviewed": len(rows) - c["pending"]}
+    tot = {k: sum(v[k] for v in out.values()) for k in ("rows", "pending", "keep", "drop", "unsure", "reviewed")}
+    return {"themes": out, "total": tot}
+
+
+def apply_review(root: Path, lang: str, theme: str, key: str, decision: str, reviewer: str, note: str = "", today: datetime.date | None = None) -> dict:
+    """Set one row's decision. pending clears reviewer and date. The file is validated before and after and replaced atomically."""
+    if decision not in DECISIONS:
+        raise ReviewError(f"decision must be one of {DECISIONS}")
+    if decision != "pending" and not _NAME.fullmatch(reviewer or ""):
+        raise ReviewError("enter your name (letters, digits, space . _ @ -, up to 40) to record a decision")
+    if len(note) > 300 or "\n" in note or "\r" in note:
+        raise ReviewError("note must be a single line of at most 300 characters")
+    path = _dir(root, lang) / f"{theme}.csv"
+    if not path.exists():
+        raise ReviewError(f"unknown theme {theme!r}")
+    with _LOCK:
+        problems = cu.validate_file(path)
+        if problems:
+            raise ReviewError(f"{path.name} is invalid before editing: {problems[0]}")
+        comments, rows = cu._read(path)
+        hit = [r for r in rows if r["lexeme_key"] == key]
+        if len(hit) != 1:
+            raise ReviewError(f"no such row {key!r} in {theme}")
+        r = hit[0]
+        r["decision"] = decision
+        r["reviewer"] = "" if decision == "pending" else reviewer
+        r["reviewed_on"] = "" if decision == "pending" else (today or datetime.date.today()).isoformat()
+        r["note"] = note
+        tdir = Path(tempfile.mkdtemp(dir=path.parent, prefix=".tmp-"))
+        tmp = tdir / path.name  # same file name so the theme check in validate_file holds
+        try:
+            cu._write(tmp, rows)
+            problems = cu.validate_file(tmp)
+            if problems:
+                raise ReviewError(f"edit rejected: {problems[0]}")
+            os.replace(tmp, path)
+        finally:
+            shutil.rmtree(tdir, ignore_errors=True)
+    return r
+
+
+PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Starter review</title>
+<style>body{font:15px system-ui;margin:16px;max-width:1000px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}
+.keep{background:#e8f5e9}.drop{background:#fdecea}.unsure{background:#fff8e1}button{margin:1px;padding:4px 8px}code{font-size:12px;color:#555}#cov{margin:8px 0}</style>
+<h1>Starter list review</h1><p>Label for approved content: <b>Starter (curated)</b>. Nothing is approved until you press Keep. Changes are saved to <code>curriculum/en/*.csv</code> immediately.</p>
+<p>Language <select id=lang><option>en</option></select> Theme <select id=theme></select> Status <select id=status><option value="">all</option><option>pending</option><option>keep</option><option>drop</option><option>unsure</option></select>
+Your name <input id=who size=14 placeholder="reviewer name"></p><div id=cov></div><p id=msg role=status></p><table id=t></table>
+<script>
+const $=id=>document.getElementById(id),H={'X-Review':'1','Content-Type':'application/json'};
+async function api(p,o){const r=await fetch(p,o);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+$('who').value=localStorage.who||'';$('who').oninput=()=>localStorage.who=$('who').value;
+async function init(){const c=await api('/api/coverage?lang='+$('lang').value);const cur=$('theme').value;$('theme').innerHTML='<option value="">all</option>'+Object.keys(c.themes).map(t=>`<option>${t}</option>`).join('');$('theme').value=cur;
+const x=c.total;$('cov').textContent=`Reviewed ${x.reviewed} of ${x.rows}: ${x.keep} keep, ${x.drop} drop, ${x.unsure} unsure, ${x.pending} pending. `+Object.entries(c.themes).map(([t,v])=>`${t} ${v.reviewed}/${v.rows}`).join(' · ')}
+async function load(){await init();const q=new URLSearchParams({lang:$('lang').value,theme:$('theme').value,status:$('status').value});const rows=await api('/api/rows?'+q);
+$('t').innerHTML='<tr><th>Word<th>POS<th>Level<th>Source evidence<th>Flags<th>Decision<th>Note</tr>';
+for(const r of rows){const tr=document.createElement('tr');tr.className=r.decision;const e=r.evidence;
+tr.innerHTML=`<td><b>${esc(r.headword)}</b><br><code>${esc(r.lexeme_key)}</code><td>${esc(r.pos)}<td>${esc(r.cefr)}<td>${esc(r.source_fields)}: ${esc(r.source_labels)}<br><code>${esc(e.source_key)} · ${esc(e.source_locator)} · rule ${esc(e.rule_ids)}</code><td>${esc(r.flags)}<td></td><td><input size=22 value="${esc(r.note)}" maxlength=300>`;
+const td=tr.children[5],inp=tr.querySelector('input');td.textContent=r.decision+(r.reviewer?` (${r.reviewer} ${r.reviewed_on})`:'')+' ';
+for(const d of ['keep','drop','unsure','pending']){const b=document.createElement('button');b.textContent=d==='unsure'?'needs correction':d==='pending'?'reset':d;b.onclick=async()=>{try{await api('/api/review',{method:'POST',headers:H,body:JSON.stringify({lang:$('lang').value,theme:r.theme,key:r.lexeme_key,decision:d,reviewer:$('who').value,note:inp.value})});$('msg').textContent='Saved '+r.headword;load()}catch(x){$('msg').textContent='Error: '+x.message}};td.append(b)}
+$('t').append(tr)}}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+for(const i of ['lang','theme','status'])$(i).onchange=load;load();
+</script>"""
+
+
+def make_handler(root: Path, port_getter):
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def _host_ok(self) -> bool:  # refuse DNS-rebinding: only a loopback Host is served
+            h = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
+            return h in ("127.0.0.1", "localhost", "::1")
+
+        def _send(self, code, body, ctype="application/json"):
+            data = body if isinstance(body, bytes) else json.dumps(body).encode()
+            self.send_response(code)
+            self.send_header("Content-Type", ctype + "; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", "default-src 'self' 'unsafe-inline'")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            if not self._host_ok():
+                return self._send(403, {"error": "bad host"})
+            from urllib.parse import parse_qs, urlparse
+            u = urlparse(self.path)
+            q = {k: v[0] for k, v in parse_qs(u.query).items()}
+            try:
+                if u.path == "/":
+                    return self._send(200, PAGE.encode(), "text/html")
+                if u.path == "/api/coverage":
+                    return self._send(200, coverage(root, q.get("lang", "en")))
+                if u.path == "/api/rows":
+                    return self._send(200, load_rows(root, q.get("lang", "en"), q.get("theme") or None, q.get("status") or None))
+            except ReviewError as e:
+                return self._send(400, {"error": str(e)})
+            self._send(404, {"error": "not found"})
+
+        def do_POST(self):
+            if not self._host_ok():
+                return self._send(403, {"error": "bad host"})
+            if self.path != "/api/review" or self.headers.get("X-Review") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
+                return self._send(400, {"error": "bad request"})
+            n = int(self.headers.get("Content-Length") or 0)
+            if n <= 0 or n > MAX_BODY:
+                return self._send(413, {"error": "bad size"})
+            try:
+                b = json.loads(self.rfile.read(n))
+                r = apply_review(root, str(b.get("lang", "")), str(b.get("theme", "")), str(b.get("key", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
+                return self._send(200, r)
+            except (ReviewError, ValueError, AttributeError) as e:
+                return self._send(400, {"error": str(e)})
+    return H
+
+
+def serve(root: Path, port: int = 8765) -> ThreadingHTTPServer:
+    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(Path(root), None))
+    return srv

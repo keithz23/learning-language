@@ -39,6 +39,8 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Full suite takes ≈3.5 min (real-data gates ≈85 s): consider a fast/slow split before the suite grows.
 
 ## Evidence still NOT RUN
+- Phase 7.1 checklist items not run: upgrade from the S6 APK (step 2), TalkBack (15), a physical device; dark mode and large font only partly checked (see STATUS).
+- Found on the emulator, not fixed: tab labels cut at 2.0x font; Chinese longest-match segmentation ("說明天"); first-WordNet-sense definitions can mismatch the CEFR-J sense ("bat"); gap above the definition when the phonetics line is empty.
 - Android device/emulator behaviour, airplane mode, import interruption, cold-cache lookup timings (Phase 1).
 
 ## Phase 1 app (found during implementation)
@@ -120,3 +122,20 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Greetings has no source; needs a licensed or hand-authored phrase source before it can have content.
 - English definitions/examples still missing (OEWN CC BY 4.0, Tatoeba): downloads need item-by-item approval.
 - Chinese starter list needs a permitted basis (the restricted TOCFL/TBCL lists cannot be used).
+
+## From Phase 7
+- **Device pass (NOT RUN):** build an APK, run on emulator and a physical device: onboarding, Discover (EN/ZH), lesson, completion, Home plan, airplane mode, light/dark, TalkBack, large font, restart persistence, update-over-existing-data.
+- Learn words from a pasted/imported text (Reader) for both languages; `.txt` import; Library filter; credits/sources screen read from the pack.
+- Human review of the 475 starter rows (`docs/reviews/starter-review-checklist.md`, edit `curriculum/en/*.csv`), then a reviewed-list to learning-pack spec converter so the first real theme pack can ship.
+- English meanings (Open English WordNet, download needs approval) so English lessons can teach more than spelling; example sentences (Tatoeba, approval); audio/TTS.
+- Chinese levels via a permitted route; until then no Chinese level UI.
+- App has no UI test harness; screens are only compile/bundle-verified. Consider React Native Testing Library or emulator scripts.
+- Learning-pack install UI copy is minimal (Discover empty state); a Settings entry to list/remove packs is not built (`removeLearningPack` exists).
+
+## From Phase 7.1
+- **Human review of the 475 starter entries** (`python3 -m etl.cli review-server`), then `curriculum --build-pack`, then stage the pack under `processed/learning-bundled/` and rebuild the APK. Nothing else unblocks guided English themes.
+- **Run the 17-step device checklist** (`docs/reviews/device-verification-checklist.md`) on an emulator or phone with at least 3 GB free; none of it ran.
+- Re-run the two disk-limited Python tests (`test_gate8_determinism_and_full_unchanged`, `test_real_build_twice_logically_equal`) with at least 3 GB free.
+- Unmatched OEWN cases (254 words with a WordNet POS, e.g. compounds spelled differently, derived adverbs) could be mapped by a reviewed alias table; not guessed.
+- No Vietnamese glosses, IPA, zhuyin, audio or sentences yet; Chinese has no levels and no lessons (`curriculum/zh/README.md`).
+- `app/android/app/build` intermediates were deleted to free disk; the next Gradle build regenerates them (about 1 GB).
