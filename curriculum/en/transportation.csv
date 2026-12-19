@@ -1,0 +1,24 @@
+# Label: Starter (curated) (scale starter-curated). This is a documented, project-owned selection. It is NOT an official CEFR-J, TOCFL, TBCL or TOEIC list.
+# Source: CEFR-J Vocabulary Profile 1.5 (free to use with citation: Tono Laboratory, TUFS; see docs/SOURCES.json). Membership comes only from its own thematic tag columns via taxonomy/topic_map.csv (evidence: mapped).
+# Criterion 1: levels A1 and A2 only (the beginner 'starter' set). B1/B2 stay in curriculum/en/_candidates/ for later.
+# Criterion 2: a word is kept only if the theme is a core, everyday association of that word; loose tags (for example 'home' under Family) are dropped or marked unsure.
+# Criterion 3: rows flagged multi-pos-lemma, multiword or has-variants need an explicit decision before use; other-themes:<x> marks a word that also appears in another theme (allowed, never duplicated inside one theme).
+# Review: decision is pending until a person sets decision, reviewer and reviewed_on (YYYY-MM-DD). Only reviewed rows count as reviewed. Nothing here carries a meaning, translation or example.
+lexeme_key,headword,pos,cefr,source_fields,source_labels,proposed_theme,flags,decision,reviewer,reviewed_on,note
+en|airplane|noun,airplane,noun,A1,CoreInventory 1,Ways of travelling,transportation,has-variants,pending,,,
+en|bike|noun,bike,noun,A1,CoreInventory 2,Ways of travelling,transportation,,pending,,,
+en|boat|noun,boat,noun,A1,CoreInventory 1,Ways of travelling,transportation,,pending,,,
+en|bus|noun,bus,noun,A1,CoreInventory 1,Ways of travelling,transportation,other-themes:shopping,pending,,,
+en|car|noun,car,noun,A1,CoreInventory 2,Ways of travelling,transportation,other-themes:shopping,pending,,,
+en|coach|noun,coach,noun,A1,CoreInventory 1,Ways of travelling,transportation,multi-pos-lemma,pending,,,
+en|course|noun,course,noun,A1,CoreInventory 2,Ways of traveling,transportation,other-themes:education,pending,,,
+en|fly|noun,fly,noun,A1,CoreInventory 1,Ways of travelling,transportation,multi-pos-lemma,pending,,,
+en|jet|noun,jet,noun,A1,CoreInventory 1,Ways of travelling,transportation,,pending,,,
+en|plane|noun,plane,noun,A1,CoreInventory 1,Ways of travelling,transportation,,pending,,,
+en|ride|noun,ride,noun,A1,CoreInventory 1,Ways of travelling,transportation,multi-pos-lemma,pending,,,
+en|ship|noun,ship,noun,A1,CoreInventory 1,Ways of travelling,transportation,multi-pos-lemma,pending,,,
+en|taxi|noun,taxi,noun,A1,CoreInventory 1,Ways of travelling,transportation,,pending,,,
+en|train|noun,train,noun,A1,CoreInventory 1,Ways of travelling,transportation,multi-pos-lemma,pending,,,
+en|cab|noun,cab,noun,A2,CoreInventory 1,Ways of travelling,transportation,other-themes:shopping,pending,,,
+en|flight|noun,flight,noun,A2,CoreInventory 1,Ways of travelling,transportation,,pending,,,
+en|float|noun,float,noun,A2,CoreInventory 1,Ways of travelling,transportation,multi-pos-lemma,pending,,,

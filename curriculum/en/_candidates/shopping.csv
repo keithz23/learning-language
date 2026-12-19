@@ -1,0 +1,347 @@
+lexeme_id,lexeme_key,headword,pos,cefr,source_fields,source_labels,topic_slugs,rule_ids,source_key,source_locator,flags
+4b069897-ba19-5b25-b0c0-3e5490cd28c6,en|airport|noun,airport,noun,A1,CoreInventory 2,"Things in the town, shops and shopping",town-shops,exact-label,airport|noun,row 183,
+234c6342-1aa3-583b-889f-e03f8b7b37ff,en|apron|noun,apron,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,apron|noun,row 350,
+82adcb3c-e4af-5b8e-ba9f-554baa69176d,en|article|noun,article,noun,A1,CoreInventory 1,Shopping,shopping,exact-label,article|noun,row 383,
+fae8f1ca-b4fb-5e45-a942-eb3bf5d2d897,en|bag|noun,bag,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,bag|noun,row 512,
+d382d216-12f4-5549-81e1-b17546dbbd0a,en|band|noun,band,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,band|noun,row 531,
+cb17da6b-c0fc-5f70-8361-4a1f4ea046fc,en|bank|noun,bank,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bank|noun,row 535,multi-pos-lemma
+a0c7219a-5d0c-5b9e-b69b-e219660603ec,en|bar|noun,bar,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bar|noun,row 542,multi-pos-lemma;other-themes:food-drinks
+4995d56a-df3d-5e46-9b67-425d957261ab,en|bell|noun,bell,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,bell|noun,row 627,
+931a4d7e-7b1a-5628-9746-a886a6aef940,en|block|noun,block,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,block|noun,row 714,multi-pos-lemma
+39f9fd36-a77e-5626-a471-9134b90ca7b0,en|bookstore|noun,bookstore,noun,A1,CoreInventory 1;Threshold,"Shopping;Things in the town, shops and shopping",shopping;town-shops,cross-framework-same-name;exact-label,bookstore|noun,row 767,
+6afa1c1b-b63c-59af-82a0-e68581cfbdb1,en|bottle|noun,bottle,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,bottle|noun,row 789,multi-pos-lemma;other-themes:food-drinks
+6e71f93d-0822-5370-b212-4be193f7501a,en|bowl|noun,bowl,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,bowl|noun,row 798,multi-pos-lemma
+a726032c-b9fc-5bc5-9e68-fb3c36cf370a,en|box|noun,box,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,box|noun,row 800,
+543973d0-34d4-51bf-95b3-682a938c829e,en|bridge|noun,bridge,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bridge|noun,row 843,
+9ad33d60-b751-58f6-9428-10efea23d247,en|brush|noun,brush,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,brush|noun,row 870,multi-pos-lemma;other-themes:education
+b495d938-b740-5bb4-88cd-ac9b3b8fae71,en|bucket|noun,bucket,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,bucket|noun,row 873,
+b0897456-5cde-5363-87c7-67a54379f15f,en|building|noun,building,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,building|noun,row 881,
+a42b52eb-5cb1-538a-9ec4-aa75ec524321,en|bus|noun,bus,noun,A1,CoreInventory 2,"Things in the town, shops and shopping",town-shops,exact-label,bus|noun,row 908,other-themes:transportation
+dc33af2c-d4c5-5415-9352-2db9ddf4bdf2,en|button|noun,button,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,button|noun,row 925,
+bc748f5b-7cfd-5a5f-9f37-f35c4298fb74,en|cafe|noun,cafe,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,cafe/café|noun,row 937,has-variants;other-themes:food-drinks
+dcec86fc-b4e5-5ac0-9c67-6a89a9023570,en|cap|noun,cap,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,cap|noun,row 973,
+7cb57df5-50a5-5074-91f4-db4f58f35d28,en|car|noun,car,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,car|noun,row 985,other-themes:transportation
+c95c0f56-1f6b-5910-9db2-fa72cbba8635,en|card|noun,card,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,card|noun,row 992,
+0e1d77bc-67c8-5921-bb67-786f7c6a8e8e,en|church|noun,church,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,church|noun,row 1156,
+2a1a8a5f-6807-5767-a595-aec2a5764ef0,en|cloth|noun,cloth,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,cloth|noun,row 1217,
+af77acff-7509-5386-a6c3-97ca5097c6b2,en|coat|noun,coat,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,coat|noun,row 1236,
+0fe1a7b3-d339-5884-9cc3-2684d24a48b5,en|college|noun,college,noun,A1,CoreInventory 2,"Things in the town, shops and shopping",town-shops,exact-label,college|noun,row 1260,other-themes:education
+7536a438-e1a1-5faf-ab20-f87afb708611,en|cover|noun,cover,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,cover|noun,row 1538,multi-pos-lemma
+978e0711-8d6c-5b6f-8ea6-8b8c5a66bea8,en|credit card|noun,credit card,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,credit card|noun,row 1566,multiword
+6dc92b26-5a76-586a-be9c-7b8ed3a47d9f,en|cup|noun,cup,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,cup|noun,row 1612,
+4e1dda96-59e9-5caf-9567-57290864d737,en|dish|noun,dish,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,dish|noun,row 1935,
+a590ff49-39e2-59af-9dcf-9a97e72a226e,en|dollar|noun,dollar,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,dollar|noun,row 2006,
+f5c1c46f-0cb0-5609-8e79-db923a1dff07,en|dress|noun,dress,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,dress|noun,row 2062,multi-pos-lemma
+32200a6a-8212-55df-8a0f-a21e251c3061,en|factory|noun,factory,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,factory|noun,row 2481,
+92e570f7-4985-5e4f-84b8-b324c00e1a21,en|farm|noun,farm,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,farm|noun,row 2517,
+20c66623-9ac4-56e6-9ce7-b917fd0a1854,en|field|noun,field,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,field|noun,row 2582,
+b4536621-bffa-51c3-98c6-e0691cda1b92,en|flag|noun,flag,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,flag|noun,row 2655,
+9489ac55-be7b-5389-9bd8-410475b839b2,en|flat|noun,flat,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,flat|noun,row 2663,multi-pos-lemma
+33e01c23-2486-5eb5-b01f-b60cb21e0592,en|gift|noun,gift,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,gift|noun,row 2910,
+732dbbc4-4a64-5a81-8620-caf4886aaeda,en|glass|noun,glass,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,glass|noun,row 2926,
+733d91ff-dddf-58e4-a868-9f878bbe33d0,en|grass|noun,grass,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,grass|noun,row 3010,
+5f3a738e-5ab8-58e6-8c60-a4ea2dfb6e4d,en|ground|noun,ground,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,ground|noun,row 3040,
+50e79f58-d05d-529c-b8f9-d511aacec4fe,en|hall|noun,hall,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,hall|noun,row 3092,
+b618b9c8-65f1-575e-b63b-f800931f8105,en|hat|noun,hat,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,hat|noun,row 3141,
+243f4529-6fcf-5ea4-aabf-bec88ac25202,en|hill|noun,hill,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,hill|noun,row 3228,
+f68ddfbe-6784-5a97-b9ca-b9a5bcf8ade3,en|hole|noun,hole,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,hole|noun,row 3249,
+6cf52120-986f-536f-aa90-e6f1a50837a5,en|hospital|noun,hospital,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,hospital|noun,row 3286,
+747eb18b-523e-5d22-8073-7e973b66b283,en|house|noun,house,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,house|noun,row 3295,
+1a40a1ee-6978-57d7-8264-d126bc762684,en|jacket|noun,jacket,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,jacket|noun,row 3664,
+21a92aab-3d0f-5345-80ee-6a933e8f0d4c,en|jeans|noun,jeans,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,jeans|noun,row 3675,
+4689026d-c851-5c5b-8be5-5a6627f56961,en|jewelry|noun,jewelry,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,jewelry/jewellery|noun,row 3681,has-variants
+9932061b-08cf-5842-8445-062c51f19669,en|knife|noun,knife,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,knife|noun,row 3753,
+2b01db29-d079-57ec-9067-55aad9cd7eee,en|leaf|noun,leaf,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,leaf|noun,row 3833,
+8f530aef-db96-5209-be19-34187ddad86f,en|library|noun,library,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,library|noun,row 3898,
+bc53c82a-7c71-55d6-98b5-6a91a58a832d,en|match|noun,match,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,match|noun,row 4112,multi-pos-lemma
+6695714d-6d21-5276-9afb-8b496a0cbdbb,en|money|noun,money,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,money|noun,row 4293,
+68a7416e-4895-59bc-8012-a47284b43d62,en|note|noun,note,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,note|noun,row 4540,multi-pos-lemma
+0465bbab-d38f-52dd-9120-b7bac46f037e,en|notebook|noun,notebook,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,notebook|noun,row 4542,
+49e42541-9b66-5819-a8fe-7c9d1fdb9b35,en|office|noun,office,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,office|noun,row 4620,
+75ee3d52-7c69-56ee-a3e1-0340e30d590c,en|order|noun,order,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,order|noun,row 4690,multi-pos-lemma
+a1c8a9f4-34c2-5256-9de8-448dd5ec1787,en|paint|noun,paint,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,paint|noun,row 4813,multi-pos-lemma;other-themes:education
+95078a58-ae97-5882-99a6-207cf807e35b,en|pants|noun,pants,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,pants|noun,row 4831,
+e828d485-58c4-583d-9f28-bcde56e818e9,en|park|noun,park,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,park|noun,row 4850,multi-pos-lemma
+1221913b-ee88-5e3c-ad42-95f670ddd5c0,en|pay|noun,pay,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,pay|noun,row 4907,multi-pos-lemma
+2bf5fc5d-3a0d-57c1-aaaa-b75307b06457,en|pen|noun,pen,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,pen|noun,row 4931,
+c2b9a657-259e-5d7e-9853-e0ae4c174906,en|pencil|noun,pencil,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,pencil|noun,row 4935,
+9f71b09a-a846-5913-b800-7687b40d4344,en|pool|noun,pool,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,pool|noun,row 5126,
+5ff4e064-137a-51f0-8fb7-a40de119c957,en|post|noun,post,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,post|noun,row 5152,multi-pos-lemma
+cd833f20-d481-54cc-a1ae-3dcd69878982,en|poster|noun,poster,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,poster|noun,row 5157,
+b6f5cca6-6746-5b9f-a0f9-e102522663f4,en|present|noun,present,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,present|noun,row 5222,multi-pos-lemma
+59582fb5-97e2-5bc0-b686-c26f992f4ffc,en|price|noun,price,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,price|noun,row 5247,multi-pos-lemma
+eb51bc0f-756b-5b6b-b155-88533358a0b7,en|restaurant|noun,restaurant,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,restaurant|noun,row 5716,other-themes:food-drinks
+4e0b1592-ff3c-5636-8a82-c6ec96e27eb5,en|river|noun,river,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,river|noun,row 5795,
+d89ba96a-5cf6-51ff-9c13-54a9bd60418b,en|ruler|noun,ruler,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,ruler|noun,row 5852,
+59240f28-73ea-5b72-a34c-a9a018ea63e4,en|sale|noun,sale,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,sale|noun,row 5885,
+58db4323-b267-52d0-9b4b-7764d7ee6db0,en|school|noun,school,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,school|noun,row 5945,
+a58eda4f-1ca2-5d85-96ca-92ac3db9cd81,en|shirt|noun,shirt,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,shirt|noun,row 6119,
+f98fddce-6601-5aa4-8016-a2c302b3fd78,en|shoe|noun,shoe,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,shoe|noun,row 6125,
+0d7ddf5e-a51f-5ce3-82e3-0744b5598d5b,en|shop|noun,shop,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,shop|noun,row 6128,multi-pos-lemma;other-themes:daily-routines
+7b238de9-248e-505d-b2cc-5e5f91428c39,en|shopping|noun,shopping,noun,A1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,shopping|noun,row 6136,
+92a461e5-11f2-5afe-a66c-2f7c0b22d04d,en|skirt|noun,skirt,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,skirt|noun,row 6240,
+a5e5df66-208d-530f-8518-f102a5dbfbe5,en|station|noun,station,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,station|noun,row 6511,
+fcd6b683-9da7-5d51-bf24-a3c708c6d045,en|store|noun,store,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,store|noun,row 6562,multi-pos-lemma
+36d107f0-168a-534c-8b52-66736fc63d1d,en|street|noun,street,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,street|noun,row 6587,
+b6154f2b-8650-584e-8fd0-ad2d69bf53d3,en|subway|noun,subway,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,subway|noun,row 6649,
+63844ffd-babf-58ce-ab4c-b94fe185a71c,en|supermarket|noun,supermarket,noun,A1,CoreInventory 1;Threshold,"Shopping;Things in the town, shops and shopping",shopping;town-shops,cross-framework-same-name;exact-label,supermarket|noun,row 6698,
+de584462-5e04-5682-b780-63524b842862,en|T-shirt|noun,T-shirt,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,T-shirt/tee-shirt|noun,row 7180,has-variants
+ccd9dd64-1420-5fc7-ac72-077fb62a7580,en|temple|noun,temple,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,temple|noun,row 6861,
+8cdb629e-ab8c-5a86-a552-1310266e5768,en|theater|noun,theater,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,theater/theatre|noun,row 6909,has-variants
+ed68d731-a5e1-5560-9dbb-e7d04564510f,en|towel|noun,towel,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,towel|noun,row 7069,
+c4af953e-c58b-540f-ba62-56cd7dec004f,en|tower|noun,tower,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,tower|noun,row 7070,
+53229abe-4a0d-579a-9471-98ced4764dd7,en|trousers|noun,trousers,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,trousers|noun,row 7165,
+d8d2a563-03c0-57e7-bd80-dabfd26a6e1e,en|truck|noun,truck,noun,A1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,truck|noun,row 7166,
+250ef8fd-9488-56fa-a51a-ad8473b61ad2,en|umbrella|noun,umbrella,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,umbrella|noun,row 7221,
+767a3ef3-e288-5c22-acd7-f742c09170c4,en|vase|noun,vase,noun,A1,Threshold,Shopping,shopping,cross-framework-same-name,vase|noun,row 7427,
+e63f99cd-a601-5246-ad61-4ba13223b13f,en|account|noun,account,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,account|noun,row 50,multi-pos-lemma
+89c9f58b-0106-5bb8-a977-f168c9918009,en|advertisement|noun,advertisement,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,advertisement|noun,row 134,
+d257ea6c-a5b3-50fa-bc38-cdf0fa26b501,en|advertising|noun,advertising,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,advertising|noun,row 135,
+0d6e993f-3737-5029-89c1-e7a87e61947f,en|agent|noun,agent,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,agent|noun,row 161,
+467bcdda-5f93-5b0c-805c-34dd0ff452b6,en|apartment|noun,apartment,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,apartment|noun,row 318,
+fe2526db-2043-5dbf-8d13-dacce7de7eb4,en|architecture|noun,architecture,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,architecture|noun,row 354,
+24833f02-dd70-53ef-a629-3d3901531c17,en|association|noun,association,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,association|noun,row 414,
+8e71517a-8880-59c3-81e3-43ce9f280f9d,en|balloon|noun,balloon,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,balloon|noun,row 526,
+b79de5b4-0493-5426-9357-a81a0f7163a9,en|barber|noun,barber,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,barber|noun,row 546,other-themes:work
+43b3e900-f0da-5726-be2d-42a616ce83c5,en|bargain|noun,bargain,noun,A2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,bargain|noun,row 551,multi-pos-lemma
+5430b5cb-72b3-50a4-9cd3-08cce61b04c6,en|basket|noun,basket,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,basket|noun,row 571,
+7ed84b39-9043-5795-9eeb-e7990edb261c,en|belt|noun,belt,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,belt|noun,row 635,
+7e89c06b-99f9-5ba3-b18c-f6d69c61a5a6,en|bench|noun,bench,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bench|noun,row 636,
+88b86a03-bfc6-5cac-89af-062371150243,en|bill|noun,bill,noun,A2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,bill|noun,row 669,multi-pos-lemma
+e34670de-56a2-5ace-bc69-cc70296b07fb,en|blanket|noun,blanket,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,blanket|noun,row 700,
+6afd829a-42b7-5f06-a0c5-90fe06ecfd04,en|bloom|noun,bloom,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bloom|noun,row 723,
+d06b1885-baba-5669-82a8-4f84b3c63261,en|bookcase|noun,bookcase,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,bookcase|noun,row 759,
+ff963fa5-badb-516b-8f43-a0f2ae43686a,en|bookshop|noun,bookshop,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,bookshop|noun,row 766,
+c52e4fc4-8c10-5da7-b584-22be76d50889,en|bra|noun,bra,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,bra|noun,row 805,
+6881e5c9-2dd1-58dc-8fb6-3e20eb6c7726,en|branch|noun,branch,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,branch|noun,row 814,multi-pos-lemma
+3aae4091-ddfe-5bb1-b602-0499776f20e1,en|brand|noun,brand,noun,A2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,brand|noun,row 816,
+53e1f4dd-9d71-5715-8ab0-6d03695a096c,en|bush|noun,bush,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bush|noun,row 911,
+fd523039-9d83-5f91-9779-fbe6517c95d4,en|cab|noun,cab,noun,A2,CoreInventory 2,"Things in the town, shops and shopping",town-shops,exact-label,cab|noun,row 932,other-themes:transportation
+4d8fbb6b-06c6-5df6-a1a7-a55710c09bf9,en|cafeteria|noun,cafeteria,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,cafeteria|noun,row 938,other-themes:food-drinks
+2f65fc86-5fda-58ba-846f-41f1d8f8cae6,en|can|noun,can,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,can|noun,row 961,multi-pos-lemma
+7fa4fcfd-0972-5427-97db-1439a5661457,en|carrot|noun,carrot,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,carrot|noun,row 1009,
+8ea661e0-3f85-5444-8df8-b7db3fae1764,en|cash|noun,cash,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,cash|noun,row 1016,
+faa72165-7095-58b8-941a-2017dcdeca41,en|coin|noun,coin,noun,A2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,coin|noun,row 1246,
+7783029d-e2cf-5f58-9173-2a32b2cf0e52,en|comb|noun,comb,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,comb|noun,row 1270,multi-pos-lemma
+45afa8b8-bf82-59b0-8243-bc43688e0a92,en|court|noun,court,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,court|noun,row 1535,
+8c71f079-bb91-5dec-a34e-00389e3ccd9b,en|credit|noun,credit,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,credit|noun,row 1565,
+ac40445f-2770-5f31-9722-486ffc6c5446,en|crowd|noun,crowd,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,crowd|noun,row 1590,
+4fe1bb88-c2f3-5da7-83e8-0f4b30aab11f,en|customer|noun,customer,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,customer|noun,row 1632,
+76ca67a1-02c3-55df-985b-fa8155f2fd27,en|department store|noun,department store,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,department store|noun,row 1787,multiword
+2bf58d98-078b-57b6-94f9-d29594f1eac8,en|diamond|noun,diamond,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,diamond|noun,row 1855,
+5c0c3c12-4d24-57d8-b107-13833d492f31,en|diary|noun,diary,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,diary|noun,row 1858,
+8ff4f52a-df8c-5695-b11a-527da5fa265e,en|display|noun,display,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,display|noun,row 1949,multi-pos-lemma
+69a885fe-e25e-5a5e-87ca-22ce1663ac99,en|drug|noun,drug,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,drug|noun,row 2079,
+4606394a-cace-5251-9910-6a2830f51c83,en|drugstore|noun,drugstore,noun,A2,CoreInventory 1;Threshold,"Shopping;Things in the town, shops and shopping",shopping;town-shops,cross-framework-same-name;exact-label,drugstore|noun,row 2080,
+b4771307-d202-53f2-868e-4f55d24d75b3,en|earring|noun,earring,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,earring|noun,row 2121,
+b8b4419d-e5c9-5d4f-8589-972ff14c3cec,en|elevator|noun,elevator,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,elevator|noun,row 2194,
+e188d034-3712-500f-8696-075106770b4a,en|escalator|noun,escalator,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,escalator|noun,row 2309,
+98789977-bb35-547b-b632-77bfa5f66940,en|fashion|noun,fashion,noun,A2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,fashion|noun,row 2527,
+1d5c6ce9-67b4-5678-ab22-112e06471e18,en|fence|noun,fence,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,fence|noun,row 2569,
+7a37e63c-cced-53c7-a76d-cc0faed4448d,en|fork|noun,fork,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,fork|noun,row 2740,
+62acc8b1-2596-52fe-a695-c591e0d9b2ce,en|fortune|noun,fortune,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,fortune|noun,row 2757,
+bdfed6a5-8c5b-5689-a48c-6a854bdcd0d9,en|gallery|noun,gallery,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,gallery|noun,row 2853,
+202480d3-f129-5ebf-bff8-449159c72332,en|gas|noun,gas,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,gas|noun,row 2867,
+cf108ec2-1e59-51b6-9151-17c1e988177f,en|glove|noun,glove,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,glove|noun,row 2942,
+7b938d64-536a-5452-9d93-600f6752c452,en|government|noun,government,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,government|noun,row 2973,
+f047858b-1d3c-523e-9c34-aef22cf02d57,en|handbag|noun,handbag,noun,A2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,handbag|noun,row 3099,
+47534939-9965-5031-a4a0-129add0537b7,en|highway|noun,highway,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,highway|noun,row 3222,
+506d84c6-487a-5843-8a5e-4b0c3a1ba4ae,en|lane|noun,lane,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,lane|noun,row 3783,
+ae81966d-4664-57b5-9d14-a79758120c78,en|mall|noun,mall,noun,A2,CoreInventory 1;Threshold,"Shopping;Things in the town, shops and shopping",shopping;town-shops,cross-framework-same-name;exact-label,mall|noun,row 4062,
+795b4631-4672-5667-a01f-c874e392d904,en|market|noun,market,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,market|noun,row 4093,multi-pos-lemma
+a973f8ad-b122-541c-b5ee-a0f27424e0b0,en|mirror|noun,mirror,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,mirror|noun,row 4241,
+607c3975-7d38-5035-80e5-036ea08f08c2,en|mug|noun,mug,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,mug|noun,row 4366,
+f69375e4-7b30-5935-a4ae-b3bbaa761a3b,en|museum|noun,museum,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,museum|noun,row 4379,
+d442b5b9-360d-55f4-a118-ba67fa263c84,en|pack|noun,pack,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,pack|noun,row 4801,multi-pos-lemma
+adab3ce5-bb24-5720-8e81-bc74919fbb8c,en|pan|noun,pan,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,pan|noun,row 4825,
+9a20da84-1ab0-5dbe-9c95-e7c9dc303122,en|path|noun,path,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,path|noun,row 4889,
+10be0728-ce4b-58e2-9136-d028883a493c,en|pence|noun,pence,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,pence|noun,row 4934,
+8e2ddce3-130a-5240-8f21-3c545f1f3dec,en|perfume|noun,perfume,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,perfume|noun,row 4956,
+c4062f3f-be30-5b6f-ab42-57afddc41ea8,en|product|noun,product,noun,A2,CoreInventory 2,Shopping,shopping,exact-label,product|noun,row 5290,other-themes:work
+efc83817-d1a8-5816-be3e-a2b936628991,en|raincoat|noun,raincoat,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,raincoat|noun,row 5460,
+71bd0e60-5d38-5f67-8fd8-825f14dbd749,en|receipt|noun,receipt,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,receipt|noun,row 5523,
+2d54e57f-265a-524c-bab5-5b3e643cfe82,en|ring|noun,ring,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,ring|noun,row 5783,multi-pos-lemma
+3da141af-acaf-51a4-98c6-75fd8892b88e,en|road|noun,road,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,road|noun,row 5796,
+2c2bcc37-a158-5dfe-852f-7f985219e13d,en|rope|noun,rope,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,rope|noun,row 5821,
+59d92f72-7551-50bd-bcf1-e2e90050f7ae,en|sample|noun,sample,noun,A2,CoreInventory 1,Shopping,shopping,exact-label,sample|noun,row 5898,
+9f38bb83-e5bb-50cd-942a-5deda303520e,en|scarf|noun,scarf,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,scarf|noun,row 5930,
+842247fc-c075-57aa-af33-49c43ecfdd05,en|scissors|noun,scissors,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,scissors|noun,row 5956,
+ae2d32ae-23a1-5a11-b3d7-10afe1eaf922,en|shampoo|noun,shampoo,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,shampoo|noun,row 6090,
+788cfae3-5c02-5815-8244-a9f0cedebce4,en|soap|noun,soap,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,soap|noun,row 6315,
+cf9d5ae7-ccbc-56a4-84a1-4a28792c22cc,en|sock|noun,sock,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,sock|noun,row 6327,
+48a9dfda-35be-56e9-8f54-f1f7f95d0056,en|spoon|noun,spoon,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,spoon|noun,row 6451,
+b0a4c43c-228f-5846-a3bb-69b8532337b4,en|statue|noun,statue,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,statue|noun,row 6513,
+c808223c-80fa-5402-abf4-f15b14d97a99,en|suit|noun,suit,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,suit|noun,row 6670,multi-pos-lemma
+ddfbe298-e301-5668-8ab6-fb884e5c65f9,en|sunglasses|noun,sunglasses,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,sunglasses|noun,row 6687,
+7d7d7622-bacf-5207-b702-405a104cda9b,en|sweater|noun,sweater,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,sweater|noun,row 6755,
+9487690c-2e6b-5c68-a770-47c452cd3386,en|swimming costume|noun,swimming costume,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,swimming costume|noun,row 6767,multiword
+cf300861-bf5d-52b3-a811-cf7446920eaf,en|swimsuit|noun,swimsuit,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,swimsuit|noun,row 6769,
+1d66585e-00d8-5483-9969-44f631196464,en|tape|noun,tape,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,tape|noun,row 6817,multi-pos-lemma
+d438c56a-6582-58b7-afc2-5ba09f9735d2,en|tie|noun,tie,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,tie|noun,row 6987,multi-pos-lemma
+183843d5-bf07-5eed-9def-8250104137ed,en|tights|noun,tights,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,tights|noun,row 6995,
+4f0d6015-7ab2-53c1-9604-5ad878467e97,en|toothbrush|noun,toothbrush,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,toothbrush|noun,row 7046,
+54c269be-969a-579b-ab46-5a1f869bef50,en|traffic|noun,traffic,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,traffic|noun,row 7085,
+8300b452-4a88-583d-abc6-64697b99947a,en|uniform|noun,uniform,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,uniform|noun,row 7300,multi-pos-lemma
+074b8ecf-57c2-5964-9b7b-3ba129546178,en|wallet|noun,wallet,noun,A2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,wallet|noun,row 7524,
+2a8eced1-3d13-5470-b895-54871c133fcd,en|wheelchair|noun,wheelchair,noun,A2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,wheelchair|noun,row 7623,
+4a187c55-5300-59a8-a71b-7a6540ce23be,en|wool|noun,wool,noun,A2,Threshold,Shopping,shopping,cross-framework-same-name,wool|noun,row 7714,
+ebd41d9b-2834-58f2-b45c-2a4c4c9d48cd,en|accessory|noun,accessory,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,accessory|noun,row 41,
+7070e758-81ef-5c18-9670-d71e13226be5,en|ambulance|noun,ambulance,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,ambulance|noun,row 243,
+2ae52ad1-6b44-5edb-b1fb-95c2111a3ffa,en|antique|noun,antique,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,antique|noun,row 301,multi-pos-lemma
+045f3a7c-2660-55cb-a135-cf5959e14fc1,en|army|noun,army,noun,B1,CoreInventory 2,"Things in the town, shops and shopping",town-shops,exact-label,army|noun,row 369,other-themes:work
+e0228c80-00f6-5002-b387-c1e6311000c4,en|avenue|noun,avenue,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,avenue|noun,row 474,
+f480221b-fc31-5226-8ae8-4fdd0036aa17,en|backpack|noun,backpack,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,backpack|noun,row 500,
+eac184e7-f458-56c6-9747-f3785fa702c7,en|bakery|noun,bakery,noun,B1,CoreInventory 1;Threshold,"Shopping;Things in the town, shops and shopping",shopping;town-shops,cross-framework-same-name;exact-label,bakery|noun,row 516,
+8d260897-b18b-50d7-a246-f00e86c3d208,en|basin|noun,basin,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,basin|noun,row 569,
+a2270788-28a2-56e9-8a32-526b9c495bd0,en|boot|noun,boot,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,boot|noun,row 771,
+9915a51b-fd22-561b-8f2b-f88bd2d1341d,en|bracelet|noun,bracelet,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,bracelet|noun,row 806,
+017f47db-706e-5552-92c2-62f8a31a8c28,en|bureau|noun,bureau,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bureau|noun,row 896,
+ffc7a63c-af56-5f6a-a9f7-8ad7a8a835b5,en|butcher|noun,butcher,noun,B1,CoreInventory 2,Shopping,shopping,exact-label,butcher|noun,row 921,multi-pos-lemma;other-themes:work
+cf4cb674-a7e0-502a-b94a-e61af9854a61,en|calculator|noun,calculator,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,calculator|noun,row 943,
+f6e97354-280e-52f5-a0d5-a1db1939dbfe,en|candle|noun,candle,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,candle|noun,row 966,
+b0f2a4ea-5e0d-58c2-b171-fe2f90c5d6e4,en|canteen|noun,canteen,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,canteen|noun,row 972,other-themes:food-drinks
+9f8b45f5-56d5-57d4-b4ce-8b19eaf9592f,en|cashpoint|noun,cashpoint,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,cashpoint|noun,row 1017,
+7bbe8cf1-d1ec-5516-904d-889b9d226870,en|charge|noun,charge,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,charge|noun,row 1092,multi-pos-lemma
+bf367efb-6d71-5c4a-a9ba-af05f058d4e8,en|circus|noun,circus,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,circus|noun,row 1165,
+855275e5-4169-58eb-9cd9-352320bef3f1,en|clinic|noun,clinic,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,clinic|noun,row 1207,
+172689ff-18cf-5a9e-9f73-eadc4e104d17,en|collar|noun,collar,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,collar|noun,row 1255,
+6343d406-1064-59cd-a963-346d1f7ff86b,en|cotton|noun,cotton,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,cotton|noun,row 1513,
+20978caa-e2a6-50dd-8b07-6815a6a51ff8,en|crossroads|noun,crossroads,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,crossroads|noun,row 1588,
+3a25eead-51d0-5f11-ba79-a733ec24d152,en|currency|noun,currency,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,currency|noun,row 1621,
+d98e1006-9656-55cb-8cc2-53e55831d5f4,en|cushion|noun,cushion,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,cushion|noun,row 1630,
+9998c1a5-9196-5d47-b314-f9817f8b3000,en|debt|noun,debt,noun,B1,CoreInventory 2;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,debt|noun,row 1708,
+cedd26e3-7dc9-5f42-a234-74fe1f650ec8,en|discount|noun,discount,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,discount|noun,row 1921,
+2e4c7a26-85cd-5cc8-9388-e6c17d394d97,en|dump|noun,dump,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,dump|noun,row 2091,multi-pos-lemma
+329907ec-2c7f-5eec-95a3-02576b1e5e30,en|expense|noun,expense,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,expense|noun,row 2419,
+42a2e4af-bcb9-55a7-bbda-b3d8765db613,en|farmland|noun,farmland,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,farmland|noun,row 2520,
+82e69676-96cd-590b-a330-6c22b86bb84e,en|fire station|noun,fire station,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,fire station|noun,row 2624,multiword
+6673bb78-5563-527d-aec3-68ddf6d582b6,en|fountain|noun,fountain,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,fountain|noun,row 2763,
+cdd3be72-791f-534b-8320-9d5b858e21fa,en|frying pan|noun,frying pan,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,frying pan|noun,row 2814,multiword
+0e37fa7a-ecca-5d3e-9de1-216c9318eaef,en|fur|noun,fur,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,fur|noun,row 2836,
+18a54a47-0730-5278-bbdc-59a79e38b1fc,en|goods|noun,goods,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,goods|noun,row 2964,
+64a1c3ce-c706-5004-977b-56004f81d6f3,en|governor|noun,governor,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,governor|noun,row 2975,
+a5642cd2-86fa-5fc0-a7ac-f8d2654decc2,en|gown|noun,gown,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,gown|noun,row 2976,
+418b6319-e444-5a8b-b12e-bfc19aa7144a,en|grave|noun,grave,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,grave|noun,row 3013,
+9918829e-691a-5c28-b762-007824accf5d,en|greenhouse|noun,greenhouse,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,greenhouse|noun,row 3025,
+66dcc8ce-7ad1-5f9f-8618-cfe004256f90,en|grill|noun,grill,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,grill|noun,row 3030,multi-pos-lemma
+ffb9fdb8-eced-567a-83c1-5ab1ac2c6454,en|gym|noun,gym,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,gym|noun,row 3073,
+9e68c9f8-1b4c-509b-8cda-34b058c2173e,en|hairdryer|noun,hairdryer,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,hairdryer|noun,row 3084,
+e27cc0a7-1e55-5d4d-b2f0-3c45a5490984,en|hammer|noun,hammer,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,hammer|noun,row 3095,multi-pos-lemma
+9e58e28f-0718-546a-a6b4-4974218604a2,en|handkerchief|noun,handkerchief,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,handkerchief|noun,row 3105,
+74be7d99-da81-5271-9e6a-12cbe18aa24f,en|harbor|noun,harbor,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,harbor/harbour|noun,row 3121,has-variants
+c2a60144-6633-5c2c-8b42-f7f1702d5802,en|haunt|noun,haunt,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,haunt|noun,row 3147,multi-pos-lemma
+7ed77b25-d6c0-585a-9046-3292a5368d30,en|haven|noun,haven,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,haven|noun,row 3152,
+7a359fbe-4f60-5fc1-aa63-7c1a2cd8e086,en|heel|noun,heel,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,heel|noun,row 3188,
+17f1843f-a551-5ec0-91fa-bbd5a52d5e47,en|helmet|noun,helmet,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,helmet|noun,row 3193,
+d5401d5a-4019-50bf-af2a-2fb5916d7884,en|hut|noun,hut,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,hut|noun,row 3337,
+b7ba0773-405d-53ba-a4d9-5cc43d09d92b,en|inhabitant|noun,inhabitant,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,inhabitant|noun,row 3506,
+7f0306f0-fa56-5144-b35f-22c3bc05fdb5,en|ink|noun,ink,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,ink|noun,row 3518,
+13982baf-9fee-5850-93c5-ed57bfbe293d,en|iron|noun,iron,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,iron|noun,row 3635,multi-pos-lemma
+afea8d6c-10bb-5205-9caa-d7e76a8e94dc,en|jade|noun,jade,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,jade|noun,row 3665,
+41c1ec60-dd9a-5962-98d6-50ee022c35ca,en|jail|noun,jail,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,jail/gaol|noun,row 3666,has-variants
+597880d9-5540-58a3-8ad4-979caedd626b,en|jar|noun,jar,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,jar|noun,row 3670,
+fed301a9-3931-5cdb-a163-a70450a3c069,en|jewel|noun,jewel,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,jewel|noun,row 3679,
+f7723011-2599-5335-aae0-7b9a40fc741c,en|jug|noun,jug,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,jug|noun,row 3700,
+8bc69157-64b1-5088-b48c-478e80af2fee,en|kettle|noun,kettle,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,kettle|noun,row 3723,
+c49ccbe1-f991-509a-a1c3-81a0ed2bd7c8,en|lift|noun,lift,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,lift|noun,row 3910,multi-pos-lemma
+1e1a4396-fee5-5fbc-b4d3-d60304fbfeaf,en|lighter|noun,lighter,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,lighter|noun,row 3916,
+2de72e2d-351d-5661-aa72-044a279f08a4,en|lodge|noun,lodge,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,lodge|noun,row 3976,
+2bc5e451-f5fa-5767-8fe8-52274fc5f7de,en|monument|noun,monument,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,monument|noun,row 4302,
+0c6e87fc-93de-5533-be09-b948ea702d12,en|necklace|noun,necklace,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,necklace|noun,row 4442,
+17f84eb8-9133-5c24-b906-cc1b1573d8f5,en|needle|noun,needle,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,needle|noun,row 4447,
+f067a1e5-c915-560a-ad7f-a85e99e984e1,en|net|noun,net,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,net|noun,row 4470,multi-pos-lemma
+ba435f50-c710-57d3-9e3c-2fbbdb2c52b6,en|package|noun,package,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,package|noun,row 4803,
+a769410f-5696-51ae-b501-ba28cb72a734,en|pharmacy|noun,pharmacy,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,pharmacy|noun,row 4991,
+7a0bcedf-b69f-51f6-ab4c-d051d154cc3c,en|pillow|noun,pillow,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,pillow|noun,row 5029,
+ed444b5a-c2bd-599e-b60d-a7c2dd6f1038,en|platform|noun,platform,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,platform|noun,row 5061,
+bf794ffa-c268-54c7-9609-b0f460a8271f,en|pocket money|noun,pocket money,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,pocket money|noun,row 5091,multiword
+b613fa1a-e1dc-5dbb-bb24-6075809f1d0c,en|pond|noun,pond,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,pond|noun,row 5124,
+b46bdec9-824a-5782-befe-565243204117,en|port|noun,port,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,port|noun,row 5137,
+579ba6f6-6117-5c21-a0c3-5d47adb49ed4,en|pot|noun,pot,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,pot|noun,row 5160,
+9c114ae8-b538-53dd-bb66-676b591f64e9,en|pottery|noun,pottery,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,pottery|noun,row 5166,
+ca46c039-214b-530a-8cd6-56de96b2e0b3,en|powder|noun,powder,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,powder|noun,row 5171,multi-pos-lemma
+dab76c36-7bfa-558f-a2e4-5506538c29e2,en|pub|noun,pub,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,pub|noun,row 5360,other-themes:food-drinks
+dabfe086-65b4-538a-ae83-162e0dd9c258,en|publisher|noun,publisher,noun,B1,CoreInventory 2,"Things in the town, shops and shopping",town-shops,exact-label,publisher|noun,row 5369,other-themes:work
+cefeb257-970c-5278-b3a1-4341f0ff0183,en|purse|noun,purse,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,purse|noun,row 5393,
+ce20acf5-6986-506a-b597-5b1f6d4b25d7,en|roadside|noun,roadside,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,roadside|noun,row 5797,
+acdbceb4-a89b-5ba3-8df1-a30858648539,en|sandal|noun,sandal,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,sandal|noun,row 5900,
+91a043ef-9f68-5600-94a8-1076b788f570,en|saucepan|noun,saucepan,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,saucepan|noun,row 5913,
+07b7551e-9796-5d7a-ab94-c9593bd4a908,en|saucer|noun,saucer,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,saucer|noun,row 5914,
+e8ba574d-237e-57e4-ba4a-7ca633533e60,en|shelter|noun,shelter,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,shelter|noun,row 6108,
+6f4fea24-a4f9-51ef-82a2-372c5dddcca7,en|shopper|noun,shopper,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,shopper|noun,row 6135,
+19638177-0fb0-5f5d-8bce-61dd53bebdb1,en|silk|noun,silk,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,silk|noun,row 6183,
+ae45356d-feb8-5cfb-9987-338d81958458,en|skyscraper|noun,skyscraper,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,skyscraper|noun,row 6243,
+2c78f0be-6124-5081-a4f4-d9bafc9b988f,en|sleeve|noun,sleeve,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,sleeve|noun,row 6257,
+01187f5f-9830-5fba-91f6-211c41d82db3,en|slope|noun,slope,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,slope|noun,row 6270,
+7bde9112-a052-5e8f-bc8c-e512d81c7ac0,en|stall|noun,stall,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,stall|noun,row 6485,
+9227a545-6aba-54f9-85de-56a9e83e0800,en|studio|noun,studio,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,studio|noun,row 6618,
+d3c3c50a-b47f-5a30-8c27-97d99f77dde3,en|sweatshirt|noun,sweatshirt,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,sweatshirt|noun,row 6756,
+4fd98224-392b-5a4e-ab0c-9d7ad1f334d2,en|tablet|noun,tablet,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,tablet|noun,row 6792,
+9693ebef-ffd9-5915-99cb-2b91684cac5f,en|tax|noun,tax,noun,B1,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,tax|noun,row 6828,
+7939836d-e9a2-5277-9bd7-258664ce8ad8,en|terminal|noun,terminal,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,terminal|noun,row 6878,
+07a4895a-e6a7-5d80-a53d-64184237c494,en|tissue|noun,tissue,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,tissue|noun,row 7017,
+3f00fd34-bf23-5160-9fb5-826b7f24d118,en|toothpaste|noun,toothpaste,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,toothpaste|noun,row 7047,
+2ac1f7c7-d947-5645-ac18-8eee074c931c,en|travel agent|noun,travel agent,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,travel agent|noun,row 7127,multiword
+f09bd0a9-a278-5d8a-9fd5-71d6775030c1,en|underpants|noun,underpants,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,underpants|noun,row 7258,
+b913a2b8-1c9a-53fd-b2d0-def0fe96ba6c,en|wardrobe|noun,wardrobe,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,wardrobe|noun,row 7531,
+6af727c5-0046-5eec-95f4-eae9f485330a,en|workshop|noun,workshop,noun,B1,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,workshop|noun,row 7726,other-themes:education|work
+704b5b8f-c9df-5672-b981-bc140a170527,en|wrap|noun,wrap,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,wrap|noun,row 7755,multi-pos-lemma
+32074ece-bf8b-5792-9b01-d745b1eeabf4,en|wristwatch|noun,wristwatch,noun,B1,Threshold,Shopping,shopping,cross-framework-same-name,wristwatch|noun,row 7760,
+a5e0a85c-b124-5309-9fe6-afd65ee0aec3,en|arch|noun,arch,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,arch|noun,row 351,
+8556be4d-dde0-5e8b-9212-0c258d447eb1,en|arena|noun,arena,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,arena|noun,row 358,
+f0305bd5-1be5-5aa5-8a4a-95386fe18d1f,en|ax|noun,ax,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,ax/axe|noun,row 489,has-variants
+1d1660e3-fce8-5aee-a0db-eb9fc4b640fd,en|barbershop|noun,barbershop,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,barbershop|noun,row 547,
+be9326d0-0d0f-547f-b034-3703b36a9724,en|bathhouse|noun,bathhouse,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,bathhouse|noun,row 578,
+d3c1fa93-c718-51c0-ac78-68f4bbef703d,en|bikini|noun,bikini,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,bikini|noun,row 667,
+142c7bd4-7f40-5c21-9299-8df55812e1c3,en|blossom|noun,blossom,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,blossom|noun,row 725,
+dad8bf53-d673-5cf7-afc9-6e03d978ec27,en|brewery|noun,brewery,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,brewery|noun,row 840,
+916705a6-016a-5d62-a944-aa1fe2c3771b,en|cardigan|noun,cardigan,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,cardigan|noun,row 994,
+0bf8b74f-4c06-505b-8c86-900f2ddf4e32,en|catalog|noun,catalog,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,catalog/catalogue|noun,row 1025,has-variants
+4492223b-1fd7-5efa-a89d-1654981b6a32,en|cathedral|noun,cathedral,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,cathedral|noun,row 1036,
+ec29c2a7-603b-5edf-bde6-69c4efd4758c,en|cellar|noun,cellar,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,cellar|noun,row 1052,
+29778ab2-a4bb-57fb-b6a4-b3268cd22f37,en|cemetery|noun,cemetery,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,cemetery|noun,row 1055,
+405f10f0-a33d-531a-8f57-87a07e18c7cc,en|clothing|noun,clothing,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,clothing|noun,row 1219,
+3ac56125-27ee-5715-9cda-988cd13b3ef1,en|costume|noun,costume,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,costume|noun,row 1511,
+117846f8-fda7-5dc4-b462-8e88a331caf2,en|cottage|noun,cottage,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,cottage|noun,row 1512,
+d1f53e00-4454-5583-959b-a35e4493076b,en|cuff|noun,cuff,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,cuff|noun,row 1606,
+0dfa3c7a-073e-5c89-a7f9-b9ceb9c682f8,en|cybercafe|noun,cybercafe,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,cybercafe/cybercafé|noun,row 1639,has-variants;other-themes:food-drinks
+d3dd956c-b8bb-528f-a364-922c1179e3a8,en|debit|noun,debit,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,debit|noun,row 1704,multi-pos-lemma
+eb798488-7eed-5223-bb59-2c5a92ed5083,en|debit card|noun,debit card,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,debit card|noun,row 1706,multiword
+28768e68-6a7d-578e-a8ed-27c472868b53,en|denim|noun,denim,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,denim|noun,row 1779,
+f01bd5e5-da23-503f-bcdb-1996d0a17db1,en|dock|noun,dock,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,dock|noun,row 1998,
+203cbde2-2efc-5e03-91df-4908b24ba8c1,en|dorm|noun,dorm,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,dorm|noun,row 2018,
+02c9aa3b-5f35-5538-af00-dcaa85903c64,en|dormitory|noun,dormitory,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,dormitory|noun,row 2019,
+1d8b83f2-77cf-5e25-8af4-78213ef01bc5,en|drapery|noun,drapery,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,drapery|noun,row 2052,
+80328d14-58a5-5d2e-adaf-602c622dd6bc,en|earnings|noun,earnings,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,earnings|noun,row 2120,
+8dfb9a20-9e3a-5efd-8036-7bfc2248bb93,en|embassy|noun,embassy,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,embassy|noun,row 2209,
+c28d476d-d0b8-5074-a258-f3f4f69c4ef2,en|fabric|noun,fabric,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,fabric|noun,row 2470,
+8fdd6479-c0c0-5f4b-80d9-12bceeb7a37b,en|gravestone|noun,gravestone,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,gravestone|noun,row 3014,
+5ea0730b-21a8-5b28-8717-4e039ec2d447,en|headquarters|noun,headquarters,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,headquarters|noun,row 3162,
+22eb3776-3c86-5632-a3ed-d43d5080f1a3,en|herb|noun,herb,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,herb|noun,row 3202,
+4cf39734-b050-51af-bd5b-a2c39cb79f17,en|hospice|noun,hospice,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,hospice|noun,row 3284,
+ccc45854-2584-53cc-a167-d030387eab8c,en|laptop|noun,laptop,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,laptop|noun,row 3786,
+9bc91a0e-e888-5f6b-a1d5-44591fdde072,en|lid|noun,lid,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,lid|noun,row 3901,
+6df8ebf9-0bca-5716-97ac-172717aced13,en|linen|noun,linen,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,linen|noun,row 3935,
+8ddaf868-0506-5ceb-8466-0d5ba7790d67,en|mansion|noun,mansion,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,mansion|noun,row 4072,
+0bb12232-b260-56ee-adb6-896d09e31dbe,en|mask|noun,mask,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,mask|noun,row 4102,
+53de3d33-b0fe-5459-94e1-7700e71c9625,en|mausoleum|noun,mausoleum,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,mausoleum|noun,row 4123,
+60b0225f-4905-5f3e-a339-c85e8f4338a0,en|merchandise|noun,merchandise,noun,B2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,merchandise|noun,row 4177,
+68912e70-866d-5f51-bfc0-4590fed133a6,en|microcomputer|noun,microcomputer,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,microcomputer|noun,row 4198,
+855b2a38-f75a-5648-8618-2fd484305ce9,en|monastery|noun,monastery,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,monastery|noun,row 4291,
+23a16a81-3f75-53f2-912d-c7a316535397,en|nightclub|noun,nightclub,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,nightclub|noun,row 4496,
+e0e4d42c-2934-55a1-8c1c-dd9d8f287984,en|overcoat|noun,overcoat,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,overcoat|noun,row 4760,
+0216a0ea-2b11-5118-a2f9-845aa7f7b15f,en|pajamas|noun,pajamas,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,pajamas/pyjamas|noun,row 4819,has-variants
+4863c8d3-b283-5bd5-8c9f-0a5dbbadf3b9,en|pawnshop|noun,pawnshop,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,pawnshop|noun,row 4906,
+e46c21cc-28e6-59a1-a4f8-c4b88d3d7ffc,en|payment|noun,payment,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,payment|noun,row 4909,
+f561f3c1-f067-5e12-9889-1693e8645f29,en|pearl|noun,pearl,noun,B2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,pearl|noun,row 4919,
+ef1185a7-42a2-5d0f-9b88-6d7b3f42080f,en|pillowcase|noun,pillowcase,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,pillowcase|noun,row 5030,
+77131435-2302-5dcf-b652-ef808b40de82,en|purchase|noun,purchase,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,purchase|noun,row 5385,multi-pos-lemma
+c3edd740-7dca-5acd-80e4-ef8166403cfc,en|seesaw|noun,seesaw,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,seesaw|noun,row 6010,
+34416d6f-0c6f-523b-9171-762e67587e2a,en|showcase|noun,showcase,noun,B2,CoreInventory 1;Threshold,Shopping,shopping,cross-framework-same-name;exact-label,showcase|noun,row 6153,
+7a31efa7-310c-50a9-a24c-c1d2b3475bd5,en|silverware|noun,silverware,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,silverware|noun,row 6187,
+1b5cfbe6-da9a-5826-b4e5-039d2a233dd7,en|smokestack|noun,smokestack,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,smokestack|noun,row 6288,
+33ff89a7-5c1c-5350-8a16-46e8073cebfb,en|tablecloth|noun,tablecloth,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,tablecloth|noun,row 6790,
+eb9a6976-7d1c-509c-828f-67d635ba6c12,en|teaspoon|noun,teaspoon,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,teaspoon|noun,row 6841,
+685ac55c-2e3c-5c65-b7c0-81f664135cf4,en|tunnel|noun,tunnel,noun,B2,CoreInventory 1,"Things in the town, shops and shopping",town-shops,exact-label,tunnel|noun,row 7192,
+692d9179-3d76-5e81-9d6b-fc3e94f225ae,en|underwear|noun,underwear,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,underwear|noun,row 7267,
+1dd18c61-82e2-5fb8-a1ea-3c0afed56847,en|waistcoat|noun,waistcoat,noun,B2,Threshold,Shopping,shopping,cross-framework-same-name,waistcoat|noun,row 7510,

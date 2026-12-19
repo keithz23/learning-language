@@ -1,6 +1,7 @@
 """Phase 0 build CLI: python3 -m etl.cli build --pack fixture|real."""
 import argparse
 import datetime
+import json
 import shutil
 import sys
 import tempfile
@@ -14,6 +15,9 @@ from etl.load import ReleaseMeta, load_cedict, load_en_levels, load_synthetic_vi
 from etl.pack import PackError, build_pack
 from etl.report import write_staging
 from etl.schema import create_content_db
+from etl import topics as topics_mod
+from etl import learning as learning_mod
+from etl import curriculum as curriculum_mod
 
 CEFRJ_H = ["headword", "pos", "CEFR", "CoreInventory 1", "CoreInventory 2", "Threshold"]
 OCT_H = ["headword", "pos", "CEFR", "notes"]
@@ -214,6 +218,79 @@ def run_derive_device(args) -> int:
     return 0
 
 
+def run_topics(args) -> int:
+    """Slice A: classify CEFR-J thematic tags into reviewable topic candidates (no pack written)."""
+    raw, staging, out = Path(args.raw), Path(args.staging), Path(args.out)
+    for label, p in (("--staging", staging), ("--out", out)):
+        if _is_under(p, raw):
+            raise UsageError(f"refusing to write {label} {p} under raw dir {raw}")
+    verify_raw(raw)
+    csv_path = raw / "cefr-j/1.5/cefrj-vocabulary-profile-1.5.csv"
+    res = parse_cefrj(csv_path, scale=SCALE_CEFRJ, expect_header=CEFRJ_H)
+    reconcile("cefr-j", res.counts)
+    tmap = topics_mod.load_topic_map(Path(args.topic_map))
+    themes = topics_mod.load_themes(Path(args.themes))
+    entries, occ = topics_mod.extract(res, CEFRJ_H, tmap)
+    report = topics_mod.summarize(res, occ, entries)
+    if not report["reconciles"]:
+        raise BuildError("topic occurrence counts do not reconcile")
+    report["themes"] = topics_mod.write_candidates(out, entries, themes, topics_mod.lemma_pos_map(res))
+    if args.pack:
+        db = Path(args.pack) / "content.sqlite"
+        if not db.is_file():
+            raise BuildError(f"no content.sqlite in {args.pack}")
+        report["id_resolution"] = topics_mod.resolve_in_pack(entries, db)
+    topics_mod.write_report(staging / "cefr-j" / "1.5" / "topics.report.json", report)
+    verify_raw(raw)
+    print(f"tagged rows: {report['rows_with_any_tag']} of {report['imported_rows']}; "
+          f"occurrences: {report['occurrences_by_class']}")
+    for theme, c in report["themes"].items():
+        print(f"theme {theme}: {c['candidates']} candidates {c['by_cefr']}")
+    if "id_resolution" in report:
+        r = report["id_resolution"]
+        print(f"id resolution: {r['resolved']}/{r['checked']} resolved, {len(r['unresolved'])} unresolved")
+    return 0
+
+
+def run_build_learning(args) -> int:
+    """Slice B: build a learning pack from a JSON spec (fixture or reviewed content)."""
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    dictionary = Path(args.dictionary) if args.dictionary else None
+    pack = learning_mod.build_learning_pack(Path(args.store), spec, dictionary_pack_dir=dictionary,
+                                            require_real=args.require_real)
+    print(f"learning pack: {pack}")
+    return 0
+
+
+def run_validate_learning(args) -> int:
+    dictionary = Path(args.dictionary) if args.dictionary else None
+    report = learning_mod.validate_learning_pack(Path(args.pack), dictionary, require_real=args.require_real)
+    print(json.dumps(report, sort_keys=True, ensure_ascii=False))
+    return 0
+
+
+def run_curriculum(args) -> int:
+    """Slice C: generate (preserving human decisions), validate and summarize starter lists."""
+    out, themes = Path(args.out), topics_mod.load_themes(Path(args.themes))
+    pack_db = Path(args.pack) / "content.sqlite" if args.pack else None
+    if args.generate:
+        rep = curriculum_mod.generate(Path(args.candidates), out)
+        for theme, r in sorted(rep.items()):
+            print(f"{theme}: {r['rows']} rows {r['by_cefr']} preserved={r['preserved_decisions']} stale={len(r['stale'])}")
+    problems = []
+    for theme in sorted(themes):
+        f = out / f"{theme}.csv"
+        if f.exists():
+            problems += curriculum_mod.validate_file(f, pack_db)
+        else:
+            problems.append(f"{theme}.csv is missing")
+    for theme, r in curriculum_mod.summarize(out, themes).items():
+        print(f"{theme}: rows={r['rows']} reviewed={r['reviewed']} keep={r['keep']}" + (" THIN" if r["thin"] else ""))
+    for p in problems:
+        print(f"problem: {p}", file=sys.stderr)
+    return 1 if problems else 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="etl.cli")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -228,11 +305,41 @@ def main(argv=None) -> int:
     d.add_argument("--source", required=True, help="full pack directory")
     d.add_argument("--store", default="processed")
     d.add_argument("--raw", default="raw")
+    t = sub.add_parser("topics", help="recover CEFR-J thematic tags as topic candidates (slice A)")
+    t.add_argument("--raw", default="raw")
+    t.add_argument("--staging", default="staging")
+    t.add_argument("--out", default="curriculum/en/_candidates")
+    t.add_argument("--topic-map", default="taxonomy/topic_map.csv")
+    t.add_argument("--themes", default="taxonomy/starter_themes.csv")
+    t.add_argument("--pack", help="dictionary pack directory to check id resolution against")
+    bl = sub.add_parser("build-learning", help="build a learning pack from a JSON spec (slice B)")
+    bl.add_argument("--spec", required=True)
+    bl.add_argument("--store", default="processed")
+    bl.add_argument("--dictionary", help="dictionary pack directory (refs are checked against it)")
+    bl.add_argument("--require-real", action="store_true", help="refuse a fixture pack")
+    vl = sub.add_parser("validate-learning", help="validate a learning pack directory (slice B)")
+    vl.add_argument("pack")
+    vl.add_argument("--dictionary")
+    vl.add_argument("--require-real", action="store_true")
+    cu = sub.add_parser("curriculum", help="generate/validate/summarize English starter lists (slice C)")
+    cu.add_argument("--candidates", default="curriculum/en/_candidates")
+    cu.add_argument("--out", default="curriculum/en")
+    cu.add_argument("--themes", default="taxonomy/starter_themes.csv")
+    cu.add_argument("--pack", help="dictionary pack directory: keys must resolve in it")
+    cu.add_argument("--generate", action="store_true", help="create or refresh the lists from candidates")
     try:
         args = parser.parse_args(argv)
     except SystemExit as e:
         return int(e.code or 0)
     try:
+        if args.cmd == "topics":
+            return run_topics(args)
+        if args.cmd == "curriculum":
+            return run_curriculum(args)
+        if args.cmd == "build-learning":
+            return run_build_learning(args)
+        if args.cmd == "validate-learning":
+            return run_validate_learning(args)
         return run_derive_device(args) if args.cmd == "derive-device" else run_build(args)
     except UsageError as e:
         print(f"usage error: {e}", file=sys.stderr)

@@ -1,0 +1,19 @@
+# Label: Starter (curated) (scale starter-curated). This is a documented, project-owned selection. It is NOT an official CEFR-J, TOCFL, TBCL or TOEIC list.
+# Source: CEFR-J Vocabulary Profile 1.5 (free to use with citation: Tono Laboratory, TUFS; see docs/SOURCES.json). Membership comes only from its own thematic tag columns via taxonomy/topic_map.csv (evidence: mapped).
+# Criterion 1: levels A1 and A2 only (the beginner 'starter' set). B1/B2 stay in curriculum/en/_candidates/ for later.
+# Criterion 2: a word is kept only if the theme is a core, everyday association of that word; loose tags (for example 'home' under Family) are dropped or marked unsure.
+# Criterion 3: rows flagged multi-pos-lemma, multiword or has-variants need an explicit decision before use; other-themes:<x> marks a word that also appears in another theme (allowed, never duplicated inside one theme).
+# Review: decision is pending until a person sets decision, reviewer and reviewed_on (YYYY-MM-DD). Only reviewed rows count as reviewed. Nothing here carries a meaning, translation or example.
+lexeme_key,headword,pos,cefr,source_fields,source_labels,proposed_theme,flags,decision,reviewer,reviewed_on,note
+en|album|noun,album,noun,A1,Threshold,Daily life,daily-routines,,pending,,,
+en|birth|noun,birth,noun,A1,Threshold,Daily life,daily-routines,other-themes:family,pending,,,
+en|business|noun,business,noun,A1,Threshold,Daily life,daily-routines,other-themes:work,pending,,,
+en|celebration|noun,celebration,noun,A1,Threshold,Daily life,daily-routines,,pending,,,
+en|home|noun,home,noun,A1,Threshold,Daily life,daily-routines,multi-pos-lemma;other-themes:family,pending,,,
+en|machine|noun,machine,noun,A1,Threshold,Daily life,daily-routines,other-themes:work,pending,,,
+en|shop|noun,shop,noun,A1,Threshold,Daily life,daily-routines,multi-pos-lemma;other-themes:shopping,pending,,,
+en|wash|noun,wash,noun,A1,Threshold,Daily life,daily-routines,multi-pos-lemma,pending,,,
+en|work|noun,work,noun,A1,Threshold,Daily life,daily-routines,multi-pos-lemma;other-themes:work,pending,,,
+en|anniversary|noun,anniversary,noun,A2,Threshold,Daily life,daily-routines,other-themes:family,pending,,,
+en|schedule|noun,schedule,noun,A2,Threshold,Daily life,daily-routines,multi-pos-lemma,pending,,,
+en|wedding|noun,wedding,noun,A2,Threshold,Daily life,daily-routines,other-themes:family,pending,,,

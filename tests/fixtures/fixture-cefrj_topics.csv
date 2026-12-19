@@ -1,0 +1,18 @@
+headword,pos,CEFR,CoreInventory 1,CoreInventory 2,Threshold
+mother,noun,A1,Family life,,Personal identification
+apple,noun,A1,Food and drink,,Food and drink
+meal,noun,A1,food and drink,Food and Drink,
+manager,noun,B1,Work and Jobs,,
+neighbor/neighbour,noun,A2,Family life,,
+book,noun,A1,Education,,
+book,verb,A2,,,Education
+bus,noun,A1,Ways of travelling,Ways of traveling,Travel
+painting,noun,B1,,Art,
+idiom,noun,B2,Idiomatic expressions,,
+oddword,noun,B2,Strange new label,,
+darling,noun,B1,,,darling
+untagged,noun,A1,,,
+dup,noun,A2,Family life,,
+dup,noun,A2,,,Daily life
+conflict,noun,A1,Food and drink,,
+conflict,noun,B1,Work and Jobs,,

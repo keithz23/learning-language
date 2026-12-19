@@ -1,6 +1,86 @@
 # Status
 
-**Phase 0 (data foundation, `ad7bb7b`) and Phase 0.1 (device profile, `d7890e3`) are approved and committed. Phase 1 (Android offline MVP, design approved 2026-12-18) is implemented and verified on an emulator; see the Phase 1 section.** Desktop app, TBCL, Tatoeba, Kaikki, FSRS: not started (out of scope). 
+**Phase 0 (`ad7bb7b`), Phase 0.1 (`d7890e3`), Phase 1 Android MVP (`3d776c1`) and the user-facing MVP slices S1–S5 plus the bundled dictionary with first-launch setup (`f347bb2`, `73b6c5f`; pushed to `origin/main`) are done and verified on an emulator only. Current checkpoint: Phase 6.1/6.2 planning (audit, dataset research, license evidence, learning-content plan); documents are uncommitted and nothing is implemented.** See "Phase 6.1/6.2 checkpoint" below. Not started: desktop app, TBCL/TOCFL (restricted), Tatoeba, Kaikki, audio, grammar, learning pack.
+
+## Phase 6.1/6.2 checkpoint (2026-12-19, planning only; documents uncommitted)
+
+| Item | Status |
+|---|---|
+| Feature audit, 39 features Phases 0–6 | Written: `docs/audits/phase-6-feature-audit.md` (15 COMPLETE on emulator, 4 PARTIAL, 1 PLACEHOLDER, 15 NOT_IMPLEMENTED, 3 BLOCKED, 1 NOT RUN). Corrected once: English topic tags exist in raw CEFR-J |
+| Dataset research (licenses, coverage, gaps) | Written: `docs/audits/phase-6-2-dataset-research.md`; license readings in `docs/evidence/source-license-evidence-2026-12-19.md`; `docs/SOURCES.json` updated with status and evidence |
+| Phase 6.2 plan (architecture, schema, pipeline, curriculum, slices, acceptance) | Written, **awaiting approval**: `docs/plans/phase-6-2-data-foundation-plan.md` |
+| Roadmap | Revised: `docs/roadmap/updated-roadmap.md` |
+| Phase 7 plan | `docs/plans/next-phase-implementation.md` is superseded in sequence; re-scope after 6.2 slices A–C |
+| Downloads, schema changes, app changes, commits | none made |
+
+Facts that constrain every later phase (measured or read, not assumed):
+- Bundled pack: English 9,757 headwords with CEFR levels, **0 definitions, 0 pronunciations**; Chinese 125,595 CC-CEDICT entries with pinyin and English glosses, **0 levels, 0 zhuyin**; sentences, audio, grammar, Vietnamese: 0 rows.
+- English topic candidates exist in raw CEFR-J (`CoreInventory 1/2`, `Threshold`): 2,157 of 7,799 rows (nouns, A1–B2), label variants and stray values present; kept in the full pack's `raw_metadata_json`, NULL in the device pack.
+- TBCL (NAER) and the TOCFL word lists: "all rights reserved", no open license read; ivankra/tocfl has no license. Not bundled. MOE dictionaries: CC BY-ND 3.0 TW, verbatim only. Open English WordNet: CC BY 4.0. Tatoeba: per-sentence CC BY 2.0 FR/CC0, author attribution. Kaikki: no license stated on its pages.
+- Unverified: TBCL file list/columns, TOCFL list terms, Kaikki license and vi translations, download sizes for OEWN/Tatoeba/MOE, CEFR-J 1.6 delta.
+
+Approval checkpoint (this document set): Phase 6.2 **slices A, B and C are ready for approval**: no download, no production schema change, no app change. The rest of Phase 6.2 (slices D–I) is **not** ready: each needs a download approval or the Chinese level decision.
+
+## Phase 6.2 slice A — topic recovery from raw CEFR-J (2026-12-19, implemented, uncommitted)
+
+No download, no pack or schema change, no app change. Adds `etl/topics.py`, the `topics` subcommand in `etl/cli.py`, `taxonomy/topic_map.csv` (label → topic slug with rule ids), `taxonomy/starter_themes.csv`, `tests/test_topics.py`, `tests/fixtures/fixture-cefrj_topics.csv` (synthetic), and generated candidates in `curriculum/en/_candidates/*.csv`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| `python3 -m etl.cli topics --pack processed/phase0-real-device/20261218` | PASS (exit 0) | 2,157 of 7,799 rows tagged; 3,545 tag occurrences = 3,522 mapped + 17 non-topic (Collocation 12, Idiomatic expressions 5) + 3 stray ("darling" ×2, "重複？") + 3 unmapped (singletons: "Adjectives: personality, description, feelings", "Dimensions", "Hobbies and lifestyles"); reconciles |
+| Candidate ids resolve in the bundled device pack | PASS: 2,157 / 2,157, 0 unresolved | ids computed with the loader's own `en_identity_key` + `stable_id` |
+| Candidates per theme (A1 / A2 / B1 / B2) | family 29/6/11/7 · food-drinks 56/41/34/39 · work 27/32/98/82 · education 26/43/98/59 · transportation 14/3/16/7 · shopping 95/91/102/58 · daily-routines 9/3/13/4 · greetings 0 | equal to the independent count made during the audit |
+| Tagged rows by level / POS | A1 480 · A2 469 · B1 658 · B2 550 / noun 2,150 · verb 4 · adjective 3 | `staging/cefr-j/1.5/topics.report.json` |
+| `python3 -m unittest tests.test_topics` | PASS, 25 tests (real-data and real-pack gates included) | variants, multi-tag, slash headword, same lemma different POS, collapsed duplicate union, conflicting duplicates quarantined, stray/non-topic/unmapped never mapped, determinism, raw immutability, refuses output under raw, hash mismatch fails |
+| Mutation check (3 deliberate breaks: case-sensitive labels, ignore collapsed rows, drop map validation) | all 3 CAUGHT | |
+| Full suite `python3 -m unittest discover -s tests -t .` | PASS, 348 tests (323 + 25), 217 s | |
+| raw/ unchanged | PASS | `verify_raw` before and after each run |
+
+Limits: tags are nouns only, A1–B2 only, two frameworks mixed; candidates are `mapped` evidence, not `reviewed`; three singleton labels are deliberately left unmapped (no guessing). Nothing here is visible in the app yet.
+
+## Phase 6.2 slice B — learning pack schema, builder, validator (2026-12-19, implemented, uncommitted)
+
+No dictionary pack, `user.sqlite`, `content.sql`, `user.sql` or `app/` change. Adds `data/schema/learning.sql` (schema v1: `lp_meta`, `source_release` with a `redistributable` flag, `source_record`, `topic`, `topic_member`, `lesson`, `lesson_item`), `etl/learning.py` (spec → database → pack directory with manifest, `validate_learning_pack`, `topic_spec_parts`), CLI commands `build-learning` and `validate-learning`, `tests/test_learning_pack.py`. No learning pack is bundled or shipped; the real-data test builds a throwaway pack in a temp directory.
+
+| Check | Result | Evidence |
+|---|---|---|
+| `python3 -m unittest tests.test_learning_pack` | PASS, 44 tests (also clean under `-W error::ResourceWarning`) | happy path, redirected ref, rebuild logical equality, user.sqlite bytes unchanged, dictionary `validate_pack` refuses a learning pack, 17 spec-rule cases, 13 forged-pack cases, CLI exit codes |
+| Real-data gate | PASS: members built from the real CEFR-J tags (34 topics, 2,146 lexemes with a topic) validate against the bundled device pack with 0 unresolved refs; throwaway pack, nothing written to `processed/` | the other 11 of 2,157 tagged lexemes only carry non-topic/stray/unmapped labels and get no member |
+| Mutation check on the validator (10 deliberate breaks: inferred check, redistributable-vs-source, schema compare, unresolved refs, official-scale rule, hash, meta-vs-manifest, curated label, item order, require_real) | all 10 CAUGHT (3 survived the first round; tests added for them and re-run) | |
+| Full Python suite | PASS, 392 tests (348 + 44), 229 s | |
+| App `npm test` / `tsc --noEmit` | PASS 63 tests / clean; `git status` shows no change under `app/` | no regression possible from this slice, verified anyway |
+
+What the validator enforces: manifest keys and types, `packKind=learning`, exactly one artifact `learning.sqlite` (hash, size, path containment, no symlink, no extra files), SQLite `integrity_check` and `foreign_key_check`, a schema identical to `learning.sql` (a forged CHECK change is refused), `lp_meta` equal to the manifest, source releases equal to the manifest, license and attribution present, `inferred` evidence refused in a shippable pack, `generated` impossible, mapped needs a rule and source, reviewed needs reviewer and ISO date, a redistributable pack may not list a non-redistributable source, level scales: only `starter-curated` (with label "Starter (curated)") or a scale that equals a source release in the pack, so a TOCFL/TBCL/TOEIC label without a matching source is refused; lesson items contiguous, every lexeme ref resolves in the dictionary pack (directly or through `content_redirect`), sense and sentence refs belong to the declared lexeme, the dictionary pack id and minimum version match.
+
+Limits: only the schema, builder and validator exist; the app cannot install or read a learning pack yet (Phase 7 must generalise the installer by pack kind); lesson content arrives with slice C and later; unresolved refs fail the build (the future runtime must skip them instead of showing them broken).
+
+## Phase 6.2 slice C — English starter lists for human review (2026-12-19, implemented, uncommitted)
+
+Adds `etl/curriculum.py`, the CLI command `curriculum` (`--generate`, validate, summarize), `tests/test_curriculum.py`, and `curriculum/en/<theme>.csv` for the 8 starter themes. **Nothing is reviewed.** Every row is `pending`; I did not mark anything keep/drop on anyone's behalf. Rows hold only the headword, POS, CEFR-J level, the source tag fields and labels, flags and the human columns (decision, reviewer, reviewed_on, note). There is no meaning, translation or example column and the validator refuses extra columns. The header of each file states the criteria and the label "Starter (curated)" (scale `starter-curated`).
+
+| Theme | Starter rows (A1+A2) | A1 | A2 | Reviewed |
+|---|---|---|---|---|
+| shopping | 186 | 95 | 91 | 0 |
+| food-drinks | 97 | 56 | 41 | 0 |
+| education | 69 | 26 | 43 | 0 |
+| work | 59 | 27 | 32 | 0 |
+| family | 35 | 29 | 6 | 0 |
+| transportation | 17 | 14 | 3 | 0 |
+| daily-routines | 12 | 9 | 3 | 0 |
+| greetings | 0 | 0 | 0 | 0 (no source tag exists) |
+
+Totals 475 rows (the counts equal slice A's A1/A2 candidates; a test asserts it). All 8 themes are reported THIN (fewer than 20 reviewed `keep` rows) until a person reviews them.
+
+| Check | Result |
+|---|---|
+| `python3 -m unittest tests.test_curriculum` | PASS, 23 tests (clean under `-W error::ResourceWarning`): generate, preserve decisions across reruns, stale handling, validator rules, summary, CLI exit codes, real-file gates |
+| Mutation check (13 deliberate validator/generator breaks) | all 13 CAUGHT |
+| Real files | every theme file validates; all 475 keys resolve in the bundled device pack (0 unresolved) |
+| Full Python suite | PASS, 415 tests (392 + 23), 237 s |
+| App `npm test` / `tsc --noEmit` | PASS 63 / clean; `app/` untouched |
+| Bundled dictionary pack | hash still equals its manifest (278,908,928 B); `raw/` verified unchanged by the `topics` run; no download |
+
+Limits: lists are only as good as the review; candidate quality is limited by loose CEFR-J tags and nouns-only coverage; no B1/B2 in starter files (they stay in `_candidates/`); English items still have no meaning until definitions are enriched; no Chinese list (needs a permitted basis, decision 3 of the plan).
 
 ## Evidence (2026-12-18, Mac, Python 3.14, stdlib only)
 

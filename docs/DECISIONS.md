@@ -98,3 +98,35 @@
 - Bundled installs verify size and `quick_check` but not SHA-256 (build-time hash check and APK signature instead), to keep first launch short. Manual imports still verify SHA-256.
 - Auto-install only when no pack is active or the active one is an older version of the bundled pack. A pack the user imported manually is never replaced automatically.
 - "Remove dictionary" in Settings is now "Reset to built-in dictionary" because the app reinstalls the bundled pack on the next load.
+
+## 2026-12-19 — Product direction and data constraints (owner: user directive; recorded by the lead agent)
+- **Direction:** the product is a complete offline-first English and Traditional Chinese learning application, not only a dictionary and flashcard app. Roadmap: `docs/roadmap/updated-roadmap.md`.
+- **Restricted datasets are not bundled** without verified redistribution rights. Evidence: `docs/evidence/source-license-evidence-2026-12-19.md` (TBCL and TOCFL lists: all rights reserved; ivankra/tocfl: no license; the old "CC BY; verify" note on TBCL in SOURCES.json had no support and was corrected). A user-supplied local copy may build a pack flagged `redistributable: false`, never committed or shared.
+- **Independent curation is allowed where legally appropriate** and is labeled "Starter (curated)" (scale `starter-curated`), keeps provenance, is selected by documented criteria and human review, and is never presented as or derived from an official TOCFL/TBCL/TOEIC classification.
+- **Provenance and attribution** are preserved for every shipped row; evidence classes (source, mapped, reviewed, inferred, generated, missing) govern what the UI may show as fact.
+- **Correction to the Phase 6.1 audit:** English thematic tags do exist locally (raw CEFR-J, 2,157 rows, nouns).
+
+## 2026-12-19 — PROPOSED, not approved (Phase 6.2 plan)
+- Separate learning pack (`learning.sqlite`) next to the unchanged dictionary pack (schema 2); no `user.sqlite` change in 6.2; dictionary enrichment adds rows to existing tables. Alternative (schema 3 inside `content.sqlite`) is described in the plan. Awaiting your decision.
+- Curated lists are stored as CSV (stdlib only), not YAML.
+
+## 2026-12-19 — Slice A decisions (owner: language-data-etl)
+- Topic labels map only through `taxonomy/topic_map.csv` (field + case-insensitive label → slug, kind, rule id). Variants are listed explicitly (spelling: "Ways of traveling", "Art"); no fuzzy matching. Singleton unmatched labels ("Hobbies and lifestyles", "Dimensions", "Adjectives: personality, description, feelings") stay **unmapped** rather than guessed.
+- `Collocation` and `Idiomatic expressions` are function tags, kind `non-topic`; "darling" and "重複？" are `stray`. Neither appears in any candidate list.
+- Slugs are one-to-one with source labels except where the same label occurs in several fields (CoreInventory 1/2 and Threshold "Education", "Food and drink", "Shopping" share one slug). Starter themes are a separate file (`starter_themes.csv`); "shopping" combines `shopping` and the broad `town-shops` tag, flagged for review; "transportation" uses only "Ways of travelling" (Threshold "Travel" is a different category).
+- Candidate lexeme ids use the loader's identity function, so they equal the pack ids (verified against the real device pack).
+
+## 2026-12-19 — Slice B decisions (owner: language-sqlite-packs)
+- **Separate learning pack approved and implemented** (`learning.sqlite`, schema v1, own manifest with `packKind: learning`). It never goes through `etl.pack.validate_pack`, which refuses unknown tables; it has its own validator. The dictionary schema (v2) and `user.sqlite` are unchanged.
+- `text_item` and `exercise` are **not created** in schema v1 (no data, no consumer); they arrive additively in learning schema v2 when Phase 8/10 need them. This replaces the "reserved" wording in the 6.2 plan.
+- `generated` is not a valid evidence value anywhere; `inferred` is storable but a shippable pack may not contain it.
+- Each source release carries `redistributable`; a pack declared redistributable may not contain a non-redistributable source. This is the mechanism that keeps user-supplied or restricted material (TBCL/TOCFL) out of shared builds.
+- Level scales in a learning pack: `starter-curated` (label "Starter (curated)" required) or the exact slug of a source release present in the pack. Anything else, including TOCFL/TBCL/TOEIC without a source, is refused.
+- Topic titles come from the source label of the first map row; no editorial title is invented. Unresolved dictionary refs fail the build.
+
+## 2026-12-19 — Slice C decisions
+- Starter lists are CSV files with a '#'-comment header holding the selection criteria; the file is the review surface and the source of truth for the curated set. They are generated from slice A candidates and refreshed without losing human decisions (keyed by lexeme_key).
+- Starter scope is A1 and A2 only; B1/B2 candidates stay in `curriculum/en/_candidates/`.
+- The generator never sets a decision, reviewer or date. `pending` rows may not carry a reviewer; any other decision requires a reviewer and an ISO date. Only non-pending rows count as reviewed; "thin" means fewer than 20 reviewed `keep` rows.
+- The files contain no meanings, translations or examples; the column set is closed and enforced.
+- Not built: loading reviewed lists into a learning pack (needs reviewed content first), a Chinese list.

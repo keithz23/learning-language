@@ -92,3 +92,31 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Activation retry (see STATUS) is a workaround for a transient size read; root cause not investigated.
 - `npm run` has no script for staging the pack: run `node app/plugins/stagePack.js` after `expo prebuild`, or rely on the config plugin during prebuild. PACK_DIR overrides the source folder.
 - Not yet tested: reduced storage first launch, TalkBack, reduce-motion, large-font layouts.
+
+## From the Phase 6.1/6.2 audit (2026-12-19)
+- The S5 note "no .txt import (needs `expo-document-picker`)" is out of date: `expo-document-picker` is already a dependency (used for pack import). `.txt` import is scheduled in Phase 8 (Reading and Immersion).
+- Device pack drops `raw_metadata_json`, so CEFR-J thematic tags are only in the full pack and `raw/`. Slice A reads them from `raw/`; no pack change needed.
+- No index on `level_assignment.level_label` in the device pack (`level_by_lexeme` is on lexeme id only): level browse scans 9,853 rows; measure before asking for an index.
+- Octanove 43 quarantined rows still need a level policy (Phase 11).
+- `docs/SOURCES.json` TBCL URL and license note corrected 2026-12-19; re-read the pages before any use.
+- Credits screen is missing and the Settings attribution sentence does not name Octanove or the CEFR-J terms (Phase 7).
+- Not yet verified anywhere: physical device, TalkBack, update over existing data after S6, older-to-newer bundled pack swap, low-storage first launch.
+
+## From slice A
+- Three singleton CEFR-J labels are unmapped on purpose; map them only with a source-based reason.
+- Threshold "Travel" (120 rows) and "Travel and services vocab" are not in the Transportation theme; slice C decides.
+- Candidate lists cover every level A1–B2; slice C narrows to a starter set.
+
+## From slice B
+- App installer (`installPack`, `ensureBundledPack`) is dictionary-only: Phase 7 must add a pack kind, a second storage directory and a "no learning pack" fallback.
+- Runtime must skip (not show) learning items whose lexeme ref no longer resolves after a dictionary update.
+- Version comparison for `dictionaryPack.minPackVersion` is numeric only when both are digit strings, otherwise equality; revisit if pack versions stop being dates.
+- Learning schema v2 (text items, exercises, sentence links with licenses) is deferred until Phases 8 and 10.
+- No signature on learning packs (same self-attesting limitation as dictionary packs).
+
+## From slice C
+- **Human review of `curriculum/en/*.csv`** (475 pending rows) is the gating work for Phase 7 theme content; run `python3 -m etl.cli curriculum --pack processed/phase0-real-device/20261218` to see progress.
+- A reviewed-list to learning-pack spec converter (`keep` rows → lesson items with evidence `reviewed`) once at least one theme is reviewed.
+- Greetings has no source; needs a licensed or hand-authored phrase source before it can have content.
+- English definitions/examples still missing (OEWN CC BY 4.0, Tatoeba): downloads need item-by-item approval.
+- Chinese starter list needs a permitted basis (the restricted TOCFL/TBCL lists cannot be used).

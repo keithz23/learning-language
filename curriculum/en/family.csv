@@ -1,0 +1,42 @@
+# Label: Starter (curated) (scale starter-curated). This is a documented, project-owned selection. It is NOT an official CEFR-J, TOCFL, TBCL or TOEIC list.
+# Source: CEFR-J Vocabulary Profile 1.5 (free to use with citation: Tono Laboratory, TUFS; see docs/SOURCES.json). Membership comes only from its own thematic tag columns via taxonomy/topic_map.csv (evidence: mapped).
+# Criterion 1: levels A1 and A2 only (the beginner 'starter' set). B1/B2 stay in curriculum/en/_candidates/ for later.
+# Criterion 2: a word is kept only if the theme is a core, everyday association of that word; loose tags (for example 'home' under Family) are dropped or marked unsure.
+# Criterion 3: rows flagged multi-pos-lemma, multiword or has-variants need an explicit decision before use; other-themes:<x> marks a word that also appears in another theme (allowed, never duplicated inside one theme).
+# Review: decision is pending until a person sets decision, reviewer and reviewed_on (YYYY-MM-DD). Only reviewed rows count as reviewed. Nothing here carries a meaning, translation or example.
+lexeme_key,headword,pos,cefr,source_fields,source_labels,proposed_theme,flags,decision,reviewer,reviewed_on,note
+en|aunt|noun,aunt,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|baby|noun,baby,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|birth|noun,birth,noun,A1,CoreInventory 1,Family life,family,other-themes:daily-routines,pending,,,
+en|brother|noun,brother,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|child|noun,child,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|cousin|noun,cousin,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|dad|noun,dad,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|daughter|noun,daughter,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|family|noun,family,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|father|noun,father,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|grandfather|noun,grandfather,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|grandma|noun,grandma,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|grandmother|noun,grandmother,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|grandpa|noun,grandpa,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|grandparent|noun,grandparent,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|home|noun,home,noun,A1,CoreInventory 1,Family life,family,multi-pos-lemma;other-themes:daily-routines,pending,,,
+en|husband|noun,husband,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|kid|noun,kid,noun,A1,CoreInventory 1,Family life,family,multi-pos-lemma,pending,,,
+en|mom|noun,mom,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|mother|noun,mother,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|mum|noun,mum,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|neighbor|noun,neighbor,noun,A1,CoreInventory 1,Family life,family,has-variants,pending,,,
+en|parent|noun,parent,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|partner|noun,partner,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|pet|noun,pet,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|sister|noun,sister,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|son|noun,son,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|uncle|noun,uncle,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|wife|noun,wife,noun,A1,CoreInventory 1,Family life,family,,pending,,,
+en|anniversary|noun,anniversary,noun,A2,CoreInventory 1,Family life,family,other-themes:daily-routines,pending,,,
+en|bride|noun,bride,noun,A2,CoreInventory 1,Family life,family,,pending,,,
+en|couple|noun,couple,noun,A2,CoreInventory 1,Family life,family,,pending,,,
+en|lover|noun,lover,noun,A2,CoreInventory 1,Family life,family,,pending,,,
+en|sweetheart|noun,sweetheart,noun,A2,CoreInventory 1,Family life,family,,pending,,,
+en|wedding|noun,wedding,noun,A2,CoreInventory 1,Family life,family,other-themes:daily-routines,pending,,,

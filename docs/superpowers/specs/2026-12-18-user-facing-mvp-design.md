@@ -1,5 +1,8 @@
 # User-facing MVP: UX design, screen structure and plan (APPROVED 2026-12-18)
 
+> **Addendum 2026-12-19 (product direction).** This approved design remains the product requirements for the shell, decks, study, Home and Reader slices (S1–S6, built). The product is now defined as a complete offline-first English and Traditional Chinese learning application, not only a dictionary and flashcard app; new work follows `docs/roadmap/updated-roadmap.md`. Decision D3 (reader texts are user-supplied only) still holds until a licensed text source is approved. Level labels from curated content are shown as "Starter (curated)", never as official TOCFL/TBCL/TOEIC levels (`AGENTS.md`, `docs/DATA_CONTRACT.md`). No separate PRD file exists or was created; this spec plus the roadmap serve that role.
+
+
 Status: approved by the user with D1=A, D2=yes, D3=yes (section 9). Implementation proceeds slice by slice (S1 first). Design lead: UI/UX Pro Max (`design-system` + `ux` + `react-native` searches); implementation constraints: Expo SDK 56, language-offline-runtime, language-learning-engine, language-sqlite-packs.
 
 ## 1. Why, and what changed in the roadmap

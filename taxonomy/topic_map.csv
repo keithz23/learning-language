@@ -1,0 +1,65 @@
+source_field,source_label,topic_slug,kind,rule_id
+CoreInventory 1,Work and Jobs,work-jobs,topic,exact-label
+CoreInventory 2,Work and Jobs,work-jobs,topic,exact-label
+CoreInventory 1,Education,education,topic,exact-label
+CoreInventory 2,Education,education,topic,exact-label
+Threshold,Education,education,topic,cross-framework-same-name
+CoreInventory 1,Objects and rooms,objects-rooms,topic,exact-label
+CoreInventory 2,Objects and rooms,objects-rooms,topic,exact-label
+CoreInventory 1,"News, lifestyles and current affairs",news-lifestyles,topic,exact-label
+CoreInventory 2,"News, lifestyles and current affairs",news-lifestyles,topic,exact-label
+CoreInventory 1,"Things in the town, shops and shopping",town-shops,topic,exact-label
+CoreInventory 2,"Things in the town, shops and shopping",town-shops,topic,exact-label
+CoreInventory 1,Food and drink,food-drink,topic,exact-label
+CoreInventory 2,Food and drink,food-drink,topic,exact-label
+Threshold,Food and drink,food-drink,topic,cross-framework-same-name
+CoreInventory 1,Travel and services vocab,travel-services,topic,exact-label
+CoreInventory 2,Travel and services vocab,travel-services,topic,exact-label
+CoreInventory 1,Hobbies and pastimes,hobbies-pastimes,topic,exact-label
+CoreInventory 2,Hobbies and pastimes,hobbies-pastimes,topic,exact-label
+CoreInventory 1,Nationalities and countries,nationalities-countries,topic,exact-label
+CoreInventory 1,Family life,family,topic,exact-label
+CoreInventory 1,Clothes,clothes,topic,exact-label
+CoreInventory 2,Clothes,clothes,topic,exact-label
+CoreInventory 1,Leisure activities,leisure,topic,exact-label
+CoreInventory 2,Leisure activities,leisure,topic,exact-label
+CoreInventory 1,Books and literature,books-literature,topic,exact-label
+CoreInventory 2,Books and literature,books-literature,topic,exact-label
+CoreInventory 1,Media,media,topic,exact-label
+CoreInventory 2,Media,media,topic,exact-label
+CoreInventory 1,Shopping,shopping,topic,exact-label
+CoreInventory 2,Shopping,shopping,topic,exact-label
+Threshold,Shopping,shopping,topic,cross-framework-same-name
+CoreInventory 1,Personal information,personal-information,topic,exact-label
+CoreInventory 1,Ways of travelling,transport,topic,exact-label
+CoreInventory 2,Ways of travelling,transport,topic,exact-label
+CoreInventory 2,Ways of traveling,transport,topic,spelling-variant
+CoreInventory 1,Arts,arts,topic,exact-label
+CoreInventory 2,Arts,arts,topic,exact-label
+CoreInventory 2,Art,arts,topic,spelling-variant
+CoreInventory 1,Colours,colours,topic,exact-label
+CoreInventory 1,Technical and legal language,technical-legal,topic,exact-label
+CoreInventory 2,Technical and legal language,technical-legal,topic,exact-label
+CoreInventory 1,Holidays,holidays,topic,exact-label
+CoreInventory 2,Holidays,holidays,topic,exact-label
+CoreInventory 1,Film,film,topic,exact-label
+CoreInventory 2,Film,film,topic,exact-label
+CoreInventory 1,Scientific development,science,topic,exact-label
+CoreInventory 2,Scientific development,science,topic,exact-label
+CoreInventory 1,Collocation,,non-topic,function-tag-not-a-topic
+CoreInventory 2,Collocation,,non-topic,function-tag-not-a-topic
+CoreInventory 1,Idiomatic expressions,,non-topic,function-tag-not-a-topic
+CoreInventory 2,Idiomatic expressions,,non-topic,function-tag-not-a-topic
+Threshold,Personal identification,personal-identification,topic,exact-label
+Threshold,"Free time, entertainment",free-time,topic,exact-label
+Threshold,"House and home, environment",home-environment,topic,exact-label
+Threshold,Travel,travel,topic,exact-label
+Threshold,Health and body care,health,topic,exact-label
+Threshold,Relations with other people,relations,topic,exact-label
+Threshold,Services,services,topic,exact-label
+Threshold,Language,language,topic,exact-label
+Threshold,Daily life,daily-life,topic,exact-label
+Threshold,Weather,weather,topic,exact-label
+Threshold,Places,places,topic,exact-label
+Threshold,darling,,stray,stray-value-not-a-category
+Threshold,重複？,,stray,stray-value-not-a-category

@@ -1,0 +1,10 @@
+theme,topic_slug,note
+greetings,,no source tag exists for greetings; theme is empty until reviewed phrase content is supplied
+family,family,CEFR-J CoreInventory 1 "Family life"
+food-drinks,food-drink,CoreInventory 1/2 and Threshold "Food and drink"
+work,work-jobs,CoreInventory 1/2 "Work and Jobs"
+education,education,CoreInventory 1/2 and Threshold "Education"
+transportation,transport,CoreInventory 1/2 "Ways of travelling"; Threshold "Travel" is a different category and is not included
+shopping,shopping,CoreInventory 1/2 and Threshold "Shopping"
+shopping,town-shops,"CoreInventory 1/2 ""Things in the town, shops and shopping"" (broad tag; needs review)"
+daily-routines,daily-life,Threshold "Daily life" (mostly nouns; no routine verbs in the source)

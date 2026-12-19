@@ -3,6 +3,16 @@
 ## Purpose and boundaries
 One content model for English and Mandarin, Vietnamese glosses, and shared study features. Separate exercise generation from factual source data. This is not a claim the upstream corpora are complete or cross-linked.
 
+## Dictionary dataset versus learning dataset (added 2026-12-19; learning pack schema, builder and validator implemented in Phase 6.2 slice B, no content shipped yet)
+- **Dictionary dataset** = the content pack (`content.sqlite`): comprehensive lexical data for search, lookup and tap-to-lookup. Enrichment (definitions, IPA, zhuyin, sentences, levels from permitted sources) adds rows to existing tables and does not change the schema.
+- **Learning dataset** = a separate, curated pack (`learning.sqlite`, schema `data/schema/learning.sql`, manifest `packKind: learning`, validator `etl.learning.validate_learning_pack`; never validated by the dictionary `validate_pack`): topics, lessons and lesson items referencing dictionary lexemes by stable id (resolved through `content_redirect`). It is never required to cover every lexeme and may be rebuilt, withheld or removed without touching the dictionary or `user.sqlite`.
+- Evidence classes for every educational metadata item: `source` (stated by the source for this item), `mapped` (deterministic rule from a source label, rule id stored), `reviewed` (a person checked it; reviewer and date stored), `inferred` (heuristic, not shown as fact), `generated` (model output, never shipped), `missing`. Only `source`, `mapped` and `reviewed` are displayed as fact. Existing `quality` values (`source`, `verified`, `unverified`, `synthetic`) stay valid.
+
+## License and redistribution gate (added 2026-12-19)
+- Before any ingest record the license page read, the date, and the redistribution conclusion in docs/evidence/. A source with no verified redistribution right is not bundled; if the user supplies their own copy it may produce a pack whose manifest says `redistributable: false`, kept out of git and out of any shared APK.
+- Restricted on the evidence read: TBCL (NAER), TOCFL word lists and CCCC list (all rights reserved), ivankra/tocfl (no license). MOE dictionaries are CC BY-ND 3.0 TW: verbatim only, no edits or merged rewrites. Tatoeba licenses are per sentence and require author attribution; audio per contributor. CC BY-SA sources (CC-CEDICT, Octanove, Wiktionary-derived) carry share-alike.
+- Independently curated beginner content is allowed where legally appropriate: a human reviewer selects from permitted sources by documented criteria; the result is labeled "Starter (curated)" (scale name `starter-curated`), keeps source provenance, and is never presented as, mapped to, or derived from an official TOCFL/TBCL/TOEIC level.
+
 ## Data layers
 1. raw/<source>/<release>/ : original files + source metadata and SHA-256; read-only; never tracked in git.
 2. staging/<source>/<release>/ : parsed records and validation/quarantine log; keep input line/row/source ID and raw key.
@@ -15,7 +25,9 @@ For each actual release record exact URL, version or release date, retrieved dat
 - A candidate in SOURCES.json is not consent to download or import.
 - Inspect sample rows and headers, not guessed column positions. Validate actual license; audio can have separate rights.
 - CEFR-J: map word/POS/CEFR level from actual CSV; use CEFR scale and source wording. Not official TOEIC vocabulary.
-- TBCL: parse actual XLSX/ODS, preserve original TBCL level/sheet; do not map to CEFR automatically.
+- TBCL: **restricted** (see the license gate); no ingest unless redistribution rights are verified or the user supplies a local copy for a non-redistributable pack. If ingested, parse the actual XLSX/ODS, preserve the original TBCL level/sheet, do not map to CEFR automatically.
+- CEFR-J thematic columns (`CoreInventory 1`, `CoreInventory 2`, `Threshold`): topic candidates for roughly 28% of rows (nouns, A1–B2). Map only through a reviewed label table with rule ids; quarantine stray values; never present them as one official taxonomy.
+- MOE dictionary (CC BY-ND 3.0 TW): store verbatim with attribution; link by key; never rewrite.
 - CC-CEDICT: parse traditional/simplified [numbered pinyin] /glosses/; do not conflate entries with differing readings or senses. Add both script forms.
 - Kaikki: stream JSONL; read sense/POS, tags, pronunciations, translations where present. Filter relevant languages; Vietnamese glosses may be absent. Respect licenses.
 - Tatoeba: join sentence ID and translation links; use reviewed/suitable sentences where possible. Validate audio licenses; do not assume every Mandarin recording is Taiwanese.
@@ -29,7 +41,7 @@ For each actual release record exact URL, version or release date, retrieved dat
 - Mandarin display defaults to Traditional; store Simplified and regional variants as separate forms. Conversion via OpenCC is a derived form, never proof of Taiwan vocabulary or pronunciation. Keep original reading and source. Pinyin and Zhuyin are different pronunciation types. Numbered vs marked pinyin may have a derived searchable form.
 - POS normalized with mapping and original POS preserved in source record metadata. Unknown stays unknown. Do not invent a Vietnamese gloss, frequency, level, or audio.
 - Preserve separate senses, pronunciations, translations, usage/register, regional variants. Merge lexemes only after verified identity; uncertain matches quarantine/manual-review. Keep multiple definitions side by side.
-- Levels are source-specific (CEFR-J, TBCL, study deck labels). Maintain provenance and no fabricated mapping.
+- Levels are source-specific (CEFR-J, Octanove, TBCL, study deck labels, `starter-curated`). Maintain provenance and no fabricated mapping; curated lists are not official levels.
 - For all generated examples/translation, explicitly mark synthetic or unverified; do not label as authentic source material. Keep them out of curated default content until reviewed.
 
 ## Identity and provenance

@@ -1,0 +1,171 @@
+lexeme_id,lexeme_key,headword,pos,cefr,source_fields,source_labels,topic_slugs,rule_ids,source_key,source_locator,flags
+65195955-f237-5f86-a66d-03368c827e19,en|apple|noun,apple,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,apple|noun,row 332,
+5e8bdd7c-dec2-51e2-995f-3d252263a375,en|banana|noun,banana,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,banana|noun,row 530,
+a0c7219a-5d0c-5b9e-b69b-e219660603ec,en|bar|noun,bar,noun,A1,Threshold,Food and drink,food-drink,cross-framework-same-name,bar|noun,row 542,multi-pos-lemma;other-themes:shopping
+e1097911-72f1-5b2c-af9a-2c715007037b,en|bean|noun,bean,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,bean|noun,row 589,
+fe0f6f0e-a16a-5a3a-8356-746c6250655f,en|beef|noun,beef,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,beef|noun,row 609,
+100ff265-6c50-5a55-bd63-d67afb871019,en|biscuit|noun,biscuit,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,biscuit|noun,row 685,
+6afa1c1b-b63c-59af-82a0-e68581cfbdb1,en|bottle|noun,bottle,noun,A1,CoreInventory 1,Food and drink,food-drink,exact-label,bottle|noun,row 789,multi-pos-lemma;other-themes:shopping
+374ada3b-2aaa-5f3d-a058-82707b478e30,en|bread|noun,bread,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,bread|noun,row 822,
+db017915-24b6-5b2a-a4cd-0a75ee7b920e,en|breakfast|noun,breakfast,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,breakfast|noun,row 827,
+583aae1d-fde3-5667-a75b-eaf336be1d68,en|burger|noun,burger,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,burger|noun,row 898,
+598a11fd-0be9-55be-8556-63d6d7099b4b,en|butter|noun,butter,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,butter|noun,row 923,
+bc748f5b-7cfd-5a5f-9f37-f35c4298fb74,en|cafe|noun,cafe,noun,A1,Threshold,Food and drink,food-drink,cross-framework-same-name,cafe/café|noun,row 937,has-variants;other-themes:shopping
+18e82f57-e285-5d7e-98c7-5948868d37ce,en|cake|noun,cake,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cake|noun,row 940,
+cd3dc8d5-8591-5ff7-981a-574a47947eec,en|candy|noun,candy,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,candy|noun,row 967,
+fc7326ee-1be8-5f54-8c3e-8fa77ed28705,en|cheese|noun,cheese,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cheese|noun,row 1118,
+4a5dbaa4-8a28-5ae8-b9b7-ff52f548f1e0,en|chicken|noun,chicken,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,chicken|noun,row 1134,
+f280a610-cd41-5b0b-b77e-fe4d731bd2cd,en|chocolate|noun,chocolate,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,chocolate|noun,row 1146,
+cc000d80-2ac9-5daa-bf03-1f33cfa047ee,en|coffee|noun,coffee,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,coffee|noun,row 1242,
+413e106c-d121-5d3b-a359-e15c0bdd742d,en|coke|noun,coke,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,coke|noun,row 1249,
+c7feb5f7-e38f-580f-964d-c16658614f9f,en|cookie|noun,cookie,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cookie|noun,row 1472,
+bdef6f20-8386-545f-8a48-ebe4c67c35c2,en|corn|noun,corn,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,corn|noun,row 1488,
+dfd4762b-6397-55de-b1ef-ab6a8ab9a689,en|cream|noun,cream,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cream|noun,row 1556,multi-pos-lemma
+28b29f7b-5c9e-5f08-9cb7-cfb0279a72f4,en|dinner|noun,dinner,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,dinner|noun,row 1884,
+02987f68-84a4-57ae-a089-e836b1205d45,en|drink|noun,drink,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,drink|noun,row 2066,multi-pos-lemma
+526c3b02-af1b-5c28-bb3b-0cf80c9e2c97,en|egg|noun,egg,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,egg|noun,row 2166,
+40d34de8-9d00-591e-812e-5a3dbd72712e,en|feed|noun,feed,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,feed|noun,row 2559,multi-pos-lemma
+346eefd4-e90d-5903-a807-b6a0b542c37e,en|fish|noun,fish,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,fish|noun,row 2643,multi-pos-lemma
+985fdfbf-43d2-5c67-90a9-3149cac6fac3,en|food|noun,food,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,food|noun,row 2713,
+1e499a83-ff13-516a-8b08-22d3f121da86,en|fruit|noun,fruit,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,fruit|noun,row 2809,
+b4f8f703-54a2-581c-b7eb-a14f0c13ebda,en|grape|noun,grape,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,grape|noun,row 3004,
+add53e10-241a-504f-a525-808586739b97,en|hamburger|noun,hamburger,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,hamburger|noun,row 3094,
+16ab3b53-4758-5d18-8dc6-06088499c3e2,en|ice|noun,ice,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,ice|noun,row 3343,
+cbb711e3-4af2-5e2c-a711-f1f42dea7aa0,en|ice cream|noun,ice cream,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,ice cream|noun,row 3344,multiword
+b3f72b01-d913-575d-a9a1-ade789537e70,en|juice|noun,juice,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,juice|noun,row 3701,
+d81579db-1681-50f2-816b-665077f547a9,en|lunch|noun,lunch,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,lunch|noun,row 4020,
+f03156a6-0028-5e4f-8d7f-89a9a121dd7a,en|meal|noun,meal,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,meal|noun,row 4132,
+5bec5f70-1d58-5f49-8043-7be3cd8e0c5a,en|meat|noun,meat,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,meat|noun,row 4143,
+5be48f58-ab39-57e4-91e1-68825059c3b7,en|milk|noun,milk,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,milk|noun,row 4218,
+7c6cc1b2-f043-5237-99b8-48323781beab,en|orange|noun,orange,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,orange|noun,row 4684,multi-pos-lemma
+41865ec2-e8d0-5ce3-95a1-0f09a3db0605,en|pizza|noun,pizza,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,pizza|noun,row 5046,
+78b8b3a0-217c-558c-9026-c3a546d721ed,en|potato|noun,potato,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,potato|noun,row 5161,
+eb51bc0f-756b-5b6b-b155-88533358a0b7,en|restaurant|noun,restaurant,noun,A1,Threshold,Food and drink,food-drink,cross-framework-same-name,restaurant|noun,row 5716,other-themes:shopping
+8f528ac9-6332-57ff-b8f5-5ac4775489ad,en|rice|noun,rice,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,rice|noun,row 5766,
+baa7c052-5ad7-5798-a336-fd52cf827d98,en|salad|noun,salad,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,salad|noun,row 5883,
+59093828-7448-51c2-8d2b-81c6b52619d7,en|sandwich|noun,sandwich,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,sandwich|noun,row 5902,
+f57611dd-f8e8-512b-ab4c-8282bc162bfa,en|smell|noun,smell,noun,A1,Threshold,Food and drink,food-drink,cross-framework-same-name,smell|noun,row 6280,multi-pos-lemma
+c45f82d5-9261-5ea6-9712-bf482f390c14,en|smoke|noun,smoke,noun,A1,Threshold,Food and drink,food-drink,cross-framework-same-name,smoke|noun,row 6285,multi-pos-lemma
+475941eb-31f7-5e0d-aefa-f1d57bef33fd,en|soup|noun,soup,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,soup|noun,row 6378,
+370dca61-9126-5d4e-bacd-b44041882253,en|sugar|noun,sugar,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,sugar|noun,row 6666,
+0f62d74c-751c-577f-9eac-d54919a7cca7,en|tea|noun,tea,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,tea|noun,row 6830,
+e804c58b-f0cf-5b18-b2ff-a00354a3a84b,en|tomato|noun,tomato,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,tomato|noun,row 7033,
+5869a98f-599d-5ed9-aced-11c8a767b99b,en|turkey|noun,turkey,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,turkey|noun,row 7195,
+117b5ab8-fe9d-51ed-a474-78b15ff93391,en|vegetable|noun,vegetable,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,vegetable|noun,row 7429,
+b966dc00-5d70-543c-aa21-4dec3f5bb604,en|waiter|noun,waiter,noun,A1,Threshold,Food and drink,food-drink,cross-framework-same-name,waiter|noun,row 7513,other-themes:work
+99d7994a-8e68-5f88-b20a-ec38017de3f2,en|water|noun,water,noun,A1,Threshold,Food and drink,food-drink,cross-framework-same-name,water|noun,row 7555,multi-pos-lemma
+bc69fbc8-0ac5-5fac-ae39-23277b528c74,en|yogurt|noun,yogurt,noun,A1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,yogurt/yoghurt|noun,row 7786,has-variants
+b58e2186-329f-53b7-9357-7ab9dcd315ba,en|beer|noun,beer,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,beer|noun,row 611,
+4d8fbb6b-06c6-5df6-a1a7-a55710c09bf9,en|cafeteria|noun,cafeteria,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,cafeteria|noun,row 938,other-themes:shopping
+155b7827-0179-57de-99c9-d3e897326476,en|cereal|noun,cereal,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,cereal|noun,row 1063,
+8878781a-b728-5215-9da3-fd2521094b6a,en|champagne|noun,champagne,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,champagne|noun,row 1077,
+644ceebd-080a-57f4-95ba-f92020b5f493,en|chili|noun,chili,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,chili/chilli|noun,row 1140,has-variants
+1d6f8f41-d227-5931-83ff-b62a0f5e67dc,en|cola|noun,cola,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cola|noun,row 1250,
+1177a0be-f8a3-552c-9f2b-513c9bda4925,en|curry|noun,curry,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,curry|noun,row 1625,
+625c0a8f-0603-5460-8a03-e827869cb4aa,en|diet|noun,diet,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,diet|noun,row 1863,
+1d7bb114-069d-5ee2-a183-6c8cc78c129d,en|fast food|noun,fast food,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,fast food|noun,row 2531,multiword
+896617d7-b282-527e-9eb8-1f5de797364a,en|flour|noun,flour,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,flour|noun,row 2683,
+eea20215-3220-5116-b9fe-706b985d4a0d,en|garlic|noun,garlic,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,garlic|noun,row 2865,
+1b1589f1-432a-5e4f-b97c-69d01e81986a,en|ham|noun,ham,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,ham|noun,row 3093,
+8180050c-c05d-544d-aae6-6dd6b83dcbb5,en|honey|noun,honey,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,honey|noun,row 3264,
+bee25770-ea02-5988-b3ab-3b5e6c028b4d,en|jam|noun,jam,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,jam|noun,row 3667,multi-pos-lemma
+1839016b-e98a-5be4-915c-e2a36d40a7d0,en|lemon|noun,lemon,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,lemon|noun,row 3873,
+ae6730be-b096-5d94-a55e-650dcf4b9394,en|lemonade|noun,lemonade,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,lemonade|noun,row 3874,
+ec0fcb2c-4719-5aeb-b74b-371e468f9019,en|lunchtime|noun,lunchtime,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,lunchtime|noun,row 4021,
+0eb4a9d0-61d2-5578-bf8c-03874ffde1e5,en|melon|noun,melon,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,melon|noun,row 4162,
+ebcfa95b-41e5-5ba9-912e-ffe90835bfb4,en|menu|noun,menu,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,menu|noun,row 4176,
+1208fa0a-6757-5e86-bdc3-364d2f7c7ea2,en|mineral water|noun,mineral water,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,mineral water|noun,row 4229,multiword
+6e3cbb06-9579-5aa0-86f0-56010ee6d662,en|mushroom|noun,mushroom,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,mushroom|noun,row 4380,
+0ba3861b-1a75-5130-9f18-2e2493d80815,en|omelet|noun,omelet,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,omelet/omelette|noun,row 4640,has-variants
+b4b025bb-1f28-5067-9517-d355dc661185,en|onion|noun,onion,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,onion|noun,row 4649,
+ac3065ca-e709-5356-8a90-43af85b53df2,en|pasta|noun,pasta,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,pasta|noun,row 4885,
+118f8364-8f0a-55dc-b048-f22bbd45d593,en|pea|noun,pea,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,pea|noun,row 4911,
+50313554-0fcf-5a54-89c8-4a39a84de966,en|pear|noun,pear,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,pear|noun,row 4918,
+074d7e23-4df0-5efa-a796-7eacd087dd5d,en|pepper|noun,pepper,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,pepper|noun,row 4945,
+ad6435e8-def4-515e-9bd9-6c961e342017,en|plate|noun,plate,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,plate|noun,row 5060,
+86c75c4b-5c95-5423-9b57-3027c008ea96,en|salt|noun,salt,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,salt|noun,row 5893,
+e77d3ab6-842f-573a-9960-e9445f170273,en|sauce|noun,sauce,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,sauce|noun,row 5912,
+527fb285-aaee-5f27-aa2d-981ad661fea5,en|sausage|noun,sausage,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,sausage|noun,row 5915,
+e3030180-d52e-5052-be5f-7ecb817dd897,en|seafood|noun,seafood,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,seafood|noun,row 5978,
+1da618e6-d5a4-5722-a568-67a286e4a6ab,en|slice|noun,slice,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,slice|noun,row 6258,multi-pos-lemma
+0185395a-9e08-51e7-8b07-f2d6d661e0c9,en|snack|noun,snack,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,snack|noun,row 6292,
+06ba028e-7535-5bc2-8753-818227c2595d,en|soda|noun,soda,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,soda|noun,row 6328,
+2a711f13-d2ee-5678-aaf7-76d62793c6a6,en|soft drink|noun,soft drink,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,soft drink|noun,row 6331,multiword
+f76d0d16-8a5d-536d-a77a-c7bc6ca1529c,en|spaghetti|noun,spaghetti,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,spaghetti|noun,row 6396,
+b5a4b8e1-5e61-5385-9cde-1b64efe40039,en|steak|noun,steak,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,steak|noun,row 6519,
+d83319f2-bc2f-5ce5-b44d-c866e2c9311f,en|supper|noun,supper,noun,A2,Threshold,Food and drink,food-drink,cross-framework-same-name,supper|noun,row 6705,
+5769bc3a-3be0-59e6-85d5-70ccd4060b12,en|toast|noun,toast,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,toast|noun,row 7021,
+f887b564-1db2-5b5f-b960-af9f5ddd4e40,en|wine|noun,wine,noun,A2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,wine|noun,row 7682,
+e3db0c6f-38f7-5afd-9cef-0df8b9f031ef,en|agriculture|noun,agriculture,noun,B1,CoreInventory 1,Food and drink,food-drink,exact-label,agriculture|noun,row 170,other-themes:work
+aaac11e6-5dd1-547b-b22c-f9c6760a793c,en|alcohol|noun,alcohol,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,alcohol|noun,row 189,
+fc758fc9-d032-5272-8029-5b6035991baf,en|appetite|noun,appetite,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,appetite|noun,row 329,
+b04931e7-72f2-5859-9594-772fe9bb9dfe,en|bacon|noun,bacon,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,bacon|noun,row 506,
+ac1ddb2d-fe7b-50ed-9bfc-5bf533bf37ca,en|broccoli|noun,broccoli,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,broccoli|noun,row 858,
+16bc75c7-8b7b-5a8c-bbeb-08af78950a09,en|cabbage|noun,cabbage,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cabbage|noun,row 933,
+b0f2a4ea-5e0d-58c2-b171-fe2f90c5d6e4,en|canteen|noun,canteen,noun,B1,Threshold,Food and drink,food-drink,cross-framework-same-name,canteen|noun,row 972,other-themes:shopping
+f26334c8-ee7a-5518-b0c6-45cbb1de6c1e,en|chewing gum|noun,chewing gum,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,chewing gum|noun,row 1133,multiword
+51658639-5916-5777-8e82-f3de24912d9a,en|cod|noun,cod,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cod|noun,row 1240,
+f4924595-23fc-5fb3-b029-b3ed1706dc2f,en|courgette|noun,courgette,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,courgette|noun,row 1533,
+2ee9021d-b68e-5aee-8805-1ca65f56cbfa,en|crop|noun,crop,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,crop|noun,row 1583,
+7fa17dcc-2d47-5a3b-926d-918d8cba7985,en|cucumber|noun,cucumber,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cucumber|noun,row 1605,
+7130953a-829e-5a10-9700-df79b11e3793,en|feast|noun,feast,noun,B1,CoreInventory 1,Food and drink,food-drink,exact-label,feast|noun,row 2550,
+46bf9800-f7dd-5219-ba05-84175dcced57,en|filling|noun,filling,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,filling|noun,row 2598,
+99122d04-13ef-50ea-8a99-cb184f50a676,en|flavor|noun,flavor,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,flavor/flavour|noun,row 2664,has-variants
+95f4e4cd-b636-5f53-b39e-1b09baa62b25,en|folk|noun,folk,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,folk|noun,row 2704,
+cf74f942-9d37-5ef6-82e8-3121e044988a,en|ginger|noun,ginger,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,ginger|noun,row 2913,
+26bee1b4-b804-574b-af6b-75bff04b3ccf,en|ingredient|noun,ingredient,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,ingredient|noun,row 3504,
+5fef9353-0628-5d4e-a31b-da2650bf8796,en|lettuce|noun,lettuce,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,lettuce|noun,row 3888,
+68b32b27-e14a-57e7-88aa-472e2ede7c5d,en|nutrient|noun,nutrient,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,nutrient|noun,row 4572,
+b07ba9fa-72fa-5826-8b35-6df9664d179e,en|nutrition|noun,nutrition,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,nutrition|noun,row 4573,
+1dd290c6-5586-536c-ac10-900bcc43832e,en|peanut|noun,peanut,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,peanut|noun,row 4917,
+2a05e018-3027-541b-ae08-8667d522b5b1,en|pie|noun,pie,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,pie|noun,row 5022,
+8b252746-06d6-5277-840f-267df04a3099,en|pineapple|noun,pineapple,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,pineapple|noun,row 5035,
+4a6466f0-84d8-50ba-8af0-1dcc9370c7b6,en|pork|noun,pork,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,pork|noun,row 5136,
+dab76c36-7bfa-558f-a2e4-5506538c29e2,en|pub|noun,pub,noun,B1,Threshold,Food and drink,food-drink,cross-framework-same-name,pub|noun,row 5360,other-themes:shopping
+b39c5e51-513a-5a69-b5c1-0702172d1b94,en|refreshments|noun,refreshments,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,refreshments|noun,row 5572,
+fb682aa7-5317-52fe-8b0a-f17cb17dabbd,en|salmon|noun,salmon,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,salmon|noun,row 5890,
+7ae2db75-f34c-5897-9596-8375adec1fd0,en|seaweed|noun,seaweed,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,seaweed|noun,row 5987,
+ea193157-7f52-5f7b-a557-ae1959ad7c1e,en|spice|noun,spice,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,spice|noun,row 6429,
+cb2f2973-06e7-5d52-9389-9b73dd3e49d3,en|spinach|noun,spinach,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,spinach|noun,row 6434,
+3e0c987b-7c08-5ce3-aeb8-c6a53b7caad2,en|strawberry|noun,strawberry,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,strawberry|noun,row 6584,
+3b4092d3-4a19-5d0d-99a5-27e99b47194d,en|taste|noun,taste,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,taste|noun,row 6821,multi-pos-lemma
+d582029e-596a-524b-a1d8-96719e85102b,en|tuna|noun,tuna,noun,B1,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,tuna|noun,row 7190,
+14d4910f-31eb-52e1-ade3-c7f6a5804e4f,en|alcoholic|noun,alcoholic,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,alcoholic|noun,row 191,multi-pos-lemma
+ee9ce94a-ddbd-5ebf-9621-d1f01f7da5cf,en|aubergine|noun,aubergine,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,aubergine|noun,row 457,
+246c7716-5e9b-5f9c-924c-e9c7a64d713d,en|barley|noun,barley,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,barley|noun,row 555,
+3691570a-46d0-5ba2-be9f-c0632dd2a603,en|berry|noun,berry,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,berry|noun,row 646,
+480ec17a-4d9f-50d2-a32a-80a1e75fa811,en|bourbon|noun,bourbon,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,bourbon|noun,row 795,
+b749d2e2-8ef6-59e9-b0a4-0ad09fd5b93f,en|bun|noun,bun,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,bun|noun,row 891,
+a7f3ffb8-b095-5030-ae4b-177ca6024405,en|cherry|noun,cherry,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,cherry|noun,row 1128,
+29ee2833-f75d-5acb-a372-4e5e5fac13b3,en|clam|noun,clam,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,clam|noun,row 1174,
+41a8ce8c-f925-584e-9781-6141ba501792,en|cocktail|noun,cocktail,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cocktail|noun,row 1237,
+fb556078-fa66-53c5-b89b-cd8d9b02ed14,en|cocoa|noun,cocoa,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,cocoa|noun,row 1238,
+847f22c8-27fd-52a7-93ce-51371f22d33a,en|coconut|noun,coconut,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,coconut|noun,row 1239,
+0dfa3c7a-073e-5c89-a7f9-b9ceb9c682f8,en|cybercafe|noun,cybercafe,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,cybercafe/cybercafé|noun,row 1639,has-variants;other-themes:shopping
+dcbc814d-6554-54d3-8291-5286cbae93d8,en|grain|noun,grain,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,grain|noun,row 2988,
+14fec858-7c6c-52c4-a91b-f5deb36d65f0,en|gum|noun,gum,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,gum|noun,row 3068,
+38bf0fa9-affb-5102-9117-558079a6e55f,en|guts|noun,guts,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,guts|noun,row 3071,
+a7b73c8b-305c-543e-8a42-cee7e4afde51,en|junk food|noun,junk food,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,junk food|noun,row 3711,multiword
+bb41d4da-f7d1-5f79-aced-1b22de39ce85,en|leek|noun,leek,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,leek|noun,row 3855,
+7ebd5410-0bc5-57ef-8819-05b906fb1e97,en|mango|noun,mango,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,mango|noun,row 4068,
+bc6a933a-ce50-5465-9c42-e9dd80be839d,en|mint|noun,mint,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,mint|noun,row 4237,
+5f6a7b94-21b1-58e1-be90-18cdbebbf85b,en|mutton|noun,mutton,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,mutton|noun,row 4392,
+b081ab84-8b3d-51cb-a7dd-669ee553c401,en|nourishment|noun,nourishment,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,nourishment|noun,row 4553,
+a91ffb23-a56d-5d24-b143-6ee8925f07f7,en|nut|noun,nut,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,nut|noun,row 4571,
+593b555e-9669-526e-b597-7cbb77670027,en|nutshell|noun,nutshell,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,nutshell|noun,row 4575,
+8f81aedf-8f8e-5a5d-be51-c4c4bcc1ed27,en|pancake|noun,pancake,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,pancake|noun,row 4826,
+ff964b57-5490-5af6-854d-95243c06a55b,en|papaya|noun,papaya,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,papaya|noun,row 4832,
+65c9297c-c6ac-56a6-9a7f-b7e9a8be6f49,en|peach|noun,peach,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,peach|noun,row 4915,
+738f7938-7d72-5233-9199-e47ab536640c,en|peel|noun,peel,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,peel|noun,row 4926,multi-pos-lemma
+60f75367-3f9b-5dae-942f-df70cc6e6ef3,en|pickle|noun,pickle,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,pickle|noun,row 5016,
+3972548e-005f-50dd-aa58-e793a11de9eb,en|plum|noun,plum,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,plum|noun,row 5083,
+38971cd2-7f57-575d-af46-0e5c63547b64,en|prawn|noun,prawn,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,prawn|noun,row 5184,
+fd07e96d-012e-55b9-a330-6c7362e894a9,en|pumpkin|noun,pumpkin,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,pumpkin|noun,row 5375,
+060c6d09-a907-53cd-a58a-096010e66dca,en|recipe|noun,recipe,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,recipe|noun,row 5530,
+ef1f5532-6acb-514c-ac3d-254626c31826,en|salsa|noun,salsa,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,salsa|noun,row 5892,
+4128d31b-6c76-5973-baa3-c54a5fdf539d,en|soybean|noun,soybean,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,soybean|noun,row 6392,
+b2c33675-427b-57e3-9a30-007b55b556e5,en|sparerib|noun,sparerib,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,sparerib|noun,row 6400,
+e3539981-daeb-5891-85eb-a58768a8c0fa,en|stew|noun,stew,noun,B2,CoreInventory 1;Threshold,Food and drink,food-drink,cross-framework-same-name;exact-label,stew|noun,row 6534,
+12b4e068-4aef-5ec5-80ba-63f34ad54728,en|vinegar|noun,vinegar,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,vinegar|noun,row 7468,
+c3c38425-73f2-5a82-9c60-169c8f240cd7,en|wheat|noun,wheat,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,wheat|noun,row 7621,
+ce925d72-8197-51e8-83f4-b5f8d959f744,en|whiskey|noun,whiskey,noun,B2,Threshold,Food and drink,food-drink,cross-framework-same-name,whiskey/whisky|noun,row 7640,has-variants
