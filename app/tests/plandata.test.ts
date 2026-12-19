@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { userDb } from "./fixtures.ts";
 import { DEFAULT_SETTINGS } from "../src/lib/logic.ts";
+import { DEFAULT_PLAN } from "../src/lib/plan.ts";
 import { loadPlanPrefs, savePlanPrefs, todaysPlan, languageEvidence } from "../src/lib/planData.ts";
 import { ensureCards } from "../src/lib/cards.ts";
 import { recordAttempt, finishPractice } from "../src/lib/grammarProgress.ts";
@@ -17,9 +18,9 @@ const passages = [{ id: "p1", title: "Morning", lang: "en" as const }, { id: "p2
 
 test("plan preferences persist in the existing settings table with safe defaults", async () => {
   const { db } = (await userDb()) as any;
-  assert.deepEqual(await loadPlanPrefs(db), { focus: "balanced", langs: "both", first: "en", size: "normal" });
+  assert.deepEqual(await loadPlanPrefs(db), DEFAULT_PLAN);
   await savePlanPrefs(db, { focus: "grammar", size: "short" });
-  assert.deepEqual(await loadPlanPrefs(db), { focus: "grammar", langs: "both", first: "en", size: "short" });
+  assert.deepEqual(await loadPlanPrefs(db), { ...DEFAULT_PLAN, focus: "grammar", size: "short" });
 });
 
 test("evidence comes from existing tables: grammar sequence, reading/listening progress, languages stay separate", async () => {
@@ -47,7 +48,7 @@ test("mistakes and today's activity feed the plan; the plan is built from them",
   const { db } = (await userDb()) as any;
   for (let i = 0; i < 3; i++) await recordAttempt(db, { kind: "grammar", sourceId: "a", key: "k" + i, lang: "en", conceptId: "a", type: "fill", prompt: "q", outcome: { correct: false, graded: "auto", given: "x", expected: ["y"], category: "incorrect", explanationVi: "e", checklistVi: null } }, NOW);
   await db.runAsync("INSERT INTO study_session(id,language_code,activity,started_at_utc,duration_seconds) VALUES ('s1','en','reading',?,60)", [NOW.toISOString()]);
-  const { plan } = await todaysPlan(db, { settings: { ...DEFAULT_SETTINGS }, now: new Date(NOW.getTime() + 3600000), passages, concepts, prefs: { focus: "balanced", langs: "en", first: "en", size: "extended" } });
+  const { plan } = await todaysPlan(db, { settings: { ...DEFAULT_SETTINGS }, now: new Date(NOW.getTime() + 3600000), passages, concepts, prefs: { ...DEFAULT_PLAN, langs: "en", size: "extended" } });
   const m = plan.items.find((i) => i.kind === "mistakes");
   assert.ok(m, "three open mistakes produce a retry item");
   assert.match(m!.reason, /3 open mistakes/);

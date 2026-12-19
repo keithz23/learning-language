@@ -1,0 +1,285 @@
+{
+ "slug": "zh-greetings-introductions",
+ "language": "zh",
+ "unitKey": "zh.greetings-introductions",
+ "title": "Greetings and self-introduction",
+ "titleVi": "Chào hỏi và tự giới thiệu",
+ "order": 1,
+ "goal": {
+  "key": "zh.goal-everyday",
+  "title": "Everyday Traditional Chinese",
+  "titleVi": "Tiếng Trung phồn thể hằng ngày",
+  "summaryVi": "Giao tiếp cơ bản trong cuộc sống hằng ngày ở Đài Loan: chào hỏi, gia đình, ăn uống, đi lại."
+ },
+ "path": {
+  "key": "zh.path-foundation",
+  "title": "Traditional Chinese foundation path",
+  "titleVi": "Lộ trình nền tảng tiếng Trung phồn thể",
+  "summaryVi": "Các bài học nền tảng theo chủ đề, kết hợp từ vựng, ngữ pháp, đọc, nghe, chép chính tả, nói và viết."
+ },
+ "level": {
+  "key": "zh.level-foundation-1",
+  "title": "Foundation 1",
+  "titleVi": "Nền tảng 1",
+  "label": "Foundation 1",
+  "order": 1
+ },
+ "prerequisites": [],
+ "objectives": [
+  "Chào hỏi và chào tạm biệt bằng một vài câu đơn giản.",
+  "Tự giới thiệu tên và nghề nghiệp bằng câu có 是.",
+  "Dùng trật tự câu cơ bản: chủ ngữ + động từ + tân ngữ.",
+  "Đọc và nghe đoạn văn ngắn về ngày đầu đi học."
+ ],
+ "noteLocal": "Ở Đài Loan, 你好 dùng phổ biến khi chào; 您 là cách nói lịch sự hơn với người lớn tuổi hoặc trong tình huống trang trọng. Chữ 謝 trong 謝謝 và 老師 nên nghe mẫu âm thanh trong app để luyện thanh điệu; đừng đoán thanh điệu theo tiếng Việt. Đài Loan viết bằng chữ phồn thể.",
+ "lessons": [
+  {
+   "key": "words-and-grammar",
+   "title": "Words and grammar",
+   "titleVi": "Từ vựng và ngữ pháp",
+   "activities": [
+    {
+     "key": "core-words",
+     "kind": "vocab",
+     "titleVi": "Từ vựng chào hỏi",
+     "estMinutes": 6,
+     "words": [
+      {
+       "surface": "你好",
+       "headword": "你好",
+       "lexemeRef": "ec8717cd-148a-587c-bf56-26cab2dcf2a7"
+      },
+      {
+       "surface": "謝謝",
+       "headword": "謝謝",
+       "lexemeRef": "bad075de-84ae-58d2-b5d5-b0ac112457db"
+      },
+      {
+       "surface": "再見",
+       "headword": "再見",
+       "lexemeRef": "c37be2aa-6b97-50a6-aef5-e549c7f1a8a3"
+      },
+      {
+       "surface": "老師",
+       "headword": "老師",
+       "lexemeRef": "dec8d871-968b-5a45-b126-4a80d0c5bab5"
+      },
+      {
+       "surface": "同學",
+       "headword": "同學",
+       "lexemeRef": "294b4218-0310-5dd8-b1fc-2a2e78cd86c7"
+      },
+      {
+       "surface": "朋友",
+       "headword": "朋友",
+       "lexemeRef": "90ea483d-d9ab-5c7e-a387-68fd2f1e4172"
+      },
+      {
+       "surface": "名字",
+       "headword": "名字",
+       "lexemeRef": "40ad4419-de25-566e-b1f7-fd8058ab7876"
+      },
+      {
+       "surface": "學生",
+       "headword": "學生",
+       "lexemeRef": "0d4529e5-9bb3-5d40-a1e3-eb922f54e6d8"
+      },
+      {
+       "surface": "我",
+       "headword": "我",
+       "lexemeRef": "13e57391-0b17-5b35-833e-bcb571e99d5b"
+      },
+      {
+       "surface": "你",
+       "headword": "你",
+       "lexemeRef": "f91d6bee-1b24-5283-ac58-48ae6881c380"
+      },
+      {
+       "surface": "他",
+       "headword": "他",
+       "lexemeRef": "35e4a836-3dbf-5f38-92b9-4b9fc4ff4aff"
+      },
+      {
+       "surface": "叫",
+       "headword": "叫",
+       "lexemeRef": "2f6dc9b5-ca2c-5d09-8984-f2971f779e6d"
+      }
+     ]
+    },
+    {
+     "key": "g-order",
+     "kind": "grammar",
+     "titleVi": "Trật tự câu cơ bản",
+     "estMinutes": 8,
+     "concept": "zh.basic-sentence-order"
+    },
+    {
+     "key": "g-shi",
+     "kind": "grammar",
+     "titleVi": "Câu với 是",
+     "estMinutes": 8,
+     "concept": "zh.shi-copula"
+    }
+   ]
+  },
+  {
+   "key": "read-listen-speak-write",
+   "title": "Reading, listening, speaking and writing",
+   "titleVi": "Đọc, nghe, nói và viết",
+   "activities": [
+    {
+     "key": "read1",
+     "kind": "reading",
+     "titleVi": "Đọc: Ngày đầu tiên đi học",
+     "estMinutes": 6,
+     "passage": "zh-first-class"
+    },
+    {
+     "key": "listen1",
+     "kind": "listening",
+     "titleVi": "Nghe: Ngày đầu tiên đi học",
+     "estMinutes": 5,
+     "passage": "zh-first-class"
+    },
+    {
+     "key": "dict1",
+     "kind": "dictation",
+     "titleVi": "Chép chính tả: Ngày đầu tiên đi học",
+     "estMinutes": 8,
+     "passage": "zh-first-class"
+    },
+    {
+     "key": "say1",
+     "kind": "speaking",
+     "titleVi": "Nói: tự giới thiệu",
+     "estMinutes": 5,
+     "prompt": "你好！我叫……。我是學生。",
+     "promptVi": "Chào và tự giới thiệu tên, nghề nghiệp của bạn bằng 3 câu.",
+     "checklistVi": [
+      "Tôi đã chào bằng 你好.",
+      "Tôi đã nói tên mình với 我叫.",
+      "Tôi đã dùng 我是 để nói nghề nghiệp.",
+      "Tôi đã đọc to ít nhất 2 lần."
+     ],
+     "modelExamples": [
+      "你好！我叫小美。",
+      "我是學生。",
+      "你是老師嗎？"
+     ]
+    },
+    {
+     "key": "write1",
+     "kind": "writing",
+     "titleVi": "Viết: giới thiệu bản thân",
+     "estMinutes": 6,
+     "prompt": "請寫三句話介紹自己。",
+     "promptVi": "Viết 3 câu giới thiệu bản thân bằng chữ phồn thể.",
+     "checklistVi": [
+      "Câu nào cũng có chủ ngữ.",
+      "Tôi đã dùng 是 ít nhất một lần.",
+      "Tôi viết bằng chữ phồn thể.",
+      "Tôi đã đối chiếu từng chữ với từ điển."
+     ],
+     "modelExamples": [
+      "我叫大明。",
+      "我是學生。",
+      "你好，老師！"
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": {
+  "passPct": 70,
+  "criteriaVi": [
+   "Chọn đúng trật tự câu cơ bản.",
+   "Dùng 是 đúng chỗ.",
+   "Tự đánh giá khả năng nói và viết lời giới thiệu."
+  ],
+  "items": [
+   {
+    "concept": "zh.basic-sentence-order",
+    "exercise": "order-mcq"
+   },
+   {
+    "concept": "zh.basic-sentence-order",
+    "exercise": "hen-fill"
+   },
+   {
+    "concept": "zh.shi-copula",
+    "exercise": "shi-mcq"
+   },
+   {
+    "concept": "zh.shi-copula",
+    "exercise": "shi-fill"
+   },
+   {
+    "concept": "zh.shi-copula",
+    "exercise": "order-shi"
+   },
+   {
+    "selfCheck": "Tôi có thể tự giới thiệu bằng 3 câu và đọc to rõ ràng."
+   }
+  ]
+ },
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-20",
+  "note": "Original unit plan assembled from existing project drafts plus new prompts; a person must check objectives, sequencing, Vietnamese text, prompts and assessment before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "objectives": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "sequence": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "activities": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "assessment": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "local": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

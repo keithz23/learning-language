@@ -9,7 +9,7 @@ import { summarize } from "./mistakes.ts";
 import { stateMap } from "./readingState.ts";
 import { listeningMap } from "./listening.ts";
 import { statusOf, type ReadState } from "./library.ts";
-import { buildPlan, parsePlanPrefs, planPrefKeys, type LangEvidence, type Plan, type PlanPrefs } from "./plan.ts";
+import { buildPlan, parsePlanPrefs, prefRows, type CurEvidence, type LangEvidence, type Plan, type PlanPrefs } from "./plan.ts";
 
 type Lang = "en" | "zh";
 export type PassageRef = { id: string; title: string; lang: Lang; packId?: string };
@@ -19,14 +19,14 @@ export async function loadPlanPrefs(db: SQLiteDatabase): Promise<PlanPrefs> {
   return parsePlanPrefs(Object.fromEntries(rows.map((r) => [r.key, r.value])));
 }
 export async function savePlanPrefs(db: SQLiteDatabase, patch: Partial<PlanPrefs>): Promise<void> {
-  for (const [k, v] of Object.entries(patch)) {
-    const key = planPrefKeys[k as keyof typeof planPrefKeys];
-    if (key && v !== undefined) await db.runAsync("INSERT INTO setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [key, v]);
+  for (const [key, value] of prefRows(patch)) {
+    if (value === null) await db.runAsync("DELETE FROM setting WHERE key = ?", [key]);
+    else await db.runAsync("INSERT INTO setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [key, value]);
   }
 }
 
 /** Evidence for one language. `passages` and `concepts` come from the installed packs (the caller loads them once). */
-export async function languageEvidence(user: SQLiteDatabase, lang: Lang, o: { settings: Settings; now: Date; passages: PassageRef[]; concepts: ConceptSummary[] }): Promise<LangEvidence> {
+export async function languageEvidence(user: SQLiteDatabase, lang: Lang, o: { settings: Settings; now: Date; passages: PassageRef[]; concepts: ConceptSummary[]; curriculum?: (lang: Lang) => Promise<CurEvidence | null> }): Promise<LangEvidence> {
   const { settings, now } = o;
   const dayStart = startOfLocalDay(now), prefs = prefsFor(settings, lang);
   const [counts, today, sessions, mastery, due, mist, read, listen] = await Promise.all([
@@ -58,12 +58,13 @@ export async function languageEvidence(user: SQLiteDatabase, lang: Lang, o: { se
     reading: readNext ? { id: readNext.id, title: readNext.title, pack: readNext.packId, continuing: !!inProgress(read) && inProgress(read)!.id === readNext.id } : null,
     listening: listenNext ? { id: listenNext.id, title: listenNext.title, pack: listenNext.packId, continuing: !!inProgress(listen) && inProgress(listen)!.id === listenNext.id } : null,
     dictationReady: heard ? { id: heard.id, title: heard.title, pack: heard.packId } : null,
+    curriculum: o.curriculum ? await o.curriculum(lang).catch(() => null) : null,
     done: { vocab: today, grammar: act("grammar"), reading: act("reading"), listening: act("listening"), dictation: act("dictation"), mistakes: act("mistakes"), newWords: act("lesson") },
   };
 }
-export async function todaysPlan(user: SQLiteDatabase, o: { settings: Settings; now: Date; passages: PassageRef[]; concepts: ConceptSummary[]; prefs?: PlanPrefs }): Promise<{ plan: Plan; prefs: PlanPrefs }> {
+export async function todaysPlan(user: SQLiteDatabase, o: { settings: Settings; now: Date; passages: PassageRef[]; concepts: ConceptSummary[]; prefs?: PlanPrefs; curriculum?: (lang: Lang) => Promise<CurEvidence | null> }): Promise<{ plan: Plan; prefs: PlanPrefs }> {
   const prefs = o.prefs ?? (await loadPlanPrefs(user));
-  const langs: Lang[] = prefs.langs === "both" ? ["en", "zh"] : [prefs.langs];
+  const langs = ((prefs.langs === "both" ? ["en", "zh"] : [prefs.langs]) as Lang[]).filter((l) => !prefs.paused[l]);
   const evidence = await Promise.all(langs.map((l) => languageEvidence(user, l, o)));
   return { plan: buildPlan(prefs, evidence, o.now), prefs };
 }

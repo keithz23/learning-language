@@ -17,10 +17,12 @@ test("English normalisation: case, punctuation, spacing, curly quotes and the do
   assert.equal(normalize("She does not like tea.", "en"), normalize("She doesn't like tea", "en"));
   assert.equal(normalize("I'll go", "en"), normalize("I will go", "en"));
   assert.equal(normalize("They're here", "en"), normalize("They are here", "en"));
-  assert.equal(normalize("It's late", "en"), normalize("It is late", "en"));
   assert.equal(normalize("I can't", "en"), normalize("I cannot", "en"));
   assert.equal(normalize("I won't", "en"), normalize("I will not", "en"));
-  // not guessed: 's as possessive or "has", 'd as "had"
+  // AMBIGUOUS, so not expanded (Phase 11): 's = is/has/possessive, 'd = would/had. Authors list such answers exactly.
+  assert.notEqual(normalize("It's late", "en"), normalize("It is late", "en"));
+  assert.notEqual(normalize("I'd go", "en"), normalize("I would go", "en"));
+  assert.equal(normalize("It's late", "en"), normalize("It’s late.", "en"), "curly apostrophes and punctuation still match");
   assert.notEqual(normalize("John's book", "en"), normalize("John is book", "en"));
   assert.notEqual(normalize("She's gone", "en"), normalize("She has gone", "en"));
   assert.notEqual(normalize("I'd gone", "en"), normalize("I had gone", "en"));

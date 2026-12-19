@@ -1,0 +1,312 @@
+{
+ "slug": "zh-food-ordering",
+ "language": "zh",
+ "unitKey": "zh.food-ordering",
+ "title": "Food and ordering",
+ "titleVi": "Đồ ăn và gọi món",
+ "order": 4,
+ "goal": {
+  "key": "zh.goal-everyday",
+  "title": "Everyday Traditional Chinese",
+  "titleVi": "Tiếng Trung phồn thể hằng ngày",
+  "summaryVi": "Giao tiếp cơ bản trong cuộc sống hằng ngày ở Đài Loan: chào hỏi, gia đình, ăn uống, đi lại."
+ },
+ "path": {
+  "key": "zh.path-foundation",
+  "title": "Traditional Chinese foundation path",
+  "titleVi": "Lộ trình nền tảng tiếng Trung phồn thể",
+  "summaryVi": "Các bài học nền tảng theo chủ đề, kết hợp từ vựng, ngữ pháp, đọc, nghe, chép chính tả, nói và viết."
+ },
+ "level": {
+  "key": "zh.level-foundation-2",
+  "title": "Foundation 2",
+  "titleVi": "Nền tảng 2",
+  "label": "Foundation 2",
+  "order": 2
+ },
+ "prerequisites": [
+  "zh.family-personal-info"
+ ],
+ "objectives": [
+  "Gọi món ở quán ăn sáng bằng câu lịch sự đơn giản.",
+  "Hỏi bằng từ để hỏi như 什麼, 多少, 哪.",
+  "Dùng lượng từ khi gọi món.",
+  "Đọc, nghe và chép lại các đoạn văn về đồ ăn."
+ ],
+ "noteLocal": "Ở Đài Loan, 早餐店 và 夜市 là nơi ăn uống rất phổ biến. 元 là cách nói tiền (五十元). Khi gọi món thường nói 我要……; có thể thêm 謝謝 để lịch sự. Nghe mẫu âm thanh để luyện thanh điệu; đừng đoán theo tiếng Việt.",
+ "lessons": [
+  {
+   "key": "words-and-grammar",
+   "title": "Words and grammar",
+   "titleVi": "Từ vựng và ngữ pháp",
+   "activities": [
+    {
+     "key": "core-words",
+     "kind": "vocab",
+     "titleVi": "Từ vựng ăn uống",
+     "estMinutes": 6,
+     "words": [
+      {
+       "surface": "早餐",
+       "headword": "早餐",
+       "lexemeRef": "b59319a0-1aa8-5301-902c-8bea30410b2f"
+      },
+      {
+       "surface": "豆漿",
+       "headword": "豆漿",
+       "lexemeRef": "ad74cfe2-54a5-50a9-9dad-e803809ee3a6"
+      },
+      {
+       "surface": "蛋餅",
+       "headword": "蛋餅",
+       "lexemeRef": "994f7ba7-2f7b-5bbc-97d0-e841b23e9ed1"
+      },
+      {
+       "surface": "小籠包",
+       "headword": "小籠包",
+       "lexemeRef": "0b2b09e2-37ea-5db5-a4d4-8bd14ddeb86c"
+      },
+      {
+       "surface": "奶茶",
+       "headword": "奶茶",
+       "lexemeRef": "36cae8d0-9a4d-512f-8b1a-24ddb7a12fd6"
+      },
+      {
+       "surface": "飯",
+       "headword": "飯",
+       "lexemeRef": "099a047f-1936-565c-beda-9b454b5d3bec"
+      },
+      {
+       "surface": "麵",
+       "headword": "麵",
+       "lexemeRef": "e6ec7c71-774f-5580-9a82-954e3a6e3ed0"
+      },
+      {
+       "surface": "水",
+       "headword": "水",
+       "hint": "water",
+       "lexemeRef": "e2c2cd9d-b010-5eba-9e4b-6c44bb9e00ca"
+      },
+      {
+       "surface": "好吃",
+       "headword": "好吃",
+       "hint": "delicious",
+       "lexemeRef": "c2ad08dc-dd7d-57b6-977c-92c4981138b0"
+      },
+      {
+       "surface": "便宜",
+       "headword": "便宜",
+       "hint": "cheap",
+       "lexemeRef": "e8d5fd51-66c5-55ae-aa47-2984c5891d6b"
+      },
+      {
+       "surface": "多少",
+       "headword": "多少",
+       "hint": "how much",
+       "lexemeRef": "f2b02e30-03f7-5750-ab88-b6a0be2a4323"
+      },
+      {
+       "surface": "元",
+       "headword": "元",
+       "hint": "currency unit",
+       "lexemeRef": "67e7e72e-05a1-5e31-b576-67b0fe181fb6"
+      },
+      {
+       "surface": "要",
+       "headword": "要",
+       "hint": "need to",
+       "lexemeRef": "39be7edc-9c9b-54d9-95c7-4fb2ba0e3a5f"
+      },
+      {
+       "surface": "吃",
+       "headword": "吃",
+       "lexemeRef": "671c1af2-24ea-59a6-a85b-22bd539cf33e"
+      }
+     ]
+    },
+    {
+     "key": "g-qw",
+     "kind": "grammar",
+     "titleVi": "Từ để hỏi",
+     "estMinutes": 8,
+     "concept": "zh.question-words"
+    },
+    {
+     "key": "g-mw",
+     "kind": "grammar",
+     "titleVi": "Lượng từ khi gọi món",
+     "estMinutes": 8,
+     "concept": "zh.measure-words"
+    }
+   ]
+  },
+  {
+   "key": "read-listen-speak-write",
+   "title": "Reading, listening, speaking and writing",
+   "titleVi": "Đọc, nghe, nói và viết",
+   "activities": [
+    {
+     "key": "read1",
+     "kind": "reading",
+     "titleVi": "Đọc: Ở quán ăn sáng",
+     "estMinutes": 6,
+     "passage": "zh-breakfast-shop"
+    },
+    {
+     "key": "listen1",
+     "kind": "listening",
+     "titleVi": "Nghe: Ở quán ăn sáng",
+     "estMinutes": 5,
+     "passage": "zh-breakfast-shop"
+    },
+    {
+     "key": "dict1",
+     "kind": "dictation",
+     "titleVi": "Chép chính tả: Ở quán ăn sáng",
+     "estMinutes": 8,
+     "passage": "zh-breakfast-shop"
+    },
+    {
+     "key": "read2",
+     "kind": "reading",
+     "titleVi": "Đọc: Dạo chợ đêm",
+     "estMinutes": 6,
+     "passage": "zh-night-market"
+    },
+    {
+     "key": "say1",
+     "kind": "speaking",
+     "titleVi": "Nói: gọi món",
+     "estMinutes": 5,
+     "prompt": "我要一個蛋餅和一杯豆漿。",
+     "promptVi": "Đóng vai khách gọi 2 món và hỏi giá.",
+     "checklistVi": [
+      "Tôi đã dùng 我要.",
+      "Tôi đã dùng lượng từ đúng.",
+      "Tôi đã hỏi giá bằng 多少錢."
+     ],
+     "modelExamples": [
+      "我要一個蛋餅。",
+      "豆漿多少錢？",
+      "請給我一杯奶茶。"
+     ]
+    },
+    {
+     "key": "write1",
+     "kind": "writing",
+     "titleVi": "Viết: món bạn thích",
+     "estMinutes": 6,
+     "prompt": "請寫三句話說明你喜歡吃什麼。",
+     "promptVi": "Viết 3 câu về món ăn bạn thích, có lượng từ.",
+     "checklistVi": [
+      "Có ít nhất một lượng từ.",
+      "Có một câu hỏi với từ để hỏi.",
+      "Tôi viết bằng chữ phồn thể."
+     ],
+     "modelExamples": [
+      "我喜歡吃麵。",
+      "你要喝什麼？",
+      "我要兩個小籠包。"
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": {
+  "passPct": 70,
+  "criteriaVi": [
+   "Chọn đúng từ để hỏi.",
+   "Chọn đúng lượng từ.",
+   "Tự đánh giá khả năng gọi món và viết câu."
+  ],
+  "items": [
+   {
+    "concept": "zh.question-words",
+    "exercise": "qw-mcq"
+   },
+   {
+    "concept": "zh.question-words",
+    "exercise": "qw-fill"
+   },
+   {
+    "concept": "zh.question-words",
+    "exercise": "order-qw"
+   },
+   {
+    "concept": "zh.measure-words",
+    "exercise": "mw-mcq"
+   },
+   {
+    "concept": "zh.measure-words",
+    "exercise": "mw-fill"
+   },
+   {
+    "concept": "zh.measure-words",
+    "exercise": "order-mw"
+   },
+   {
+    "selfCheck": "Tôi có thể gọi một bữa sáng đơn giản và hỏi giá bằng tiếng Trung."
+   }
+  ]
+ },
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-20",
+  "note": "Original unit plan assembled from existing project drafts plus new prompts; a person must check objectives, sequencing, Vietnamese text, prompts and assessment before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "objectives": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "sequence": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "activities": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "assessment": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "local": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

@@ -27,6 +27,12 @@ export default function Study() {
   return (
     <ScrollView style={s.screen} contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={s.card}>
+        <Text style={s.h2}>Learning path</Text>
+        <Text style={[s.muted, { marginTop: 4 }]}>Follow small units that combine words, grammar, reading, listening, dictation, speaking and writing.</Text>
+        <Button label="Open my learning path" onPress={() => router.push("/path" as any)} />
+        <Button kind="plain" label="Content packs" onPress={() => router.push("/packs" as any)} />
+      </View>
+      <View style={s.card}>
         <Text style={s.h2}>Grammar</Text>
         <Text style={[s.muted, { marginTop: 4 }]}>Short lessons with Vietnamese explanations, practice, and spaced review. Works offline.</Text>
         <Button label="Open grammar lessons" onPress={() => router.push("/grammar" as any)} />

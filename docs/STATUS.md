@@ -1,6 +1,33 @@
 # Status
 
-**Phase 10 (grammar, exercises, structured learning) implemented 2026-12-19/20 on top of the local Phase 9 checkpoint `bde8753`; UNCOMMITTED, awaiting your approval. Nothing pushed. Latest APK: `dist/learning-language-p10-debugsigned.apk`; labelled preview content: `dist/phase10-grammar-preview/` (+ the existing reading/audio previews). Phase 11 is not started.**
+**Phase 10 (grammar, exercises, structured learning) implemented 2026-12-19/20 on top of the local Phase 9 checkpoint `bde8753`; committed locally as `ec822c0`, not pushed. Nothing pushed. Latest APK: `dist/learning-language-p10-debugsigned.apk`; labelled preview content: `dist/phase10-grammar-preview/` (+ the existing reading/audio previews). Phase 11 is not started.**
+
+**Phase 11 (structured curriculum, learning paths, pack management) implemented 2026-12-19/21 on top of the local Phase 10 checkpoint `ec822c0`; UNCOMMITTED, awaiting your approval. Nothing pushed.** Latest APK: `dist/learning-language-p11-debugsigned.apk`. Details: `docs/CURRICULUM.md`.
+
+## Phase 11 - Curriculum, Learning Paths, Content Packs (slices A-H)
+| Slice | Result |
+|---|---|
+| A schema, builder, validator | DONE: `curriculum.sqlite` pack kind (schema v1), `etl/units.py`, `etl units validate/resolve/coverage/build/check-pack`; cross-checks against the grammar, reading and dictionary packs; production build refuses anything not fully approved |
+| B path and unit navigation | DONE: Study > Learning path, unit screen, continue card, prerequisites, weak concepts, skip-unit confirm, guided speaking/writing tasks |
+| C goals and Path Engine v1 | DONE: minutes, priorities (no fixed 60/40), pause, target date, path on/off; Daily Plan v3 with unit activities |
+| D unit activities and assessments | DONE: reuse vocab lesson, grammar lesson, reading, listening, dictation and the exercise engine; unit check; completed is not passed is not mastery |
+| E pack management and install safety | DONE: one copy-only installer with recovery for all five kinds; Content packs screen; replace, remove older versions, safe remove |
+| F initial content | DONE as drafts: 5 units en + 5 units zh-TW; **0 approved** |
+| G review and quality | DONE: `/curriculum` page and `/api/cu/*` in the review server, seven hash-bound facets, reference-integrity view |
+| H tests, APK, emulator | DONE except physical device and TalkBack (NOT RUN) |
+| Phase 10 follow-ups | grammar reset with confirm, two-column matching, direct retry of a reading question, ambiguous contractions no longer equated ('s, 'd), exercise types and zh lesson checked on the emulator |
+| Phase 12 groundwork | `learnerContext.ts` v2 |
+
+### Evidence
+- `npm test` 260 pass; `tsc --noEmit` clean; Python suite 547 OK (17 curriculum tests incl. review routes); `units validate` 10 units, 0 problems; reading preview manifest sha unchanged (`c835fb37...`).
+- Preview packs: `dist/phase11-curriculum-preview` (10 units, 84 activities, 126 words), `dist/phase11-grammar-preview` (rebuilt: contracted answer variants; 30 concepts, 256 exercises). Both fixture, never bundled.
+- APK `dist/learning-language-p11-debugsigned.apk`, 184,433,354 bytes, SHA-256 `9b65b0cc09761f40e077780512ca7773d9e341d7819ffe013d10621238e5483f`, debug-signed (v2), permissions RECORD_AUDIO only, no INTERNET, no curriculum/grammar/reading packs inside.
+- Emulator: see `docs/reviews/device-verification-checklist.md` rows 63-73.
+- NOT RUN: physical device, TalkBack, extended session, airplane mode, interrupted install on device, re-take of a unit check, the rewrite exercise type on device.
+
+### Release readiness
+- **Engineering:** ready for review (uncommitted).
+- **Content:** NOT ready. 10 of 10 units and 30 of 30 grammar lessons are pending; a Vietnamese reader and a Taiwan Mandarin reader are needed (questions in `docs/CONTENT_REVIEW.md`).
 
 ## Phase 10 - Grammar, Exercises & Structured Learning (2026-12-19/20, slices A-H)
 Details: `docs/GRAMMAR.md`, `docs/EXERCISES.md`, `docs/PLAN_AND_MISTAKES.md`; decisions in DECISIONS; follow-ups in BACKLOG; device steps 51-62 in `docs/reviews/device-verification-checklist.md`.

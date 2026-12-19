@@ -1,0 +1,311 @@
+{
+ "slug": "en-food-and-shopping",
+ "language": "en",
+ "unitKey": "en.food-and-shopping",
+ "title": "Food and shopping",
+ "titleVi": "Đồ ăn và mua sắm",
+ "order": 4,
+ "goal": {
+  "key": "en.goal-everyday",
+  "title": "Everyday English",
+  "titleVi": "Tiếng Anh hằng ngày",
+  "summaryVi": "Giao tiếp cơ bản trong những tình huống quen thuộc hằng ngày."
+ },
+ "path": {
+  "key": "en.path-foundation",
+  "title": "English foundation path",
+  "titleVi": "Lộ trình tiếng Anh nền tảng",
+  "summaryVi": "Các bài học ngắn theo chủ đề, từ giới thiệu bản thân đến lịch hẹn và kế hoạch."
+ },
+ "level": {
+  "key": "en.level-foundation-2",
+  "title": "Foundation 2",
+  "titleVi": "Nền tảng 2",
+  "label": "Foundation 2",
+  "order": 2
+ },
+ "prerequisites": [
+  "en.work-and-study"
+ ],
+ "objectives": [
+  "So sánh giá cả và đồ vật bằng dạng so sánh hơn và so sánh nhất.",
+  "Dùng could và can để đưa ra yêu cầu lịch sự.",
+  "Gọi món và mua đồ với những câu đơn giản.",
+  "Đọc và nghe hai đoạn văn về chợ và bữa trưa."
+ ],
+ "noteLocal": null,
+ "lessons": [
+  {
+   "key": "words-and-grammar",
+   "title": "Words and grammar",
+   "titleVi": "Từ vựng và ngữ pháp",
+   "activities": [
+    {
+     "key": "core-words",
+     "kind": "vocab",
+     "titleVi": "Từ vựng chính",
+     "estMinutes": 6,
+     "words": [
+      {
+       "surface": "apple",
+       "headword": "apple",
+       "lexemeRef": "65195955-f237-5f86-a66d-03368c827e19"
+      },
+      {
+       "surface": "bread",
+       "headword": "bread",
+       "lexemeRef": "374ada3b-2aaa-5f3d-a058-82707b478e30"
+      },
+      {
+       "surface": "milk",
+       "headword": "milk",
+       "lexemeRef": "5be48f58-ab39-57e4-91e1-68825059c3b7"
+      },
+      {
+       "surface": "rice",
+       "headword": "rice",
+       "lexemeRef": "8f528ac9-6332-57ff-b8f5-5ac4775489ad"
+      },
+      {
+       "surface": "soup",
+       "headword": "soup",
+       "lexemeRef": "475941eb-31f7-5e0d-aefa-f1d57bef33fd"
+      },
+      {
+       "surface": "fish",
+       "headword": "fish",
+       "pos": "noun",
+       "lexemeRef": "346eefd4-e90d-5903-a807-b6a0b542c37e"
+      },
+      {
+       "surface": "cheap",
+       "headword": "cheap",
+       "lexemeRef": "ee9bdb04-2ec8-5175-a119-25b410ba5e3f"
+      },
+      {
+       "surface": "expensive",
+       "headword": "expensive",
+       "lexemeRef": "51ce1e32-c391-503e-9450-b92363891718"
+      },
+      {
+       "surface": "market",
+       "headword": "market",
+       "pos": "noun",
+       "lexemeRef": "795b4631-4672-5667-a01f-c874e392d904"
+      },
+      {
+       "surface": "restaurant",
+       "headword": "restaurant",
+       "lexemeRef": "eb51bc0f-756b-5b6b-b155-88533358a0b7"
+      },
+      {
+       "surface": "order",
+       "headword": "order",
+       "pos": "verb",
+       "lexemeRef": "0395fb0c-1bab-5f26-a734-63005acb411c"
+      },
+      {
+       "surface": "pay",
+       "headword": "pay",
+       "pos": "verb",
+       "lexemeRef": "dce85a56-a72e-5885-b5d1-7bde93c19b82"
+      },
+      {
+       "surface": "menu",
+       "headword": "menu",
+       "lexemeRef": "ebcfa95b-41e5-5ba9-912e-ffe90835bfb4"
+      }
+     ]
+    },
+    {
+     "key": "g1",
+     "kind": "grammar",
+     "titleVi": "So sánh hơn và so sánh nhất",
+     "estMinutes": 8,
+     "concept": "en.comparatives-superlatives"
+    },
+    {
+     "key": "g2",
+     "kind": "grammar",
+     "titleVi": "Could/can cho yêu cầu lịch sự",
+     "estMinutes": 7,
+     "concept": "en.modal-verbs"
+    },
+    {
+     "key": "read1",
+     "kind": "reading",
+     "titleVi": "Đọc: At the market",
+     "estMinutes": 6,
+     "passage": "en-at-the-market"
+    }
+   ]
+  },
+  {
+   "key": "practice",
+   "title": "Reading, listening and output",
+   "titleVi": "Đọc, nghe và luyện tập",
+   "activities": [
+    {
+     "key": "listen1",
+     "kind": "listening",
+     "titleVi": "Nghe: At the market",
+     "estMinutes": 5,
+     "passage": "en-at-the-market"
+    },
+    {
+     "key": "read2",
+     "kind": "reading",
+     "titleVi": "Đọc: Lunch time",
+     "estMinutes": 6,
+     "passage": "en-lunch-time"
+    },
+    {
+     "key": "dict1",
+     "kind": "dictation",
+     "titleVi": "Chép chính tả: Lunch time",
+     "estMinutes": 6,
+     "passage": "en-lunch-time"
+    },
+    {
+     "key": "say1",
+     "kind": "speaking",
+     "titleVi": "Nói: gọi món ở quán",
+     "estMinutes": 5,
+     "prompt": "Role-play: order a meal in a restaurant and ask the price politely.",
+     "promptVi": "Đóng vai: gọi một bữa ăn ở quán và hỏi giá một cách lịch sự.",
+     "checklistVi": [
+      "Tôi dùng Could I have... hoặc Can I have....",
+      "Tôi nói please và thank you.",
+      "Tôi hỏi được giá.",
+      "Tôi nói rõ tên món ăn."
+     ],
+     "modelExamples": [
+      "Could I have rice and fish, please?",
+      "How much is the soup?",
+      "Thank you."
+     ]
+    },
+    {
+     "key": "write1",
+     "kind": "writing",
+     "titleVi": "Viết: so sánh hai món đồ",
+     "estMinutes": 8,
+     "prompt": "Write four sentences comparing two foods or two shops.",
+     "promptVi": "Viết 4 câu so sánh hai món ăn hoặc hai cửa hàng.",
+     "checklistVi": [
+      "Tôi dùng -er hoặc more đúng với từ ngắn/dài.",
+      "Tôi dùng than sau dạng so sánh hơn.",
+      "Tôi có ít nhất một câu với the cheapest/the best.",
+      "Tôi đã đọc lại để sửa lỗi."
+     ],
+     "modelExamples": [
+      "Apples are cheaper than bread here.",
+      "This soup is better than that soup.",
+      "The market is the cheapest place."
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": {
+  "passPct": 70,
+  "criteriaVi": [
+   "Tôi so sánh được hai thứ với -er/more ... than.",
+   "Tôi dùng được the -est/the most để nói nhất.",
+   "Tôi có thể gọi món hoặc yêu cầu lịch sự với Could I/Can I.",
+   "Tôi hiểu các đoạn văn về chợ và bữa trưa."
+  ],
+  "items": [
+   {
+    "concept": "en.comparatives-superlatives",
+    "exercise": "mcq-1"
+   },
+   {
+    "concept": "en.comparatives-superlatives",
+    "exercise": "fill-1"
+   },
+   {
+    "concept": "en.comparatives-superlatives",
+    "exercise": "mcq-2"
+   },
+   {
+    "concept": "en.modal-verbs",
+    "exercise": "fill-2"
+   },
+   {
+    "concept": "en.modal-verbs",
+    "exercise": "error-id-1"
+   },
+   {
+    "concept": "en.modal-verbs",
+    "exercise": "order-1"
+   },
+   {
+    "selfCheck": "Tôi có thể gọi món và hỏi giá bằng tiếng Anh một cách lịch sự."
+   },
+   {
+    "selfCheck": "Tôi có thể nói 3 câu so sánh về đồ ăn."
+   }
+  ]
+ },
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-20",
+  "note": "Original unit plan assembled from existing project drafts plus new prompts; a person must check objectives, sequencing, Vietnamese text, prompts and assessment before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "objectives": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "sequence": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "activities": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "assessment": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "local": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

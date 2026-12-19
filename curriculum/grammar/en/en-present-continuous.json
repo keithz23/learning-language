@@ -188,7 +188,8 @@
    "prompt": "Correct the sentence.",
    "sentence": "She reading a book now.",
    "answers": [
-    "She is reading a book now."
+    "She is reading a book now.",
+    "She's reading a book now."
    ],
    "explanationVi": "Thêm is trước reading."
   },
@@ -245,7 +246,8 @@
    "prompt": "Say it is happening now. Use the present continuous.",
    "source": "He plays football.",
    "answers": [
-    "He is playing football."
+    "He is playing football.",
+    "He's playing football."
    ],
    "explanationVi": "Dạng tiếp diễn: is + playing."
   }

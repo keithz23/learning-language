@@ -201,3 +201,13 @@
 - **No runtime LLM in Phase 10.** `learnerContext.ts` is a local, versioned snapshot for a future opt-in feature.
 - **Grammar pack install copies (not moves) the database and verifies it before writing the manifest.** A move left only the manifest on the emulator; install also clears a version folder that has a manifest but no database.
 - **Audio policy (refined):** production audio need not be human-recorded, but is allowed only with verified distribution rights, recorded provenance, reviewed quality and pronunciation, and approved content. macOS-generated preview audio stays preview-only. Existing gates are unchanged.
+
+## 2026-12-21 Phase 11: curriculum, learning path, pack management (owner: language-learning-engine; schema: language-sqlite-packs)
+- **New pack kind `curriculum`** (`curriculum.sqlite` + manifest, schema v1). Structure only; content is referenced by stable id from the dictionary, grammar and reading packs. Module is `etl/units.py` (the existing `etl/curriculum.py` stays the Phase 6.2 starter-list tool). Production = every unit has all 7 facets approved and every grammar concept it uses is approved; preview = fixture, never bundled.
+- **Progress is derived** from existing history plus explicit marks; the user DB only gains `curriculum_activity_state` and `curriculum_assessment_attempt` (migration 010). Completed, passed and mastered are three separate things.
+- **Plan engine v3:** weights replace the fixed 60/40 (default 5/5, `first` only breaks ties); minutes 5-120; pause per language; optional target date shown as arithmetic only; unit activities first when the path is on.
+- **One installer for all pack kinds, copy-only, manifest last, rollback and recovery.** `File.move` is no longer used. The root cause of the earlier move failure was not determined; this is a workaround, not a diagnosis.
+- **Contractions:** `'s` and `'d` are ambiguous (is/has/possessive, would/had) and are no longer expanded; authors list contracted answers explicitly. Unambiguous ones (n't, 'll, 're, 'm, 've, can't, won't) are still normalised.
+- **Speaking and writing are self-assessed tasks:** no recording, no grading, no scoring.
+- **Reading mistake retry** opens only the missed question (`quiz/[id]?only=<ord>`); a one-question retry never replaces the passage's quiz result.
+- Learner context v2 is local counts and ids only; no AI, no cloud.

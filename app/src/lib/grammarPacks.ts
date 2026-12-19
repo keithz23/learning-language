@@ -5,7 +5,7 @@ import * as SQLite from "expo-sqlite";
 import { dedupeConcepts, GrammarManifest, GrammarPackError, parseGrammarManifest, safeList, type Concept, type ConceptSummary } from "./grammarPack.ts";
 import { parseExercise, type Exercise, type ExerciseRow } from "./exerciseEngine.ts";
 import { guardInstall } from "./packSweep.ts";
-import { sweepInterrupted } from "./packFs.ts";
+import { installPackFiles, PackInstallError, removePackFolder, sweepInterrupted } from "./packFs.ts";
 import { sha256File } from "./readingPacks";
 
 export const grammarDir = () => new Directory(Paths.document, "grammar-packs");
@@ -110,7 +110,7 @@ export async function conceptsForLexeme(lexemeRef: string): Promise<Array<{ id: 
   return all.filter((c) => hits.includes(c.id)).map((c) => ({ id: c.id, title: c.title, lang: c.lang }));
 }
 
-async function installInner(picked: File[]): Promise<GrammarManifest> {
+async function installInner(picked: File[], replace = false): Promise<GrammarManifest> {
   const mf = picked.find((f) => f.name === "manifest.json"), dbf = picked.find((f) => f.name === "grammar.sqlite");
   if (!mf || !dbf) throw new GrammarPackError("Select both manifest.json and grammar.sqlite.");
   const mtext = await mf.text();
@@ -118,40 +118,21 @@ async function installInner(picked: File[]): Promise<GrammarManifest> {
   if ((dbf.size ?? -1) !== m.artifact.bytes) throw new GrammarPackError("grammar.sqlite size does not match the manifest.");
   const root = grammarDir();
   root.create({ intermediates: true, idempotent: true });
-  const finalDir = new Directory(root, m.packId, m.packVersion);
-  // A leftover with no manifest, or a manifest without its database (never a usable pack), is cleared so the install can be retried.
-  if (finalDir.exists && !(new File(finalDir, "manifest.json").exists && new File(finalDir, "grammar.sqlite").exists)) finalDir.delete();
-  if (finalDir.exists) throw new GrammarPackError("This grammar pack version is already installed.");
-  const tmp = new Directory(root, `.tmp-${Date.now()}`);
   try {
-    tmp.create({ intermediates: true, idempotent: true });
-    const tdb = new File(tmp, "grammar.sqlite");
-    await dbf.copy(tdb);
-    if (tdb.size !== m.artifact.bytes || (await sha256File(tdb)) !== m.artifact.sha256) throw new GrammarPackError("Hash check failed: the file is damaged or was changed.");
-    const probe = await openRo(tmp);
-    try {
-      if ((await probe.getFirstAsync<{ integrity_check: string }>("PRAGMA integrity_check"))?.integrity_check !== "ok") throw new GrammarPackError("integrity check failed");
-      const meta = Object.fromEntries((await probe.getAllAsync<{ key: string; value: string }>("SELECT key, value FROM gr_meta")).map((r) => [r.key, r.value]));
-      if (meta.pack_id !== m.packId || meta.pack_version !== m.packVersion || meta.fixture !== String(m.fixture)) throw new GrammarPackError("gr_meta does not match the manifest");
-      // Defence in depth: the builder refuses these in a production pack, but a pack is untrusted input.
-      if (!m.fixture && (await probe.getFirstAsync("SELECT 1 AS x FROM concept WHERE review_status <> 'approved' LIMIT 1"))) throw new GrammarPackError("A production grammar pack may hold only reviewed concepts.");
-      if (await probe.getFirstAsync("SELECT 1 AS x FROM concept WHERE level_scale <> 'grammar-curated' LIMIT 1")) throw new GrammarPackError("Unknown level scale.");
-    } finally { await probe.closeAsync(); }
-    new Directory(root, m.packId).create({ intermediates: true, idempotent: true });
-    finalDir.create({ intermediates: true, idempotent: true });
-    // Copied, not moved (a moved file went missing on a device before), then verified before the manifest is written: no manifest, no pack.
-    const dest = new File(finalDir, "grammar.sqlite");
-    await tdb.copy(dest);
-    if (!dest.exists || dest.size !== m.artifact.bytes) throw new GrammarPackError("The database could not be stored on this device.");
-    new File(finalDir, "manifest.json").write(mtext);
-    return m;
-  } catch (e) {
-    if (finalDir.exists && !new File(finalDir, "manifest.json").exists) finalDir.delete();
-    throw e;
-  } finally { if (tmp.exists) tmp.delete(); }
+    await installPackFiles({ root, packId: m.packId, packVersion: m.packVersion, manifestText: mtext, replace, files: [{ name: "grammar.sqlite", picked: dbf, bytes: m.artifact.bytes, sha256: m.artifact.sha256 }],
+      verify: async (dir) => {
+        const probe = await openRo(dir);
+        try {
+          if ((await probe.getFirstAsync<{ integrity_check: string }>("PRAGMA integrity_check"))?.integrity_check !== "ok") throw new GrammarPackError("integrity check failed");
+          const meta = Object.fromEntries((await probe.getAllAsync<{ key: string; value: string }>("SELECT key, value FROM gr_meta")).map((r) => [r.key, r.value]));
+          if (meta.pack_id !== m.packId || meta.pack_version !== m.packVersion || meta.fixture !== String(m.fixture)) throw new GrammarPackError("gr_meta does not match the manifest");
+          // Defence in depth: the builder refuses these in a production pack, but a pack is untrusted input.
+          if (!m.fixture && (await probe.getFirstAsync("SELECT 1 AS x FROM concept WHERE review_status <> 'approved' LIMIT 1"))) throw new GrammarPackError("A production grammar pack may hold only reviewed concepts.");
+          if (await probe.getFirstAsync("SELECT 1 AS x FROM concept WHERE level_scale <> 'grammar-curated' LIMIT 1")) throw new GrammarPackError("Unknown level scale.");
+        } finally { await probe.closeAsync(); }
+      } });
+  } catch (e) { if (e instanceof PackInstallError) throw new GrammarPackError(e.message); throw e; }
+  return m;
 }
-export const installGrammarPack = (picked: File[]): Promise<GrammarManifest> => guardInstall(() => installInner(picked));
-export function removeGrammarPack(packId: string, packVersion: string): void {
-  const d = new Directory(grammarDir(), packId, packVersion);
-  if (d.exists) d.delete();
-}
+export const installGrammarPack = (picked: File[], replace = false): Promise<GrammarManifest> => guardInstall(() => installInner(picked, replace));
+export function removeGrammarPack(packId: string, packVersion: string): void { removePackFolder(grammarDir(), packId, packVersion); }

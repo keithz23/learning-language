@@ -182,3 +182,12 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Reading and audio installs still use `File.move`; the grammar install uses copy-and-verify because a move lost the database file on the emulator once. Worth aligning (low risk: the reading/audio installs worked on the same emulator).
 - The plan counts "done today" from `study_session` rows (grammar/reading/listening/dictation/mistakes/lesson); flashcard progress comes from review counts. A very short activity (<3 s) is not recorded.
 - Phase 12 (adaptive learning, placement, AI features) is not started; `learnerContext.ts` is the only preparation.
+
+## Phase 11 follow-ups (2026-12-21)
+- **Content blockers:** 10 of 10 units pending. Flagged for the reviewer: en `en-first-day-at-school`, `en-weekend-plans`, `en-at-the-doctor` fit their unit only loosely; en model sentences were not tested against the unit grammar ("would like" is taught nowhere); study times are untimed. zh `zh-night-market` and `zh-mrt` fit loosely; the 您/你 note, 禮拜/星期, 二/兩, dropping 的 in 我媽媽, 元 and 搭/騎 need a native check; the unit-5 local note describes 捷運 loosely. All Vietnamese text needs a native read.
+- Expansion to 20 units, 1,000 words, 40 grammar, 60 reading, 60 listening, 2,000 sentences, 500 exercises and 20 assessments per language is not started.
+- Device checks NOT RUN: physical phone, TalkBack on path/unit/goals/packs, extended session, airplane mode, interrupted install, unit check re-take, rewrite exercise type, a 6-pair match, confirming the grammar reset, reading-question retry from the notebook.
+- Dark mode was checked for the path, settings and the reset dialog only.
+- No migration tooling for a user DB downgrade (not needed: migrations are additive).
+- Audio packs still have no cache size limit.
+- Placement, adaptive selection and any AI feature are Phase 12; `learnerContext.ts` v2 is the only preparation.

@@ -42,6 +42,12 @@ function Shell() {
         <Stack.Screen name="grammar/index" options={{ title: "Grammar" }} />
         <Stack.Screen name="grammar/[id]" options={{ title: "Grammar lesson", gestureEnabled: false }} />
         <Stack.Screen name="mistakes" options={{ title: "Mistake Notebook" }} />
+        <Stack.Screen name="path" options={{ title: "Learning path" }} />
+        <Stack.Screen name="unit/[id]" options={{ title: "Unit" }} />
+        <Stack.Screen name="unit-task/[id]" options={{ title: "Task" }} />
+        <Stack.Screen name="unit-assess/[id]" options={{ title: "Unit check", gestureEnabled: false }} />
+        <Stack.Screen name="goals" options={{ title: "Goals and plan" }} />
+        <Stack.Screen name="packs" options={{ title: "Content packs" }} />
         <Stack.Screen name="shadow" options={{ title: "Shadowing" }} />
         <Stack.Screen name="deck/[id]" options={{ title: "Deck" }} />
         <Stack.Screen name="word/[id]" options={{ title: "Word" }} />

@@ -4,6 +4,7 @@ import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-rou
 import { useApp } from "@/lib/AppContext";
 import { dismiss, listMistakes, restore, SKILLS, SKILL_TEXT, summarize, type Mistake, type NotebookSummary, type Skill, type Status } from "@/lib/mistakes";
 import { findExercise } from "@/lib/grammarPacks";
+import { listPassages } from "@/lib/readingPack";
 import { recordAttempt, recordSession } from "@/lib/grammarProgress";
 import { ExercisePlayer } from "@/components/ExercisePlayer";
 import { LookupSheet } from "@/components/LookupSheet";
@@ -39,8 +40,18 @@ export default function Notebook() {
   const doRetry = async (m: Mistake) => {
     setMsg(null);
     if (m.retry.kind === "exercise") {
+      const rt = m.retry;
+      if (rt.sourceKind === "reading") {
+        // Reading comprehension: open just that question in the quiz (key is "<passage id>:q<ord>").
+        const ord = /:q(\d+)$/.exec(rt.exerciseKey)?.[1];
+        let packId: string | null = null;
+        if (state.status === "ready") for (const pk of state.reading) { try { if ((await listPassages(pk.db, pk.manifest)).some((p) => p.id === rt.sourceId)) { packId = pk.manifest.packId; break; } } catch { /* skip */ } }
+        if (!ord || !packId) { setMsg("The reading pack that held this question is not installed. Install it to retry."); return; }
+        router.push({ pathname: "/quiz/[id]", params: { id: rt.sourceId, pack: packId, only: ord } } as any);
+        return;
+      }
       const f = await findExercise(m.retry.exerciseKey);
-      if (!f) { setMsg(m.retry.sourceKind === "reading" ? "Open the reading and retake its questions to retry this one." : "The lesson pack that held this exercise is not installed. Install it to retry."); return; }
+      if (!f) { setMsg("The lesson pack that held this exercise is not installed. Install it to retry."); return; }
       setRetry({ m, ex: f.exercise, mistakes: f.mistakes, conceptId: f.conceptId });
     } else if (m.retry.kind === "dictation") router.push({ pathname: "/dictation", params: { id: m.retry.sourceId, kind: m.retry.sourceKind } } as any);
     else router.push({ pathname: "/review", params: { deck: "all" } } as any);

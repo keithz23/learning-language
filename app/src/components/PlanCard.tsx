@@ -4,6 +4,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { listConcepts } from "@/lib/grammarPacks";
 import { listPassages } from "@/lib/readingPack";
+import { curriculumFor } from "@/lib/pathLoad";
 import { loadPlanPrefs, savePlanPrefs, todaysPlan, type PassageRef } from "@/lib/planData";
 import { FOCUS_TEXT, SIZE_TEXT, type Focus, type Plan, type PlanPrefs, type Size } from "@/lib/plan";
 import { useUi } from "@/lib/theme";
@@ -21,7 +22,7 @@ export function PlanCard() {
     const passages: PassageRef[] = [];
     for (const pk of state.reading) { try { for (const p of await listPassages(pk.db, pk.manifest)) passages.push({ id: p.id, title: p.title, lang: p.lang, packId: p.packId }); } catch { /* skip a damaged pack */ } }
     const concepts = await listConcepts().catch(() => []);
-    setData(await todaysPlan(state.user, { settings, now: new Date(), passages, concepts, prefs: override }));
+    setData(await todaysPlan(state.user, { settings, now: new Date(), passages, concepts, prefs: override, curriculum: (l) => curriculumFor(state.user, l, state.reading) }));
   }, [state, settings]);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   if (!data) return null;
@@ -48,6 +49,7 @@ export function PlanCard() {
       {plan.extra.length ? <Text style={[s.muted, { marginTop: 8 }]}>If you have more time: {plan.extra.map((x) => x.title).join(" · ")}</Text> : null}
       {plan.notes.map((n, i) => <Text key={i} style={[s.muted, { marginTop: 6 }]}>{n}</Text>)}
       <Text style={[s.muted, { marginTop: 8 }]}>The plan is rebuilt each day from your own activity. Missed items do not pile up.</Text>
+      <Button kind="plain" label="Open my learning path" onPress={() => router.push("/path" as any)} />
       <Button kind="plain" label={edit ? "Hide plan settings" : "Plan settings"} onPress={() => setEdit(!edit)} />
       {edit ? (
         <View>
@@ -58,10 +60,11 @@ export function PlanCard() {
           <Segmented<PlanPrefs["langs"]> label="Languages" value={prefs.langs} onChange={(v) => void set({ langs: v })} options={[{ value: "both", label: "Both" }, { value: "en", label: "English" }, { value: "zh", label: "繁體中文" }]} />
           {prefs.langs === "both" ? (
             <>
-              <Text style={s.section}>Do first</Text>
+              <Text style={s.section}>Do first when priorities are equal</Text>
               <Segmented<"en" | "zh"> label="Language first" value={prefs.first} onChange={(v) => void set({ first: v })} options={[{ value: "en", label: "English" }, { value: "zh", label: "繁體中文" }]} />
             </>
           ) : null}
+          <Button kind="plain" label="Goals: minutes, priorities, pause, target date" onPress={() => router.push("/goals" as any)} />
           <Text style={s.section}>Focus</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
             {(Object.keys(FOCUS_TEXT) as Focus[]).map((f) => (

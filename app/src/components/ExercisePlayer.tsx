@@ -20,6 +20,17 @@ function Opt({ label, on, press, disabled, state }: { label: string; on?: boolea
     </Pressable>
   );
 }
+/** Compact cell for two-column matching: both columns stay on screen together on a small phone. */
+function Cell({ label, sub, on, done, press, disabled }: { label: string; sub?: string; on?: boolean; done?: boolean; press: () => void; disabled?: boolean }) {
+  const { c, s } = useUi();
+  return (
+    <Pressable onPress={press} disabled={disabled} accessibilityRole="button" accessibilityLabel={sub ? `${label}, matched ${sub.replace("→ ", "")}` : label} accessibilityState={{ selected: !!on, disabled: !!disabled }}
+      style={{ minHeight: 56, paddingHorizontal: 10, paddingVertical: 8, marginBottom: 8, borderRadius: 10, justifyContent: "center", borderWidth: on ? 2 : 1, borderColor: on ? c.primary : c.line, backgroundColor: on ? c.sel : c.surface, opacity: done && !on ? 0.6 : 1 }}>
+      <Text style={[s.p, { fontSize: 16 }]}>{label}</Text>
+      {sub ? <Text style={[s.muted, { fontSize: 13 }]}>{sub}</Text> : null}
+    </Pressable>
+  );
+}
 function Token({ text, press, dim, label }: { text: string; press: () => void; dim?: boolean; label?: string }) {
   const { c, s } = useUi();
   return (
@@ -86,17 +97,22 @@ export function ExercisePlayer({ ex, mistakes, seed = 0, last, onAnswered, onNex
         </>);
       case "match": return (
         <>
-          <Text style={s.muted}>Tap an item on the left, then its match on the right.</Text>
-          {ex.pairs.map((p, li) => {
-            const got = pairs.find((x) => x[0] === li);
-            return <Opt key={li} label={`${p.left}${got ? "  →  " + ex.pairs[got[1]].right : ""}`} on={leftSel === li} disabled={locked}
-              press={() => { setPairs(pairs.filter((x) => x[0] !== li)); setLeftSel(li); }} />;
-          })}
-          <View style={{ height: 6 }} />
-          {rOrder.map((ri) => (
-            <Opt key={ri} label={ex.pairs[ri].right} disabled={locked || leftSel === null || pairs.some((x) => x[1] === ri)}
-              press={() => { if (leftSel !== null) { setPairs([...pairs.filter((x) => x[0] !== leftSel), [leftSel, ri]]); setLeftSel(null); } }} />
-          ))}
+          <Text style={s.muted}>Tap an item on the left, then its match on the right. Matched pairs show on the left.</Text>
+          <View style={{ flexDirection: "row", marginTop: 8 }}>
+            <View style={{ flex: 1, marginRight: 6 }}>
+              {ex.pairs.map((p, li) => {
+                const got = pairs.find((x) => x[0] === li);
+                return <Cell key={li} label={p.left} sub={got ? "→ " + ex.pairs[got[1]].right : undefined} on={leftSel === li} done={!!got} disabled={locked}
+                  press={() => { setPairs(pairs.filter((x) => x[0] !== li)); setLeftSel(li); }} />;
+              })}
+            </View>
+            <View style={{ flex: 1, marginLeft: 6 }}>
+              {rOrder.map((ri) => (
+                <Cell key={ri} label={ex.pairs[ri].right} done={pairs.some((x) => x[1] === ri)} disabled={locked || leftSel === null || pairs.some((x) => x[1] === ri)}
+                  press={() => { if (leftSel !== null) { setPairs([...pairs.filter((x) => x[0] !== leftSel), [leftSel, ri]]); setLeftSel(null); } }} />
+              ))}
+            </View>
+          </View>
         </>);
       case "transform": case "construct": return (
         <>

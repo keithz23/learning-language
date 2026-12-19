@@ -209,7 +209,8 @@
    "prompt": "Correct the sentence.",
    "sentence": "She is very happily.",
    "answers": [
-    "She is very happy."
+    "She is very happy.",
+    "She's very happy."
    ],
    "explanationVi": "Sau be dùng tính từ happy."
   },

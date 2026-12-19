@@ -4,7 +4,7 @@
 // Normalisation rules (also documented in docs/EXERCISES.md and mirrored for authoring checks in etl/grammar.py):
 //   English: Unicode NFKC, lower case, curly quotes -> straight, punctuation . , ! ? ; : " ( ) ignored, spaces collapsed, and ONLY these
 //            contractions equal their long form: n't~not (can't/cannot=can not, won't=will not, shan't=shall not), 'll~will, 're~are,
-//            'm~am, 've~have, 'd~would, and 's~is after he/she/it/that/there/here/what/who/where/how. Others ('d=had, 's=has, possessive) are not guessed.
+//            'm~am, 've~have. 's and 'd are AMBIGUOUS (is/has/possessive; would/had) so they are NOT expanded: an answer that uses them must be listed exactly.
 //   Chinese: Unicode NFKC, all spaces and punctuation ignored, characters compared exactly. Simplified characters are NOT equal to Traditional
 //            ones; nothing is converted. Alternatives (e.g. 個 vs 位) must be listed as accepted answers.
 export type Lang = "en" | "zh";
@@ -47,15 +47,14 @@ export type Outcome = {
 // ---------------------------------------------------------------- normalisation
 const PUNCT_EN = /[.,!?;:"()]+/g;
 const PUNCT_ZH = /[\s\u3000，。！？；：、「」『』（）《》〈〉【】〔〕,.!?;:'"“”‘’…—–\-·~～＿_/\\|]+/gu;
-const SUBJ_S = /\b(he|she|it|that|there|here|what|who|where|how)'s\b/g;
 
 export function normalize(text: string, lang: Lang): string {
   let s = text.normalize("NFKC").trim();
   if (lang === "zh") return s.replace(PUNCT_ZH, "");
   s = s.toLowerCase().replace(/[\u2018\u2019\u02bc`]/g, "'");
   s = s.replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/\bshan't\b/g, "shall not");
-  s = s.replace(/\b([a-z]+)n't\b/g, "$1 not").replace(SUBJ_S, "$1 is");
-  s = s.replace(/([a-z]+)'ll\b/g, "$1 will").replace(/([a-z]+)'re\b/g, "$1 are").replace(/([a-z]+)'m\b/g, "$1 am").replace(/([a-z]+)'ve\b/g, "$1 have").replace(/([a-z]+)'d\b/g, "$1 would");
+  s = s.replace(/\b([a-z]+)n't\b/g, "$1 not");
+  s = s.replace(/([a-z]+)'ll\b/g, "$1 will").replace(/([a-z]+)'re\b/g, "$1 are").replace(/([a-z]+)'m\b/g, "$1 am").replace(/([a-z]+)'ve\b/g, "$1 have");
   return s.replace(PUNCT_EN, " ").replace(/\s+/g, " ").trim();
 }
 const joinTokens = (t: string[], lang: Lang) => t.join(lang === "zh" ? "" : " ");

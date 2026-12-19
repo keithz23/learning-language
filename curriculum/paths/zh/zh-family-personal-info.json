@@ -1,0 +1,290 @@
+{
+ "slug": "zh-family-personal-info",
+ "language": "zh",
+ "unitKey": "zh.family-personal-info",
+ "title": "Family and personal information",
+ "titleVi": "Gia đình và thông tin cá nhân",
+ "order": 3,
+ "goal": {
+  "key": "zh.goal-everyday",
+  "title": "Everyday Traditional Chinese",
+  "titleVi": "Tiếng Trung phồn thể hằng ngày",
+  "summaryVi": "Giao tiếp cơ bản trong cuộc sống hằng ngày ở Đài Loan: chào hỏi, gia đình, ăn uống, đi lại."
+ },
+ "path": {
+  "key": "zh.path-foundation",
+  "title": "Traditional Chinese foundation path",
+  "titleVi": "Lộ trình nền tảng tiếng Trung phồn thể",
+  "summaryVi": "Các bài học nền tảng theo chủ đề, kết hợp từ vựng, ngữ pháp, đọc, nghe, chép chính tả, nói và viết."
+ },
+ "level": {
+  "key": "zh.level-foundation-2",
+  "title": "Foundation 2",
+  "titleVi": "Nền tảng 2",
+  "label": "Foundation 2",
+  "order": 2
+ },
+ "prerequisites": [
+  "zh.numbers-dates-time"
+ ],
+ "objectives": [
+  "Giới thiệu các thành viên trong gia đình.",
+  "Nói mình có hay không có ai, cái gì bằng 有.",
+  "Dùng 的 để chỉ sở hữu.",
+  "Đọc và nghe đoạn văn về một gia đình."
+ ],
+ "noteLocal": "Ở Đài Loan 爸爸, 媽媽 là cách gọi bố mẹ thông dụng. 哥哥 là anh trai, 妹妹 là em gái; tiếng Trung phân biệt anh/chị và em theo thứ tự tuổi. Với người thân thiết, 我的 thường được lược bớt (我媽媽 hoặc 我爸). Hãy nghe mẫu âm thanh để luyện thanh điệu.",
+ "lessons": [
+  {
+   "key": "words-and-grammar",
+   "title": "Words and grammar",
+   "titleVi": "Từ vựng và ngữ pháp",
+   "activities": [
+    {
+     "key": "core-words",
+     "kind": "vocab",
+     "titleVi": "Từ vựng gia đình",
+     "estMinutes": 6,
+     "words": [
+      {
+       "surface": "爸爸",
+       "headword": "爸爸",
+       "lexemeRef": "55dc676e-5f8d-58cd-b8b3-1b8c61743519"
+      },
+      {
+       "surface": "媽媽",
+       "headword": "媽媽",
+       "lexemeRef": "9ff2c305-4146-5fcb-a248-53970e5e3bb6"
+      },
+      {
+       "surface": "哥哥",
+       "headword": "哥哥",
+       "lexemeRef": "e03e702a-5f99-579d-a802-c308213da071"
+      },
+      {
+       "surface": "姐姐",
+       "headword": "姐姐",
+       "lexemeRef": "eb5191f9-f870-5751-8227-961bf8c448fa"
+      },
+      {
+       "surface": "弟弟",
+       "headword": "弟弟",
+       "lexemeRef": "fb7f33fb-3d2a-552c-81c7-b259bf79880f"
+      },
+      {
+       "surface": "妹妹",
+       "headword": "妹妹",
+       "lexemeRef": "8662ee1f-70d9-580e-bbe1-eaf6c84f4e9c"
+      },
+      {
+       "surface": "家人",
+       "headword": "家人",
+       "lexemeRef": "c95f6e7e-a448-5fa3-a2ac-0c0ba481e365"
+      },
+      {
+       "surface": "孩子",
+       "headword": "孩子",
+       "lexemeRef": "9cd15a4e-30ae-5ba5-a81e-18ddcea7df8f"
+      },
+      {
+       "surface": "手機",
+       "headword": "手機",
+       "lexemeRef": "79b3d2ee-0fa8-5daa-9070-25bee1e0bbca"
+      },
+      {
+       "surface": "電話",
+       "headword": "電話",
+       "lexemeRef": "d11ce052-7cec-599b-a07d-12b525e1a3b7"
+      },
+      {
+       "surface": "年紀",
+       "headword": "年紀",
+       "lexemeRef": "3725554b-6729-5279-8151-477f19856b56"
+      },
+      {
+       "surface": "工作",
+       "headword": "工作",
+       "lexemeRef": "377abda3-b03d-532e-8980-587720a2f8f5"
+      }
+     ]
+    },
+    {
+     "key": "g-you",
+     "kind": "grammar",
+     "titleVi": "Câu với 有",
+     "estMinutes": 8,
+     "concept": "zh.you-have"
+    },
+    {
+     "key": "g-de",
+     "kind": "grammar",
+     "titleVi": "的 chỉ sở hữu",
+     "estMinutes": 8,
+     "concept": "zh.de-possessive"
+    }
+   ]
+  },
+  {
+   "key": "read-listen-speak-write",
+   "title": "Reading, listening, speaking and writing",
+   "titleVi": "Đọc, nghe, nói và viết",
+   "activities": [
+    {
+     "key": "read1",
+     "kind": "reading",
+     "titleVi": "Đọc: Gia đình của tôi",
+     "estMinutes": 6,
+     "passage": "zh-my-family"
+    },
+    {
+     "key": "listen1",
+     "kind": "listening",
+     "titleVi": "Nghe: Gia đình của tôi",
+     "estMinutes": 5,
+     "passage": "zh-my-family"
+    },
+    {
+     "key": "dict1",
+     "kind": "dictation",
+     "titleVi": "Chép chính tả: Gia đình của tôi",
+     "estMinutes": 8,
+     "passage": "zh-my-family"
+    },
+    {
+     "key": "say1",
+     "kind": "speaking",
+     "titleVi": "Nói: gia đình của bạn",
+     "estMinutes": 5,
+     "prompt": "我家有……個人。",
+     "promptVi": "Nói 3-4 câu về gia đình bạn: có mấy người và là ai.",
+     "checklistVi": [
+      "Tôi đã dùng 我家有.",
+      "Tôi đã dùng 的 ít nhất một lần.",
+      "Tôi gọi đúng tên các thành viên."
+     ],
+     "modelExamples": [
+      "我家有四個人。",
+      "我有一個姐姐。",
+      "這是我的手機。"
+     ]
+    },
+    {
+     "key": "write1",
+     "kind": "writing",
+     "titleVi": "Viết: thông tin cá nhân",
+     "estMinutes": 6,
+     "prompt": "請寫三到四句話介紹你的家人。",
+     "promptVi": "Viết 3-4 câu giới thiệu người thân của bạn.",
+     "checklistVi": [
+      "Có ít nhất một câu với 有.",
+      "Có ít nhất một câu với 的.",
+      "Tôi viết bằng chữ phồn thể.",
+      "Tôi đã kiểm tra từng chữ."
+     ],
+     "modelExamples": [
+      "我家有三個人。",
+      "我的姐姐是老師。",
+      "我沒有哥哥。"
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": {
+  "passPct": 70,
+  "criteriaVi": [
+   "Dùng 有 đúng nghĩa.",
+   "Dùng 的 đúng chỗ.",
+   "Tự đánh giá khả năng nói và viết về gia đình."
+  ],
+  "items": [
+   {
+    "concept": "zh.you-have",
+    "exercise": "you-mcq"
+   },
+   {
+    "concept": "zh.you-have",
+    "exercise": "you-fill"
+   },
+   {
+    "concept": "zh.you-have",
+    "exercise": "order-you"
+   },
+   {
+    "concept": "zh.de-possessive",
+    "exercise": "de-fill"
+   },
+   {
+    "concept": "zh.de-possessive",
+    "exercise": "de-mcq"
+   },
+   {
+    "concept": "zh.de-possessive",
+    "exercise": "order-de"
+   },
+   {
+    "selfCheck": "Tôi có thể nói và viết vài câu giới thiệu gia đình mình."
+   }
+  ]
+ },
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-20",
+  "note": "Original unit plan assembled from existing project drafts plus new prompts; a person must check objectives, sequencing, Vietnamese text, prompts and assessment before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "objectives": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "sequence": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "activities": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "assessment": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "local": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

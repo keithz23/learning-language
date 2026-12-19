@@ -2,7 +2,7 @@
 // parsing/validation rules live in readingPack.ts (tested in Node). A broken or incompatible pack is skipped, never fatal.
 import { Directory, File, Paths } from "expo-file-system";
 import { guardInstall } from "./packSweep.ts";
-import { sweepInterrupted } from "./packFs.ts";
+import { installPackFiles, PackInstallError, removePackFolder, sweepInterrupted } from "./packFs.ts";
 export { sweepInterrupted };
 import * as SQLite from "expo-sqlite";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -71,7 +71,7 @@ export async function sha256File(file: File): Promise<string> {
 }
 
 /** Install from the picked manifest.json + reading.sqlite. Verified in a temp folder first; an existing pack is never overwritten. */
-async function installReadingPackInner(picked: File[], active: { packId: string; packVersion: string }): Promise<ReadingManifest> {
+async function installReadingPackInner(picked: File[], active: { packId: string; packVersion: string }, replace = false): Promise<ReadingManifest> {
   const mf = picked.find((f) => f.name === "manifest.json"), dbf = picked.find((f) => f.name === "reading.sqlite");
   if (!mf || !dbf) throw new ReadingPackError("Select both manifest.json and reading.sqlite.");
   const mtext = await mf.text();
@@ -80,36 +80,14 @@ async function installReadingPackInner(picked: File[], active: { packId: string;
   if ((dbf.size ?? -1) !== m.artifact.bytes) throw new ReadingPackError("reading.sqlite size does not match the manifest.");
   const root = readingDir();
   root.create({ intermediates: true, idempotent: true });
-  const finalDir = new Directory(root, m.packId, m.packVersion);
-  if (finalDir.exists && !new File(finalDir, "manifest.json").exists) finalDir.delete(); // leftover of an install that was cut short
-  if (finalDir.exists) throw new ReadingPackError("This reading pack version is already installed.");
-  const tmp = new Directory(root, `.tmp-${Date.now()}`);
   try {
-    tmp.create({ intermediates: true, idempotent: true });
-    const tdb = new File(tmp, "reading.sqlite");
-    await dbf.copy(tdb);
-    if (tdb.size !== m.artifact.bytes || (await sha256File(tdb)) !== m.artifact.sha256) throw new ReadingPackError("Hash check failed: the file is damaged or was changed.");
-    new File(tmp, "manifest.json").write(mtext);
-    const probe = await openChecked(tmp, m);
-    await probe.closeAsync();
-    new Directory(root, m.packId).create({ intermediates: true, idempotent: true });
-    finalDir.create({ intermediates: true, idempotent: true });
-    tdb.move(new File(finalDir, "reading.sqlite"));
-    // Written in place (as the dictionary installer does), not moved: a moved manifest went missing on a real device.
-    new File(finalDir, "manifest.json").write(mtext);
-    return m;
-  } catch (e) {
-    if (finalDir.exists && !new File(finalDir, "manifest.json").exists) finalDir.delete();
-    throw e;
-  } finally {
-    if (tmp.exists) tmp.delete();
-  }
+    await installPackFiles({ root, packId: m.packId, packVersion: m.packVersion, manifestText: mtext, replace, files: [{ name: "reading.sqlite", picked: dbf, bytes: m.artifact.bytes, sha256: m.artifact.sha256 }],
+      verify: async (dir) => { const probe = await openChecked(dir, m); await probe.closeAsync(); } });
+  } catch (e) { if (e instanceof PackInstallError) throw new ReadingPackError(e.message); throw e; }
+  return m;
 }
 
-export function removeReadingPack(packId: string, packVersion: string): void {
-  const d = new Directory(readingDir(), packId, packVersion);
-  if (d.exists) d.delete();
-}
+export function removeReadingPack(packId: string, packVersion: string): void { removePackFolder(readingDir(), packId, packVersion); }
 
 /**
  * Reading packs bundled in the APK (assets/reading-packs/<id>/{manifest.json,reading.sqlite}): installed on first launch or app
@@ -142,7 +120,7 @@ async function installBundledReadingPacksInner(active: { packId: string; packVer
 }
 
 /** Runs with the install guard on, so a concurrent sweep cannot delete this install's half-written folder. */
-export const installReadingPack = (picked: File[], active: { packId: string; packVersion: string }): Promise<ReadingManifest> => guardInstall(() => installReadingPackInner(picked, active));
+export const installReadingPack = (picked: File[], active: { packId: string; packVersion: string }, replace = false): Promise<ReadingManifest> => guardInstall(() => installReadingPackInner(picked, active, replace));
 
 /** Runs with the install guard on, so a concurrent sweep cannot delete this install's half-written folder. */
 export const installBundledReadingPacks = (active: { packId: string; packVersion: string }): Promise<ReadingPackIssue[]> => guardInstall(() => installBundledReadingPacksInner(active));

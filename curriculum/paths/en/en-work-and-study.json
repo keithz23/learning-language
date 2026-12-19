@@ -1,0 +1,298 @@
+{
+ "slug": "en-work-and-study",
+ "language": "en",
+ "unitKey": "en.work-and-study",
+ "title": "Work and study",
+ "titleVi": "Công việc và học tập",
+ "order": 3,
+ "goal": {
+  "key": "en.goal-everyday",
+  "title": "Everyday English",
+  "titleVi": "Tiếng Anh hằng ngày",
+  "summaryVi": "Giao tiếp cơ bản trong những tình huống quen thuộc hằng ngày."
+ },
+ "path": {
+  "key": "en.path-foundation",
+  "title": "English foundation path",
+  "titleVi": "Lộ trình tiếng Anh nền tảng",
+  "summaryVi": "Các bài học ngắn theo chủ đề, từ giới thiệu bản thân đến lịch hẹn và kế hoạch."
+ },
+ "level": {
+  "key": "en.level-foundation-2",
+  "title": "Foundation 2",
+  "titleVi": "Nền tảng 2",
+  "label": "Foundation 2",
+  "order": 2
+ },
+ "prerequisites": [
+  "en.daily-routines"
+ ],
+ "objectives": [
+  "Nói việc đang xảy ra bây giờ bằng thì hiện tại tiếp diễn.",
+  "Phân biệt thói quen (hiện tại đơn) và việc đang diễn ra (hiện tại tiếp diễn).",
+  "Dùng can, should, must với động từ nguyên mẫu.",
+  "Đọc và nghe đoạn văn về ngày đầu đi học."
+ ],
+ "noteLocal": null,
+ "lessons": [
+  {
+   "key": "words-and-grammar",
+   "title": "Words and grammar",
+   "titleVi": "Từ vựng và ngữ pháp",
+   "activities": [
+    {
+     "key": "core-words",
+     "kind": "vocab",
+     "titleVi": "Từ vựng chính",
+     "estMinutes": 6,
+     "words": [
+      {
+       "surface": "school",
+       "headword": "school",
+       "lexemeRef": "58db4323-b267-52d0-9b4b-7764d7ee6db0"
+      },
+      {
+       "surface": "class",
+       "headword": "class",
+       "pos": "noun",
+       "lexemeRef": "374914d7-393a-5890-a141-3a59e9868893"
+      },
+      {
+       "surface": "teacher",
+       "headword": "teacher",
+       "lexemeRef": "d1010559-abf6-5c9b-a54f-384ab79911f5"
+      },
+      {
+       "surface": "office",
+       "headword": "office",
+       "lexemeRef": "49e42541-9b66-5819-a8fe-7c9d1fdb9b35"
+      },
+      {
+       "surface": "homework",
+       "headword": "homework",
+       "lexemeRef": "059d2dee-1ed5-5415-b8e4-307e46d07cf4"
+      },
+      {
+       "surface": "meeting",
+       "headword": "meeting",
+       "lexemeRef": "d33f8b14-58e2-503c-bdfe-aff8f1f78723"
+      },
+      {
+       "surface": "lesson",
+       "headword": "lesson",
+       "lexemeRef": "d260d949-52a0-5c51-b245-a28c85156306"
+      },
+      {
+       "surface": "work",
+       "headword": "work",
+       "pos": "verb",
+       "lexemeRef": "8f3ee8b0-2828-5393-8068-53a0a4468884"
+      },
+      {
+       "surface": "study",
+       "headword": "study",
+       "pos": "verb",
+       "lexemeRef": "352f15da-eda9-5e6f-8864-412d921aadbb"
+      },
+      {
+       "surface": "computer",
+       "headword": "computer",
+       "lexemeRef": "e60cd832-1628-5fc5-924d-48cd031e1f9c"
+      },
+      {
+       "surface": "nervous",
+       "headword": "nervous",
+       "lexemeRef": "03057e65-976d-5b79-a15f-b72afb9dcec1"
+      },
+      {
+       "surface": "busy",
+       "headword": "busy",
+       "lexemeRef": "3956e2b6-3e2b-59b5-b026-80db8a91cc7f"
+      }
+     ]
+    },
+    {
+     "key": "g1",
+     "kind": "grammar",
+     "titleVi": "Present continuous: việc đang diễn ra",
+     "estMinutes": 8,
+     "concept": "en.present-continuous"
+    },
+    {
+     "key": "g2",
+     "kind": "grammar",
+     "titleVi": "Can, should, must + động từ nguyên mẫu",
+     "estMinutes": 8,
+     "concept": "en.modal-verbs"
+    },
+    {
+     "key": "read1",
+     "kind": "reading",
+     "titleVi": "Đọc: The first day at school",
+     "estMinutes": 6,
+     "passage": "en-first-day-at-school"
+    }
+   ]
+  },
+  {
+   "key": "practice",
+   "title": "Reading, listening and output",
+   "titleVi": "Đọc, nghe và luyện tập",
+   "activities": [
+    {
+     "key": "listen1",
+     "kind": "listening",
+     "titleVi": "Nghe: The first day at school",
+     "estMinutes": 5,
+     "passage": "en-first-day-at-school"
+    },
+    {
+     "key": "dict1",
+     "kind": "dictation",
+     "titleVi": "Chép chính tả: The first day at school",
+     "estMinutes": 6,
+     "passage": "en-first-day-at-school"
+    },
+    {
+     "key": "say1",
+     "kind": "speaking",
+     "titleVi": "Nói: bạn đang làm gì?",
+     "estMinutes": 5,
+     "prompt": "Say what you are doing now and what you can do at work or school.",
+     "promptVi": "Nói bạn đang làm gì lúc này và bạn có thể làm gì ở nơi làm việc hoặc trường học.",
+     "checklistVi": [
+      "Tôi dùng am/is/are + động từ-ing cho việc đang làm.",
+      "Tôi dùng can + động từ nguyên mẫu.",
+      "Tôi nói ít nhất 3 câu.",
+      "Tôi phân biệt được việc đang làm và thói quen."
+     ],
+     "modelExamples": [
+      "I am studying English now.",
+      "I can use a computer.",
+      "I usually work at nine, but today I am working at home."
+     ]
+    },
+    {
+     "key": "write1",
+     "kind": "writing",
+     "titleVi": "Viết: hôm nay ở trường hoặc nơi làm việc",
+     "estMinutes": 8,
+     "prompt": "Write four sentences about what you and other people are doing today at school or work.",
+     "promptVi": "Viết 4 câu về việc bạn và người khác đang làm hôm nay ở trường hoặc nơi làm việc.",
+     "checklistVi": [
+      "Tôi dùng be + -ing cho việc đang diễn ra.",
+      "Tôi có ít nhất một câu với can hoặc should.",
+      "Tôi không thêm -s sau can/should.",
+      "Tôi đã đọc lại để sửa lỗi."
+     ],
+     "modelExamples": [
+      "Mia is sitting next to Sara.",
+      "The teacher is talking.",
+      "You should ask a question."
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": {
+  "passPct": 70,
+  "criteriaVi": [
+   "Tôi dùng được hiện tại tiếp diễn cho việc đang xảy ra.",
+   "Tôi phân biệt được hiện tại đơn và hiện tại tiếp diễn trong câu đơn giản.",
+   "Tôi biết dùng can, should, must với động từ nguyên mẫu.",
+   "Tôi hiểu và chép lại được đoạn văn ngắn về trường học."
+  ],
+  "items": [
+   {
+    "concept": "en.present-continuous",
+    "exercise": "mcq-1"
+   },
+   {
+    "concept": "en.present-continuous",
+    "exercise": "fill-1"
+   },
+   {
+    "concept": "en.present-continuous",
+    "exercise": "mcq-2"
+   },
+   {
+    "concept": "en.modal-verbs",
+    "exercise": "mcq-1"
+   },
+   {
+    "concept": "en.modal-verbs",
+    "exercise": "fill-1"
+   },
+   {
+    "concept": "en.modal-verbs",
+    "exercise": "mcq-2"
+   },
+   {
+    "selfCheck": "Tôi có thể nói 3 câu về việc mình đang làm bây giờ."
+   },
+   {
+    "selfCheck": "Tôi có thể viết 2 câu có can hoặc should."
+   }
+  ]
+ },
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-20",
+  "note": "Original unit plan assembled from existing project drafts plus new prompts; a person must check objectives, sequencing, Vietnamese text, prompts and assessment before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "objectives": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "sequence": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "activities": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "assessment": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "local": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

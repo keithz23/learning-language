@@ -7,6 +7,7 @@ import { Button, Segmented } from "@/lib/ui";
 import { LevelPicker } from "@/components/LevelPicker";
 import { prefsFor } from "@/lib/logic";
 import { VoiceSettings } from "@/components/VoiceSettings";
+import { resetGrammar } from "@/lib/grammarProgress";
 
 const MiB = (n: number) => `${(n / 1048576).toFixed(0)} MiB`;
 
@@ -19,6 +20,11 @@ export default function SettingsScreen() {
     Alert.alert("Reset dictionary?", "The installed dictionary is deleted and the built-in one is installed again (about a minute). Your saved words, decks, progress and settings are not touched.", [
       { text: "Cancel", style: "cancel" },
       { text: "Reset", style: "destructive", onPress: () => void removeDictionary() },
+    ]);
+  const confirmGrammarReset = (lang: "en" | "zh", name: string) =>
+    Alert.alert(`Reset ${name} grammar progress?`, "This clears your grammar lesson progress, answers and review schedule for this language. It also empties the grammar part of your Mistake Notebook. Flashcards, saved words, reading and listening progress, and the lessons themselves are not touched. This cannot be undone.", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Reset grammar", style: "destructive", onPress: () => { if (state.status === "ready") void resetGrammar(state.user, lang); } },
     ]);
   const pack = state.status === "ready" ? state.pack : null;
   return (
@@ -44,6 +50,7 @@ export default function SettingsScreen() {
             <Text style={[s.muted, { marginTop: 12, marginBottom: 6 }]}>Reviews per day</Text>
             <Segmented label={`${name} reviews per day`} value={p.dailyGoal} onChange={(dailyGoal) => updateLangPrefs(lang, { dailyGoal })}
               options={[10, 20, 40, 80].map((n) => ({ value: n, label: String(n) }))} />
+            <Button kind="plain" label={`Reset ${name} grammar progress`} onPress={() => confirmGrammarReset(lang, name)} />
             <Text style={[s.muted, { marginTop: 12, marginBottom: 6 }]}>New cards per day</Text>
             <Segmented label={`${name} new cards per day`} value={p.newPerDay} onChange={(newPerDay) => updateLangPrefs(lang, { newPerDay })}
               options={[0, 5, 10, 20].map((n) => ({ value: n, label: String(n) }))} />

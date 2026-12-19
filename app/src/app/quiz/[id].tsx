@@ -11,7 +11,8 @@ import { Button } from "@/lib/ui";
 const KIND: Record<string, string> = { mcq: "Multiple choice", tf: "True or false", vocab: "Word in context", cloze: "Fill in the blank" };
 
 export default function Quiz() {
-  const { id, pack } = useLocalSearchParams<{ id: string; pack: string }>();
+  const { id, pack, only } = useLocalSearchParams<{ id: string; pack: string; only?: string }>();
+  const onlyOrd = only !== undefined && /^\d+$/.test(String(only)) ? Number(only) : null; // retry of ONE missed question (from the Mistake Notebook)
   const { state } = useApp();
   const { c, s } = useUi();
   const router = useRouter();
@@ -29,10 +30,11 @@ export default function Quiz() {
       const pk = state.reading.find((r) => r.manifest.packId === pack);
       const p = pk ? (await listPassages(pk.db, pk.manifest)).find((x) => x.id === id) ?? null : null;
       if (!pk || !p) return setPassage(null);
-      setQs((await passageQuestions(pk.db, p.id)).filter(playable));
+      const all = (await passageQuestions(pk.db, p.id)).filter(playable);
+      setQs(onlyOrd === null ? all : all.filter((q) => q.ord === onlyOrd));
       setPassage(p);
     })();
-  }, [id, pack, state]);
+  }, [id, pack, state, onlyOrd]);
   if (state.status !== "ready" || passage === undefined) return <View style={s.screen}><ActivityIndicator color={c.primary} /></View>;
   if (passage === null || !qs.length) return <View style={s.screen}><Text style={s.h1}>No questions</Text><Text style={s.muted}>This reading has no comprehension questions.</Text></View>;
   const finished = done.length === qs.length;
@@ -70,7 +72,7 @@ export default function Quiz() {
   const next = async () => {
     const all = [...done, checked!];
     setDone(all); setPick(null); setTyped(""); setChecked(null);
-    if (all.length === qs.length) await saveQuizResult(state.user, passage.id, passage.lang, score(all));
+    if (all.length === qs.length && onlyOrd === null) await saveQuizResult(state.user, passage.id, passage.lang, score(all)); // a one-question retry never replaces the passage's quiz result
     else setAt(at + 1);
   };
   return (

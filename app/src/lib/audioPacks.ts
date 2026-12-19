@@ -6,7 +6,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { AudioManifest, AudioPackError, ClipRow, parseAudioManifest } from "./audioPack.ts";
 import { guardInstall } from "./packSweep.ts";
-import { sweepInterrupted } from "./packFs.ts";
+import { installPackFiles, PackInstallError, removePackFolder, sweepInterrupted } from "./packFs.ts";
 import { sha256File } from "./readingPacks";
 
 export const audioDir = () => new Directory(Paths.document, "audio-packs");
@@ -88,7 +88,7 @@ export async function extractClip(c: { id: string; format: string; sha256: strin
 }
 export function clearAudioCache(): void { const d = cacheDir(); if (d.exists) d.delete(); }
 
-async function installInner(picked: File[]): Promise<AudioManifest> {
+async function installInner(picked: File[], replace = false): Promise<AudioManifest> {
   const mf = picked.find((f) => f.name === "manifest.json"), dbf = picked.find((f) => f.name === "audio.sqlite");
   if (!mf || !dbf) throw new AudioPackError("Select both manifest.json and audio.sqlite.");
   const mtext = await mf.text();
@@ -96,36 +96,21 @@ async function installInner(picked: File[]): Promise<AudioManifest> {
   if ((dbf.size ?? -1) !== m.artifact.bytes) throw new AudioPackError("audio.sqlite size does not match the manifest.");
   const root = audioDir();
   root.create({ intermediates: true, idempotent: true });
-  const finalDir = new Directory(root, m.packId, m.packVersion);
-  if (finalDir.exists && !new File(finalDir, "manifest.json").exists) finalDir.delete();
-  if (finalDir.exists) throw new AudioPackError("This audio pack version is already installed.");
-  const tmp = new Directory(root, `.tmp-${Date.now()}`);
   try {
-    tmp.create({ intermediates: true, idempotent: true });
-    const tdb = new File(tmp, "audio.sqlite");
-    await dbf.copy(tdb);
-    if (tdb.size !== m.artifact.bytes || (await sha256File(tdb)) !== m.artifact.sha256) throw new AudioPackError("Hash check failed: the file is damaged or was changed.");
-    const probe = await openRo(tmp);
-    try {
-      if ((await probe.getFirstAsync<{ integrity_check: string }>("PRAGMA integrity_check"))?.integrity_check !== "ok") throw new AudioPackError("integrity check failed");
-      const meta = Object.fromEntries((await probe.getAllAsync<{ key: string; value: string }>("SELECT key, value FROM au_meta")).map((r) => [r.key, r.value]));
-      if (meta.pack_id !== m.packId || meta.pack_version !== m.packVersion || meta.fixture !== String(m.fixture)) throw new AudioPackError("au_meta does not match the manifest");
-      // Defence in depth: the builder refuses these in a production pack, but a pack is untrusted input.
-      if (!m.fixture && (await probe.getFirstAsync("SELECT 1 AS x FROM audio_clip WHERE review_status <> 'approved' OR origin <> 'recorded' LIMIT 1")))
-        throw new AudioPackError("A production audio pack may hold only reviewed, recorded audio.");
-    } finally { await probe.closeAsync(); }
-    new Directory(root, m.packId).create({ intermediates: true, idempotent: true });
-    finalDir.create({ intermediates: true, idempotent: true });
-    tdb.move(new File(finalDir, "audio.sqlite"));
-    new File(finalDir, "manifest.json").write(mtext); // last: a folder without a manifest never held a usable pack
-    return m;
-  } catch (e) {
-    if (finalDir.exists && !new File(finalDir, "manifest.json").exists) finalDir.delete();
-    throw e;
-  } finally { if (tmp.exists) tmp.delete(); }
+    await installPackFiles({ root, packId: m.packId, packVersion: m.packVersion, manifestText: mtext, replace, files: [{ name: "audio.sqlite", picked: dbf, bytes: m.artifact.bytes, sha256: m.artifact.sha256 }],
+      verify: async (dir) => {
+        const probe = await openRo(dir);
+        try {
+          if ((await probe.getFirstAsync<{ integrity_check: string }>("PRAGMA integrity_check"))?.integrity_check !== "ok") throw new AudioPackError("integrity check failed");
+          const meta = Object.fromEntries((await probe.getAllAsync<{ key: string; value: string }>("SELECT key, value FROM au_meta")).map((r) => [r.key, r.value]));
+          if (meta.pack_id !== m.packId || meta.pack_version !== m.packVersion || meta.fixture !== String(m.fixture)) throw new AudioPackError("au_meta does not match the manifest");
+          // Defence in depth: the builder refuses these in a production pack, but a pack is untrusted input.
+          if (!m.fixture && (await probe.getFirstAsync("SELECT 1 AS x FROM audio_clip WHERE review_status <> 'approved' OR origin <> 'recorded' LIMIT 1")))
+            throw new AudioPackError("A production audio pack may hold only reviewed, recorded audio.");
+        } finally { await probe.closeAsync(); }
+      } });
+  } catch (e) { if (e instanceof PackInstallError) throw new AudioPackError(e.message); throw e; }
+  return m;
 }
-export const installAudioPack = (picked: File[]): Promise<AudioManifest> => guardInstall(() => installInner(picked));
-export function removeAudioPack(packId: string, packVersion: string): void {
-  const d = new Directory(audioDir(), packId, packVersion);
-  if (d.exists) d.delete();
-}
+export const installAudioPack = (picked: File[], replace = false): Promise<AudioManifest> => guardInstall(() => installInner(picked, replace));
+export function removeAudioPack(packId: string, packVersion: string): void { removePackFolder(audioDir(), packId, packVersion); }

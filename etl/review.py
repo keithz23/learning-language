@@ -18,6 +18,7 @@ from etl import audio as aud
 from etl import content as ct
 from etl import grammar as gram
 from etl import curriculum as cu
+from etl import units as un
 
 LANGS = ("en",)
 DECISIONS = ("pending", "keep", "drop", "unsure")
@@ -116,7 +117,7 @@ def apply_review(root: Path, lang: str, theme: str, key: str, decision: str, rev
 PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Starter review</title>
 <style>body{font:15px system-ui;margin:16px;max-width:1000px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}
 .keep{background:#e8f5e9}.drop{background:#fdecea}.unsure{background:#fff8e1}button{margin:1px;padding:4px 8px}code{font-size:12px;color:#555}#cov{margin:8px 0}</style>
-<p><a href="/reading">Reading passages review &rarr;</a> &middot; <a href="/audio">Audio review &rarr;</a> &middot; <a href="/grammar">Grammar review &rarr;</a></p><h1>Starter list review</h1><p>Label for approved content: <b>Starter (curated)</b>. Nothing is approved until you press Keep. Changes are saved to <code>curriculum/en/*.csv</code> immediately.</p>
+<p><a href="/reading">Reading passages review &rarr;</a> &middot; <a href="/audio">Audio review &rarr;</a> &middot; <a href="/grammar">Grammar review &rarr;</a> &middot; <a href="/curriculum">Curriculum units review &rarr;</a></p><h1>Starter list review</h1><p>Label for approved content: <b>Starter (curated)</b>. Nothing is approved until you press Keep. Changes are saved to <code>curriculum/en/*.csv</code> immediately.</p>
 <p>Language <select id=lang><option>en</option></select> Theme <select id=theme></select> Status <select id=status><option value="">all</option><option>pending</option><option>keep</option><option>drop</option><option>unsure</option></select>
 Your name <input id=who size=14 placeholder="reviewer name"></p><div id=cov></div><p id=msg role=status></p><table id=t></table>
 <script>
@@ -211,7 +212,7 @@ $('lang').onchange=loadList;loadList();
 
 GRAMMAR_PAGE = """<!doctype html><meta charset=utf-8><title>Grammar review</title>
 <style>body{font:16px system-ui;max-width:960px;margin:20px auto;padding:0 12px}.card{border:1px solid #bbb;border-radius:8px;padding:10px;margin:10px 0}.bad{color:#a00}.neg{color:#a00}button{min-height:36px;margin:2px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}small{color:#555}</style>
-<p><a href="/">Starter lists</a> &middot; <a href="/reading">Reading passages</a> &middot; <a href="/audio">Audio review</a></p><h1>Grammar review</h1>
+<p><a href="/">Starter lists</a> &middot; <a href="/reading">Reading passages</a> &middot; <a href="/audio">Audio review</a> &middot; <a href="/curriculum">Curriculum units</a></p><h1>Grammar review</h1>
 <p>Read each lesson as a learner would. <b>Nothing is approved until you press Approve with your name.</b> An approval covers the exact text you saw: if the draft file is edited later, that part reads as pending again. Levels are project labels, never official CEFR/TOEIC/TOCFL/TBCL.</p>
 <div class=row><select id=lang><option>en<option>zh</select> <input id=who placeholder="Your name" maxlength=40> <span id=msg></span></div><div id=list></div><div id=one></div>
 <script>
@@ -240,6 +241,36 @@ h+='<h3>Decisions</h3>';
 for(const f of r.facets){const x=d.reviews[f.facet];h+=`<div class=row><b>${f.facet}</b> ${esc(f.status)}${f.voided?' <span class=bad>(edited after approval)</span>':''} ${esc(x.by)} ${esc(x.on)} <input id=n_${f.facet} placeholder=note value="${esc(x.note)}"><button data-f=${f.facet} data-d=approved>Approve</button><button data-f=${f.facet} data-d=needs-correction>Needs correction</button><button data-f=${f.facet} data-d=rejected>Reject</button><button data-f=${f.facet} data-d=pending>Reset</button></div>`}
 $('one').innerHTML=h+'</div>';
 document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=async()=>{try{await post('/api/gr/review',{lang,slug,facet:b.dataset.f,decision:b.dataset.d,reviewer:$('who').value,note:$('n_'+b.dataset.f).value});$('msg').textContent='Saved';await loadList();open_(slug)}catch(x){$('msg').textContent='Error: '+x.message}})}
+$('lang').onchange=loadList;loadList();
+</script>"""
+
+CURRICULUM_PAGE = """<!doctype html><meta charset=utf-8><title>Curriculum review</title>
+<style>body{font:16px system-ui;max-width:980px;margin:20px auto;padding:0 12px}.card{border:1px solid #bbb;border-radius:8px;padding:10px;margin:10px 0}.bad{color:#a00}button{min-height:36px;margin:2px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}small{color:#555}td,th{border:1px solid #ccc;padding:3px 6px;text-align:left;vertical-align:top}table{border-collapse:collapse}</style>
+<p><a href="/">Starter lists</a> &middot; <a href="/reading">Reading passages</a> &middot; <a href="/audio">Audio review</a> &middot; <a href="/grammar">Grammar review</a></p><h1>Curriculum unit review</h1>
+<p>A unit combines existing content by reference plus a few authored prompts. Check <b>objectives, sequence and prerequisites, activities, vocabulary, the assessment, Taiwan usage (Chinese) and provenance</b>. The grammar lessons, passages and audio it points to are reviewed on their own pages; <b>a unit is only usable in a production pack when it AND the grammar it references are approved</b>. Structural checks below are not a linguistic or pedagogical approval. <b>Nothing is approved until you press Approve with your name</b>; editing a file afterwards voids that approval. Levels are project labels, never CEFR/TOEIC/TOCFL/TBCL.</p>
+<div class=row><select id=lang><option>en<option>zh</select> <input id=who placeholder="Your name" maxlength=40> <span id=msg></span></div><div id=list></div><div id=one></div>
+<script>
+const $=id=>document.getElementById(id);
+const api=async u=>{const r=await fetch(u);const j=await r.json();if(!r.ok)throw new Error(j.error);return j};
+const post=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json','X-Review':'1'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error);return j};
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadList(){const l=await api('/api/cu/list?lang='+$('lang').value);$('list').innerHTML=l.length?'':'<p>No curriculum units yet.</p>';
+for(const x of l){const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${esc(x.order)}. ${esc(x.title)}</b> <small>${esc(x.unitKey)} &middot; ${esc(x.level)} &middot; ${x.activities} activities &middot; ${x.minutes} min</small> &middot; <b>${esc(x.overall)}</b> <button>Open</button>`;d.querySelector('button').onclick=()=>open_(x.slug);$('list').appendChild(d)}}
+const act=a=>{let r='';if(a.kind==='vocab')r=a.words.map(w=>esc(w.surface)+(w.pos?' ('+esc(w.pos)+')':'')+(w.lexemeRef?'':' <b class=bad>(unresolved)</b>')).join(', ');
+else if(a.kind==='grammar')r='concept '+esc(a.concept);else if(a.passage)r='passage '+esc(a.passage);
+else r='<b>prompt:</b> '+esc(a.prompt)+'<br>'+esc(a.promptVi)+'<br><b>self-check:</b> '+a.checklistVi.map(esc).join(' | ')+'<br><b>model:</b> '+a.modelExamples.map(esc).join(' | ');
+return `<tr><td>${esc(a.kind)}</td><td>${esc(a.titleVi)}<br><small>${esc(a.estMinutes)} min</small></td><td>${r}</td></tr>`};
+async function open_(slug){const lang=$('lang').value;const r=await api(`/api/cu/draft?lang=${lang}&slug=${slug}`);const d=r.draft;let h=`<div class=card><h2>${esc(d.title)} <small>${esc(d.titleVi)}</small></h2><p>${esc(d.unitKey)} &middot; ${esc(d.level.label)} &middot; goal ${esc(d.goal.key)} &middot; path ${esc(d.path.key)} &middot; needs ${d.prerequisites.map(esc).join(', ')||'nothing'} &middot; ${esc(d.generation.method)}</p>`;
+if(r.problems.length)h+='<p class=bad>'+r.problems.map(esc).join('<br>')+'</p>';
+h+='<h3>Objectives</h3><ul>'+d.objectives.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>';
+if(d.noteLocal)h+='<p><b>Local (Taiwan) note:</b> '+esc(d.noteLocal)+'</p>';
+for(const l of d.lessons)h+=`<h3>${esc(l.title)} <small>${esc(l.titleVi)}</small></h3><table><tr><th>Kind<th>Title<th>Content</tr>${l.activities.map(act).join('')}</table>`;
+h+=`<h3>Unit check (pass ${d.assessment.passPct}%)</h3><ul>${d.assessment.criteriaVi.map(o=>'<li>'+esc(o)+'</li>').join('')}</ul><ol>${d.assessment.items.map(i=>'<li>'+(i.selfCheck?'self-check: '+esc(i.selfCheck):esc(i.concept)+' / '+esc(i.exercise))+'</li>').join('')}</ol>`;
+h+='<h3>Cross-reference check</h3><ul>'+r.refs.map(x=>'<li class='+(x.ok?'':'bad')+'>'+esc(x.text)+'</li>').join('')+'</ul>';
+h+='<h3>Decisions</h3>';
+for(const f of r.facets){const x=d.reviews[f.facet];h+=`<div class=row><b>${f.facet}</b> ${esc(f.status)}${f.voided?' <span class=bad>(edited after approval)</span>':''} ${esc(x.by)} ${esc(x.on)} <input id=n_${f.facet} placeholder=note value="${esc(x.note)}"><button data-f=${f.facet} data-d=approved>Approve</button><button data-f=${f.facet} data-d=needs-correction>Needs correction</button><button data-f=${f.facet} data-d=rejected>Reject</button><button data-f=${f.facet} data-d=pending>Reset</button></div>`}
+$('one').innerHTML=h+'</div>';
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=async()=>{try{await post('/api/cu/review',{lang,slug,facet:b.dataset.f,decision:b.dataset.d,reviewer:$('who').value,note:$('n_'+b.dataset.f).value});$('msg').textContent='Saved';await loadList();open_(slug)}catch(x){$('msg').textContent='Error: '+x.message}})}
 $('lang').onchange=loadList;loadList();
 </script>"""
 
@@ -279,6 +310,31 @@ def make_handler(root: Path, port_getter, dictionary: Path | None = None):
                     return self._send(200, AUDIO_PAGE.encode(), "text/html")
                 if u.path == "/grammar":
                     return self._send(200, GRAMMAR_PAGE.encode(), "text/html")
+                if u.path == "/curriculum":
+                    return self._send(200, CURRICULUM_PAGE.encode(), "text/html")
+                if u.path == "/api/cu/list":
+                    out = []
+                    for sl in un.list_slugs(root, q.get("lang", "en")):
+                        d = un.load(root, q["lang"], sl)
+                        out.append({"slug": sl, "unitKey": d["unitKey"], "title": d["title"], "order": d["order"], "level": d["level"]["label"], "minutes": un.unit_minutes(d),
+                                    "activities": sum(len(l["activities"]) for l in d["lessons"]), "overall": un.overall(d)})
+                    return self._send(200, sorted(out, key=lambda x: x["order"]))
+                if u.path == "/api/cu/draft":
+                    d = un.load(root, q.get("lang", "en"), q.get("slug", ""))
+                    ctx = un.context(root)
+                    facets = [{"facet": f, "status": un.facet_status(d, f), "voided": d["reviews"][f]["status"] == "approved" and un.facet_status(d, f) != "approved"} for f in un.FACETS]
+                    gd = {x["conceptKey"]: x for x in gram.load_all(root)}
+                    refs = []
+                    for l in d["lessons"]:
+                        for a in l["activities"]:
+                            if a["kind"] == "grammar":
+                                g = gd.get(a["concept"])
+                                refs.append({"ok": bool(g) and gram.is_approved(g), "text": f"grammar {a['concept']}: " + ("missing" if not g else "approved" if gram.is_approved(g) else "exists but NOT approved yet (the unit cannot ship until it is)")})
+                    for it in d["assessment"]["items"]:
+                        if "concept" in it:
+                            g = gd.get(it["concept"])
+                            refs.append({"ok": bool(g) and it["exercise"] in {e["key"] for e in g["exercises"]}, "text": f"check item {it['concept']} / {it['exercise']}: " + ("found" if g and it["exercise"] in {e["key"] for e in g["exercises"]} else "MISSING")})
+                    return self._send(200, {"draft": d, "problems": un.validate_draft(d, ctx), "facets": facets, "refs": refs})
                 if u.path == "/api/gr/list":
                     out = []
                     for sl in gram.list_slugs(root, q.get("lang", "en")):
@@ -329,14 +385,14 @@ def make_handler(root: Path, port_getter, dictionary: Path | None = None):
                     return self._send(200, coverage(root, q.get("lang", "en")))
                 if u.path == "/api/rows":
                     return self._send(200, load_rows(root, q.get("lang", "en"), q.get("theme") or None, q.get("status") or None))
-            except (ReviewError, ct.ContentError, aud.AudioError, gram.GrammarError, ValueError, IndexError) as e:
+            except (ReviewError, ct.ContentError, aud.AudioError, gram.GrammarError, un.CurriculumError, ValueError, IndexError) as e:
                 return self._send(400, {"error": str(e)})
             self._send(404, {"error": "not found"})
 
         def do_POST(self):
             if not self._host_ok():
                 return self._send(403, {"error": "bad host"})
-            if self.path not in ("/api/review", "/api/rd/review", "/api/rd/edit", "/api/au/review", "/api/gr/review") or self.headers.get("X-Review") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
+            if self.path not in ("/api/review", "/api/rd/review", "/api/rd/edit", "/api/au/review", "/api/gr/review", "/api/cu/review") or self.headers.get("X-Review") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
                 return self._send(400, {"error": "bad request"})
             n = int(self.headers.get("Content-Length") or 0)
             if n <= 0 or n > MAX_BODY:
@@ -349,6 +405,9 @@ def make_handler(root: Path, port_getter, dictionary: Path | None = None):
                 if self.path == "/api/gr/review":
                     d = gram.apply_facet(root, str(b.get("lang", "")), str(b.get("slug", "")), str(b.get("facet", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
                     return self._send(200, {"overall": gram.overall(d)})
+                if self.path == "/api/cu/review":
+                    d = un.apply_facet(root, str(b.get("lang", "")), str(b.get("slug", "")), str(b.get("facet", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
+                    return self._send(200, {"overall": un.overall(d)})
                 if self.path == "/api/au/review":
                     d = aud.apply_facet(root, str(b.get("lang", "")), str(b.get("slug", "")), str(b.get("facet", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
                     return self._send(200, {"overall": aud.overall(d)})
@@ -357,7 +416,7 @@ def make_handler(root: Path, port_getter, dictionary: Path | None = None):
                     return self._send(200, {"overall": ct.overall(d)})
                 r = apply_review(root, str(b.get("lang", "")), str(b.get("theme", "")), str(b.get("key", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
                 return self._send(200, r)
-            except (ReviewError, ct.ContentError, aud.AudioError, gram.GrammarError, ValueError, AttributeError, KeyError, IndexError, TypeError) as e:
+            except (ReviewError, ct.ContentError, aud.AudioError, gram.GrammarError, un.CurriculumError, ValueError, AttributeError, KeyError, IndexError, TypeError) as e:
                 return self._send(400, {"error": str(e)})
     return H
 

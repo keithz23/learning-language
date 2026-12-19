@@ -1,0 +1,306 @@
+{
+ "slug": "en-time-and-appointments",
+ "language": "en",
+ "unitKey": "en.time-and-appointments",
+ "title": "Time, schedules and appointments",
+ "titleVi": "Giờ giấc, lịch trình và cuộc hẹn",
+ "order": 5,
+ "goal": {
+  "key": "en.goal-everyday",
+  "title": "Everyday English",
+  "titleVi": "Tiếng Anh hằng ngày",
+  "summaryVi": "Giao tiếp cơ bản trong những tình huống quen thuộc hằng ngày."
+ },
+ "path": {
+  "key": "en.path-foundation",
+  "title": "English foundation path",
+  "titleVi": "Lộ trình tiếng Anh nền tảng",
+  "summaryVi": "Các bài học ngắn theo chủ đề, từ giới thiệu bản thân đến lịch hẹn và kế hoạch."
+ },
+ "level": {
+  "key": "en.level-foundation-2",
+  "title": "Foundation 2",
+  "titleVi": "Nền tảng 2",
+  "label": "Foundation 2",
+  "order": 2
+ },
+ "prerequisites": [
+  "en.food-and-shopping"
+ ],
+ "objectives": [
+  "Nói giờ và ngày với at, on, in.",
+  "Nói về kế hoạch với will và be going to.",
+  "Đặt hoặc đổi một cuộc hẹn đơn giản.",
+  "Đọc và nghe đoạn văn về khám bệnh và kế hoạch cuối tuần."
+ ],
+ "noteLocal": null,
+ "lessons": [
+  {
+   "key": "words-and-grammar",
+   "title": "Words and grammar",
+   "titleVi": "Từ vựng và ngữ pháp",
+   "activities": [
+    {
+     "key": "core-words",
+     "kind": "vocab",
+     "titleVi": "Từ vựng chính",
+     "estMinutes": 6,
+     "words": [
+      {
+       "surface": "appointment",
+       "headword": "appointment",
+       "lexemeRef": "b178d2c0-490f-5162-839d-6aeeec182bcd"
+      },
+      {
+       "surface": "doctor",
+       "headword": "doctor",
+       "lexemeRef": "3177bf6f-c40d-5f7c-8d6a-d90abbaba6d1"
+      },
+      {
+       "surface": "tomorrow",
+       "headword": "tomorrow",
+       "pos": "adverb",
+       "lexemeRef": "9ebdad22-561e-5cdb-946f-1ad671c383f0"
+      },
+      {
+       "surface": "weekend",
+       "headword": "weekend",
+       "lexemeRef": "974c866f-0736-51cc-8c79-198f0bda87d4"
+      },
+      {
+       "surface": "Sunday",
+       "headword": "Sunday",
+       "lexemeRef": "546189bc-bf87-5056-aa7b-40b9d1516ded"
+      },
+      {
+       "surface": "Monday",
+       "headword": "Monday",
+       "lexemeRef": "d82aacc4-c4a9-51e9-8667-66653fcdfa98"
+      },
+      {
+       "surface": "o'clock",
+       "headword": "o'clock",
+       "lexemeRef": "ade4cd30-b4fb-5554-85fe-a895366fbd1a"
+      },
+      {
+       "surface": "early",
+       "headword": "early",
+       "pos": "adverb",
+       "lexemeRef": "796b4954-6ba7-5e37-b61d-5b0b25c1f8ee"
+      },
+      {
+       "surface": "late",
+       "headword": "late",
+       "pos": "adverb",
+       "lexemeRef": "9bdd6598-61e5-55e2-94f1-ebf56796a028"
+      },
+      {
+       "surface": "meet",
+       "headword": "meet",
+       "lexemeRef": "204156c4-e3ed-5b51-8765-b57666dd2af6"
+      },
+      {
+       "surface": "plan",
+       "headword": "plan",
+       "pos": "noun",
+       "lexemeRef": "e7c49aa1-76b4-5a90-b084-60b706082cd2"
+      },
+      {
+       "surface": "ready",
+       "headword": "ready",
+       "lexemeRef": "768736c0-9f07-535f-a79f-d1659d1f315b"
+      }
+     ]
+    },
+    {
+     "key": "g1",
+     "kind": "grammar",
+     "titleVi": "At, on, in cho giờ, ngày, nơi chốn",
+     "estMinutes": 7,
+     "concept": "en.prepositions-time-place"
+    },
+    {
+     "key": "g2",
+     "kind": "grammar",
+     "titleVi": "Will và be going to",
+     "estMinutes": 8,
+     "concept": "en.future-forms"
+    },
+    {
+     "key": "read1",
+     "kind": "reading",
+     "titleVi": "Đọc: At the doctor",
+     "estMinutes": 6,
+     "passage": "en-at-the-doctor"
+    }
+   ]
+  },
+  {
+   "key": "practice",
+   "title": "Reading, listening and output",
+   "titleVi": "Đọc, nghe và luyện tập",
+   "activities": [
+    {
+     "key": "listen1",
+     "kind": "listening",
+     "titleVi": "Nghe: At the doctor",
+     "estMinutes": 5,
+     "passage": "en-at-the-doctor"
+    },
+    {
+     "key": "read2",
+     "kind": "reading",
+     "titleVi": "Đọc: Weekend plans",
+     "estMinutes": 6,
+     "passage": "en-weekend-plans"
+    },
+    {
+     "key": "dict1",
+     "kind": "dictation",
+     "titleVi": "Chép chính tả: Weekend plans",
+     "estMinutes": 6,
+     "passage": "en-weekend-plans"
+    },
+    {
+     "key": "say1",
+     "kind": "speaking",
+     "titleVi": "Nói: đặt một cuộc hẹn",
+     "estMinutes": 5,
+     "prompt": "Role-play: make an appointment. Say the day, the time and the place.",
+     "promptVi": "Đóng vai: đặt một cuộc hẹn, nói ngày, giờ và địa điểm.",
+     "checklistVi": [
+      "Tôi nói ngày với on (on Monday).",
+      "Tôi nói giờ với at (at ten).",
+      "Tôi nói địa điểm.",
+      "Tôi dùng will hoặc be going to một lần."
+     ],
+     "modelExamples": [
+      "I would like an appointment on Monday.",
+      "Is ten o'clock OK?",
+      "I will be there at ten."
+     ]
+    },
+    {
+     "key": "write1",
+     "kind": "writing",
+     "titleVi": "Viết: kế hoạch cuối tuần",
+     "estMinutes": 8,
+     "prompt": "Write four sentences about your plans for the weekend.",
+     "promptVi": "Viết 4 câu về kế hoạch cuối tuần của bạn.",
+     "checklistVi": [
+      "Tôi dùng am/is/are going to hoặc will.",
+      "Tôi dùng on cho ngày và at cho giờ.",
+      "Sau will/going to là động từ nguyên mẫu.",
+      "Tôi đã đọc lại để sửa lỗi."
+     ],
+     "modelExamples": [
+      "On Saturday I am going to visit my friend.",
+      "We will meet at ten.",
+      "I am going to rest on Sunday."
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": {
+  "passPct": 70,
+  "criteriaVi": [
+   "Tôi dùng được at, on, in cho giờ, ngày và địa điểm.",
+   "Tôi nói được kế hoạch bằng will và be going to.",
+   "Tôi có thể đặt một cuộc hẹn đơn giản.",
+   "Tôi hiểu các đoạn văn về khám bệnh và kế hoạch cuối tuần."
+  ],
+  "items": [
+   {
+    "concept": "en.prepositions-time-place",
+    "exercise": "fill-2"
+   },
+   {
+    "concept": "en.prepositions-time-place",
+    "exercise": "error-id-1"
+   },
+   {
+    "concept": "en.prepositions-time-place",
+    "exercise": "order-1"
+   },
+   {
+    "concept": "en.future-forms",
+    "exercise": "mcq-1"
+   },
+   {
+    "concept": "en.future-forms",
+    "exercise": "fill-1"
+   },
+   {
+    "concept": "en.future-forms",
+    "exercise": "mcq-2"
+   },
+   {
+    "selfCheck": "Tôi có thể đặt một cuộc hẹn bằng tiếng Anh nói rõ ngày và giờ."
+   },
+   {
+    "selfCheck": "Tôi có thể viết 3 câu về kế hoạch cuối tuần của mình."
+   }
+  ]
+ },
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-20",
+  "note": "Original unit plan assembled from existing project drafts plus new prompts; a person must check objectives, sequencing, Vietnamese text, prompts and assessment before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "objectives": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "sequence": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "activities": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "assessment": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "local": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

@@ -93,3 +93,26 @@ APK inspection done without a device: contains `assets/pack/manifest.json` (pack
 | 60 | Home "Today's plan" | items with minutes and reasons; mistake retry appears after mistakes; done flags | PASS |
 | 61 | Dark mode review, long session, 40-minute plan | no clipping | NOT RUN |
 | 62 | Physical device, TalkBack (lesson, exercises, notebook, plan) | all of the above | NOT RUN |
+| 63 | Study > Learning path: both languages show Foundation units with prerequisites; Continue card opens the next activity | in order, locked units explain why | PASS (emulator): both languages list 5 Foundation-1 units; Continue opens the next activity; prerequisites shown; after passing unit 1 the Continue card moved to unit 2 |
+| 64 | Unit screen: open a vocab, grammar, reading and listening activity; Mark done / Skip / Undo; speaking and writing guided task | state follows real history; self-checks are not graded | PASS (emulator): vocab (EN 11 words; zh with pinyin), grammar and listening opened real lessons; speaking task showed checklist and model answers and finishing marked it done. Mark done works. Undo mark is now shown for every hand mark (fixed after this run; Undo NOT RE-RUN) |
+| 65 | Unit check: take it, then re-take; weak concepts listed | completed is not mastery; self-checks unscored | PASS (emulator): 6 questions (MCQ and fill), Passed 83% with a weak concept listed and unscored self-checks; the unit shows Assessment passed + Needs review (completed is not mastery). Re-take NOT RUN |
+| 66 | Goals: minutes, language priority (no fixed 60/40), target date, pause one language, path on/off | Home plan follows the settings | PASS (emulator): 45 min applied (41 of 45 min); English paused showed the pause note and only Chinese items; un-paused again. Target date and the path switch NOT RUN on device (unit-tested) |
+| 67 | Content packs: list all four kinds + curriculum; import; replace (confirm); remove older versions; remove (history kept warning) | installed list correct, user data intact | PASS (emulator): 5-6 packs listed with type/version/language/size/PREVIEW/dependencies; curriculum import by file picker; grammar replacement 20261220 to 20261221 with the older-version prompt (REMOVE), pack count unchanged; curriculum removal with the history-kept warning, then the path screen said No curriculum installed; re-import restored the path and the passed unit |
+| 68 | Interrupted install (force-stop during import), reopen | previous valid pack still works, no half-installed folder | NOT RUN on device (covered by crash-injection unit tests) |
+| 69 | Settings > Reset grammar progress | destructive confirm; cancel changes nothing | PASS (emulator): destructive confirm shown; Cancel left everything unchanged. Confirming the reset NOT RUN on device (resetGrammar is unit-tested) |
+| 70 | Matching exercise on a small screen (two columns) | both columns visible without scrolling at 6 pairs | PASS (emulator): a 3-pair zh match fits in two columns without scrolling; re-matching, matched summary and Check feedback work. 6 pairs NOT RUN |
+| 71 | Mistake Notebook: retry a missed reading question | opens only that question | NOT RUN on device (quiz `only=<ord>` added); needs a missed reading question in the notebook |
+| 72 | Dark mode, extended session on the new screens | no clipping | NOT RUN |
+| 73 | Physical device, TalkBack on path, unit, goals, packs | all of the above | NOT RUN |
+
+### Phase 11 notes (emulator `ClaudeTest`, not a physical device)
+- Exercise types seen on device this phase: multiple choice, fill, order, find-the-mistake, correct-the-sentence, match, build-a-sentence (self-assessed). Rewrite (transform) is covered by engine unit tests only and was NOT seen on device. A full zh-TW grammar lesson (6 steps) ran to the review screen.
+- Dark mode: path, settings and the reset dialog rendered legibly; the other new screens not reviewed in dark. Extended session NOT RUN.
+- Airplane mode NOT RUN this phase; the APK has no INTERNET permission (aapt and dumpsys: 0).
+- Interrupted install on device NOT RUN; the shared installer is covered by crash-injection tests at every step.
+
+### Phase 11 notes (emulator `ClaudeTest`, not a physical device)
+- Exercise types seen on device this phase: multiple choice, fill, order, find-the-mistake, correct-the-sentence, match, build-a-sentence (self-assessed). Rewrite (transform) is covered by engine unit tests only and was NOT seen on device. A full zh-TW grammar lesson (6 steps) ran to the review screen.
+- Dark mode: path, settings and the reset dialog rendered legibly; the other new screens were not reviewed in dark. Extended session NOT RUN.
+- Airplane mode NOT RUN this phase; the APK has no INTERNET permission (aapt and dumpsys both show none).
+- Interrupted install on device NOT RUN; the shared installer is covered by crash-injection tests at every step.

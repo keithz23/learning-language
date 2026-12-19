@@ -1,0 +1,295 @@
+{
+ "slug": "en-introductions",
+ "language": "en",
+ "unitKey": "en.introductions",
+ "title": "Introductions and personal information",
+ "titleVi": "Giới thiệu bản thân và thông tin cá nhân",
+ "order": 1,
+ "goal": {
+  "key": "en.goal-everyday",
+  "title": "Everyday English",
+  "titleVi": "Tiếng Anh hằng ngày",
+  "summaryVi": "Giao tiếp cơ bản trong những tình huống quen thuộc hằng ngày."
+ },
+ "path": {
+  "key": "en.path-foundation",
+  "title": "English foundation path",
+  "titleVi": "Lộ trình tiếng Anh nền tảng",
+  "summaryVi": "Các bài học ngắn theo chủ đề, từ giới thiệu bản thân đến lịch hẹn và kế hoạch."
+ },
+ "level": {
+  "key": "en.level-foundation-1",
+  "title": "Foundation 1",
+  "titleVi": "Nền tảng 1",
+  "label": "Foundation 1",
+  "order": 1
+ },
+ "prerequisites": [],
+ "objectives": [
+  "Chào hỏi và giới thiệu tên, nghề nghiệp, quốc gia bằng câu với am/is/are.",
+  "Hỏi và trả lời câu hỏi Yes/No đơn giản về bản thân.",
+  "Dùng a/an/the đúng ở mức cơ bản.",
+  "Đọc và nghe một đoạn văn ngắn giới thiệu gia đình."
+ ],
+ "noteLocal": null,
+ "lessons": [
+  {
+   "key": "words-and-grammar",
+   "title": "Words and grammar",
+   "titleVi": "Từ vựng và ngữ pháp",
+   "activities": [
+    {
+     "key": "core-words",
+     "kind": "vocab",
+     "titleVi": "Từ vựng chính",
+     "estMinutes": 6,
+     "words": [
+      {
+       "surface": "name",
+       "headword": "name",
+       "pos": "noun",
+       "lexemeRef": "4ec56ae0-d41e-5ee5-a2eb-98663c93f474"
+      },
+      {
+       "surface": "teacher",
+       "headword": "teacher",
+       "lexemeRef": "d1010559-abf6-5c9b-a54f-384ab79911f5"
+      },
+      {
+       "surface": "nurse",
+       "headword": "nurse",
+       "pos": "noun",
+       "lexemeRef": "c91f9b8d-0b33-56c7-854f-8ae43c01f717"
+      },
+      {
+       "surface": "student",
+       "headword": "student",
+       "lexemeRef": "68883313-487a-5d90-8dac-2290e3f80fb9"
+      },
+      {
+       "surface": "family",
+       "headword": "family",
+       "lexemeRef": "26f734da-41ed-593a-9d91-75c19a904479"
+      },
+      {
+       "surface": "father",
+       "headword": "father",
+       "lexemeRef": "8c9f7dca-abb0-51cc-8b08-d98431e1beb0"
+      },
+      {
+       "surface": "mother",
+       "headword": "mother",
+       "lexemeRef": "cfc4a953-492f-5494-906f-2651689de963"
+      },
+      {
+       "surface": "sister",
+       "headword": "sister",
+       "lexemeRef": "6e573221-e2d4-5382-9231-57e927a706ba"
+      },
+      {
+       "surface": "brother",
+       "headword": "brother",
+       "lexemeRef": "84809ef5-c9df-51e1-8f09-7bc8372f12c9"
+      },
+      {
+       "surface": "friend",
+       "headword": "friend",
+       "lexemeRef": "9c9f2d53-8333-5ba5-afa3-18907047e1fc"
+      },
+      {
+       "surface": "country",
+       "headword": "country",
+       "lexemeRef": "17ae6444-3aff-5d77-b6a9-4c9fc79cbf52"
+      },
+      {
+       "surface": "age",
+       "headword": "age",
+       "lexemeRef": "29125bcc-7711-522a-a8cb-619c8c5f7b88"
+      }
+     ]
+    },
+    {
+     "key": "g1",
+     "kind": "grammar",
+     "titleVi": "Present simple với be (am/is/are)",
+     "estMinutes": 8,
+     "concept": "en.present-simple"
+    },
+    {
+     "key": "g2",
+     "kind": "grammar",
+     "titleVi": "Mạo từ a, an, the",
+     "estMinutes": 7,
+     "concept": "en.articles"
+    },
+    {
+     "key": "read1",
+     "kind": "reading",
+     "titleVi": "Đọc: My family",
+     "estMinutes": 6,
+     "passage": "en-my-family"
+    }
+   ]
+  },
+  {
+   "key": "practice",
+   "title": "Reading, listening and output",
+   "titleVi": "Đọc, nghe và luyện tập",
+   "activities": [
+    {
+     "key": "listen1",
+     "kind": "listening",
+     "titleVi": "Nghe: My family",
+     "estMinutes": 5,
+     "passage": "en-my-family"
+    },
+    {
+     "key": "dict1",
+     "kind": "dictation",
+     "titleVi": "Chép chính tả: My family",
+     "estMinutes": 6,
+     "passage": "en-my-family"
+    },
+    {
+     "key": "say1",
+     "kind": "speaking",
+     "titleVi": "Nói: giới thiệu bản thân",
+     "estMinutes": 5,
+     "prompt": "Introduce yourself: say your name, your job or school, and one person in your family.",
+     "promptVi": "Hãy tự giới thiệu: tên, nghề nghiệp hoặc trường học và một người trong gia đình.",
+     "checklistVi": [
+      "Tôi đã nói tên của mình.",
+      "Tôi dùng am/is/are đúng.",
+      "Tôi nói được nghề nghiệp hoặc việc học của mình.",
+      "Tôi đã nhắc đến một người trong gia đình."
+     ],
+     "modelExamples": [
+      "Hello, I am Lan. I am a student.",
+      "My mother is a nurse.",
+      "I have one brother."
+     ]
+    },
+    {
+     "key": "write1",
+     "kind": "writing",
+     "titleVi": "Viết: 4 câu về gia đình",
+     "estMinutes": 8,
+     "prompt": "Write four short sentences about your family.",
+     "promptVi": "Viết 4 câu ngắn về gia đình của bạn.",
+     "checklistVi": [
+      "Mỗi câu bắt đầu bằng chữ hoa và kết thúc bằng dấu chấm.",
+      "Tôi dùng is/are đúng với chủ ngữ.",
+      "Tôi dùng a/an trước nghề nghiệp.",
+      "Tôi đã đọc lại để sửa lỗi."
+     ],
+     "modelExamples": [
+      "My father is a teacher.",
+      "I have a small family.",
+      "My sister is ten years old."
+     ]
+    }
+   ]
+  }
+ ],
+ "assessment": {
+  "passPct": 70,
+  "criteriaVi": [
+   "Tôi có thể nói và viết câu giới thiệu bản thân với am/is/are.",
+   "Tôi biết chọn a, an hoặc the trong câu đơn giản.",
+   "Tôi nhận ra các từ về gia đình và nghề nghiệp khi đọc và nghe.",
+   "Tôi chép lại được các câu ngắn trong đoạn văn."
+  ],
+  "items": [
+   {
+    "concept": "en.present-simple",
+    "exercise": "mcq-1"
+   },
+   {
+    "concept": "en.present-simple",
+    "exercise": "fill-1"
+   },
+   {
+    "concept": "en.present-simple",
+    "exercise": "mcq-2"
+   },
+   {
+    "concept": "en.articles",
+    "exercise": "a-an-1"
+   },
+   {
+    "concept": "en.articles",
+    "exercise": "a-an-2"
+   },
+   {
+    "concept": "en.articles",
+    "exercise": "the-2nd-mention"
+   },
+   {
+    "selfCheck": "Tôi có thể nói 3 câu giới thiệu bản thân mà không nhìn bài mẫu."
+   },
+   {
+    "selfCheck": "Tôi có thể viết 3 câu về gia đình mình với is/are đúng."
+   }
+  ]
+ },
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-20",
+  "note": "Original unit plan assembled from existing project drafts plus new prompts; a person must check objectives, sequencing, Vietnamese text, prompts and assessment before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "objectives": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "sequence": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "activities": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "assessment": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "local": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}
