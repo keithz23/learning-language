@@ -3,7 +3,10 @@ import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { addText, listTextSummaries, MAX_BODY, ReaderError } from "@/lib/reader";
-import { applyFilter, continueReading, facets, Filter, fromPassage, fromText, LibraryItem, NO_FILTER, progressOf, recentlyRead, sortLibrary, statusOf } from "@/lib/library";
+import { applyFilter, continueReading, facets, Filter, fromPassage, fromText, LibraryItem, NO_FILTER, progressOf, recentlyRead, sortLibrary, spokenTimeText, statusOf } from "@/lib/library";
+import { listeningMap } from "@/lib/listening";
+import { audioAvailability, installAudioPack } from "@/lib/audioPacks";
+import { listeningStats } from "@/lib/listening";
 import { listPassages } from "@/lib/readingPack";
 import { installReadingPack } from "@/lib/readingPacks";
 import { setBookmark, stateKey, stateMap } from "@/lib/readingState";
@@ -18,22 +21,25 @@ export default function Screen() {
   const { c, s } = useUi();
   const router = useRouter();
   const [items, setItems] = useState<LibraryItem[]>([]);
+  const [avail, setAvail] = useState<Map<string, { sentences: number; preview: boolean }>>(new Map());
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [mode, setMode] = useState<"read" | "listen">("read");
   const lang = settings?.mode ?? "en";
   const load = useCallback(async () => {
     if (state.status !== "ready") return;
-    const states = await stateMap(state.user, lang);
+    const states = mode === "listen" ? await listeningMap(state.user, lang) : await stateMap(state.user, lang);
     const all: LibraryItem[] = [];
     for (const pk of state.reading)
       for (const p of await listPassages(pk.db, pk.manifest, lang)) all.push(fromPassage(p, states.get(stateKey("pack", p.id))));
     for (const t of await listTextSummaries(state.user, lang)) all.push(fromText(t, t.chars, states.get(stateKey("text", t.id))));
     setItems(sortLibrary(all));
-  }, [state, lang]);
+    setAvail(mode === "listen" ? await audioAvailability() : new Map());
+  }, [state, lang, mode]);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   if (state.status === "loading" || state.status === "error") return <View style={s.screen} />;
   const save = async () => {
@@ -84,8 +90,18 @@ export default function Screen() {
       await reload();
     } catch (e: any) { setErr(String(e?.message ?? e)); }
   };
+  const importAudio = async () => {
+    setErr(null); setNote(null);
+    try {
+      const r = await File.pickFileAsync({ multipleFiles: true, mimeTypes: ["*/*"] });
+      if (r.canceled) return;
+      const m = await installAudioPack(r.result);
+      setNote(`Installed audio pack ${m.packId} ${m.packVersion}${m.fixture ? " (PREVIEW: unreviewed test audio)" : ""}.`);
+      await load();
+    } catch (e: any) { setErr(String(e?.message ?? e)); }
+  };
   const open = (i: LibraryItem) =>
-    router.push(i.kind === "pack" ? ({ pathname: "/passage/[id]", params: { id: i.id, pack: i.packId } } as any) : ({ pathname: "/text/[id]", params: { id: i.id } } as any));
+    mode === "listen" ? router.push({ pathname: "/listen/[id]", params: { id: i.id, pack: i.packId, kind: i.kind } } as any) : router.push(i.kind === "pack" ? ({ pathname: "/passage/[id]", params: { id: i.id, pack: i.packId } } as any) : ({ pathname: "/text/[id]", params: { id: i.id } } as any));
   const toggleSave = async (i: LibraryItem) => { await setBookmark(state.user, i.kind, i.id, i.lang, !i.state.bookmarked); await load(); };
   const shown = applyFilter(items, filter);
   const fx = facets(items);
@@ -99,16 +115,23 @@ export default function Screen() {
       <Text style={[s.chipText, on && { color: c.primary, fontWeight: "600" }]}>{label}</Text>
     </Pressable>
   );
+  const ListenSummary = ({ lang: l }: { lang: "en" | "zh" }) => {
+    const [st, setSt] = useState<Awaited<ReturnType<typeof listeningStats>> | null>(null);
+    React.useEffect(() => { if (state.status === "ready") void listeningStats(state.user, l).then(setSt); }, [l]);
+    if (!st || (!st.secondsListened && !st.completed && !st.dictations)) return <Text style={[s.muted, { marginBottom: 6 }]}>Listen to a reading read aloud by your device's voice, then try dictation or shadowing. Nothing leaves this phone.</Text>;
+    return <Text style={[s.muted, { marginBottom: 6 }]}>{st.secondsListened < 60 ? `${st.secondsListened} sec` : `${Math.round(st.secondsListened / 60)} min`} listened · {st.completed} finished{st.dictations ? ` · dictation ${st.dictationAccuracy}% over ${st.dictations} sentence${st.dictations === 1 ? "" : "s"}` : ""}</Text>;
+  };
   const Row = ({ item }: { item: LibraryItem }) => {
     const st = statusOf(item.state), pct = Math.round(progressOf(item.state) * 100);
-    const meta = [item.topicTitle, item.level, item.lengthText, item.timeText].filter(Boolean).join(" · ");
+    const meta = [item.topicTitle, item.level, item.lengthText, mode === "listen" ? spokenTimeText(item.spokenMinutes) : item.timeText].filter(Boolean).join(" · ");
     return (
       <View style={[s.row, { flexDirection: "row", alignItems: "center" }]}>
         <Pressable style={{ flex: 1, minHeight: 48 }} accessibilityRole="button" onPress={() => open(item)}
-          accessibilityLabel={`Open ${item.title}. ${item.kind === "pack" ? "Built-in" : "Your text"}.${st === "done" ? " Finished." : st === "inProgress" ? ` ${pct} percent read.` : ""}`}>
-          <Text style={s.lemma} numberOfLines={2}>{item.title}</Text>
+          accessibilityLabel={`${mode === "listen" ? "Listen to" : "Open"} ${item.title}. ${item.kind === "pack" ? "Built-in" : "Your text"}.${item.unreviewed ? " Unreviewed draft." : ""}${st === "done" ? " Finished." : st === "inProgress" ? ` ${pct} percent ${mode === "listen" ? "heard" : "read"}.` : ""}`}>
+          <Text style={s.lemma} numberOfLines={2}>{item.title}{item.unreviewed ? "  [UNREVIEWED]" : ""}</Text>
           {item.subtitle ? <Text style={s.muted} numberOfLines={1}>{item.subtitle}</Text> : null}
           <Text style={s.muted}>{item.kind === "text" ? `Your text · ${meta}` : meta}</Text>
+          {mode === "listen" ? <Text style={s.muted}>{(() => { const a = item.kind === "pack" ? avail.get(item.id) : undefined; return a ? `Audio pack: ${a.sentences} sentence clip${a.sentences === 1 ? "" : "s"}${a.preview ? " (PREVIEW, machine-generated, unreviewed)" : ""} · device voice for the rest` : "Audio: your device's voice"; })()}</Text> : null}
           {st !== "new" ? (
             <View style={{ flexDirection: "row", alignItems: "center", marginTop: 4 }}>
               <View style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: c.chip }}><View style={{ width: `${pct}%`, height: 4, borderRadius: 2, backgroundColor: c.primary }} /></View>
@@ -116,10 +139,10 @@ export default function Screen() {
             </View>
           ) : null}
         </Pressable>
-        <Pressable onPress={() => void toggleSave(item)} accessibilityRole="button" hitSlop={8} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}
+        {mode === "read" ? <Pressable onPress={() => void toggleSave(item)} accessibilityRole="button" hitSlop={8} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}
           accessibilityLabel={item.state.bookmarked ? `Remove ${item.title} from saved` : `Save ${item.title}`} accessibilityState={{ selected: item.state.bookmarked }}>
           <Ionicons name={item.state.bookmarked ? "bookmark" : "bookmark-outline"} size={24} color={item.state.bookmarked ? c.primary : c.muted} />
-        </Pressable>
+        </Pressable> : null}
       </View>
     );
   };
@@ -131,14 +154,19 @@ export default function Screen() {
         renderItem={({ item }) => <Row item={item} />}
         ListHeaderComponent={
           <View>
+            <View style={{ flexDirection: "row", marginBottom: 8 }}>
+              <Chipbtn label="Read" on={mode === "read"} press={() => setMode("read")} />
+              <Chipbtn label="Listen" on={mode === "listen"} press={() => setMode("listen")} />
+            </View>
+            {mode === "listen" ? <ListenSummary lang={lang} /> : null}
             {resume ? (
-              <Pressable style={[s.card, { borderColor: c.primary }]} accessibilityRole="button" accessibilityLabel={`Continue reading ${resume.title}`} onPress={() => open(resume)}>
-                <Text style={s.section}>Continue reading</Text>
+              <Pressable style={[s.card, { borderColor: c.primary }]} accessibilityRole="button" accessibilityLabel={`${mode === "listen" ? "Continue listening to" : "Continue reading"} ${resume.title}`} onPress={() => open(resume)}>
+                <Text style={s.section}>{mode === "listen" ? "Continue listening" : "Continue reading"}</Text>
                 <Text style={s.h2} numberOfLines={2}>{resume.title}</Text>
-                <Text style={s.muted}>{Math.round(progressOf(resume.state) * 100)}% read</Text>
+                <Text style={s.muted}>{Math.round(progressOf(resume.state) * 100)}% {mode === "listen" ? "heard" : "read"}</Text>
               </Pressable>
             ) : null}
-            {recent.length ? <Text style={s.muted}>Recently read: {recent.map((i) => i.title).join(" · ")}</Text> : null}
+            {recent.length ? <Text style={s.muted}>{mode === "listen" ? "Recently played" : "Recently read"}: {recent.map((i) => i.title).join(" · ")}</Text> : null}
             <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 10 }}>
               {(["all", "builtin", "mine", "saved"] as const).map((k) => (
                 <Chipbtn key={k} label={{ all: "All", builtin: "Built-in", mine: "My texts", saved: "Saved" }[k]} on={filter.scope === k} press={() => setFilter({ ...filter, scope: k })} />
@@ -159,6 +187,7 @@ export default function Screen() {
             <Button label="Paste text" onPress={() => setAdding(true)} />
             <Button label="Import a .txt file" kind="plain" onPress={() => void importTxt()} />
             <Button label="Import a reading pack" kind="plain" onPress={() => void importPack()} />
+            {mode === "listen" ? <Button label="Import an audio pack" kind="plain" onPress={() => void importAudio()} /> : null}
             {note ? <Text style={[s.muted, { marginTop: 8 }]}>{note}</Text> : null}
             {err ? <Text style={s.err}>{err}</Text> : null}
             {rIssues.length ? <Text style={[s.muted, { marginTop: 8 }]}>Skipped {rIssues.length} reading pack(s): {rIssues[0].message}</Text> : null}

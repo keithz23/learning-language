@@ -158,3 +158,15 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - `sweepInterrupted` and the interrupted-install path are not covered by an automated or device test (needs a debuggable build or an injectable file layer).
 - Watch item: RN `onHostPause` assertion (see STATUS); retest on a physical device.
 
+
+## Phase 9 follow-ups (2026-12-20)
+- **Content blockers (unchanged):** no passage is approved; no *recorded* audio exists (production audio must be recorded and reviewed, with a licence the owner sets). TTS preview audio cannot ship.
+- **Device checks NOT RUN:** physical phone (voice quality, microphone hardware, audio focus with other apps, Bluetooth), TalkBack on the player/dictation/shadowing screens, and a real second TTS engine. Only the emulator (Google TTS) was exercised.
+- zh-TW voice status read "listed but not downloaded yet" on first query on the emulator and "working offline" a moment later (engine initialising); the screen has *Check again*, but the first read could be re-polled automatically.
+- TTS pause = stop (resume re-speaks the sentence); no word timing. A recorded-audio pack removes both limits (sentence files) but word-level sync would still need reviewed timing data.
+- Passage-level audio clips are stored but unused (no verified boundaries); revisit with reviewed timings.
+- Dictation: Chinese per-character diff lists every character of a wholly-missing sentence (noisy); consider collapsing runs. English homophones are not detected; no spelling hints.
+- Shadowing: no waveform, no side-by-side; no export of recordings (deliberate).
+- Audio pack management UI (list/remove) not built; `removeAudioPack` exists. No audio-cache size limit (cache folder is OS-managed and cleared by `clearAudioCache`).
+- Interrupted *audio* pack install uses the same tested planner; a device run is still NOT RUN (APK not debuggable).
+- Watch item (kept): RN `onHostPause` assertion; not reproduced in Phase 9 lifecycle runs either.

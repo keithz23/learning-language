@@ -20,6 +20,7 @@ from etl import learning as learning_mod
 from etl import reading as reading_mod
 from etl import curriculum as curriculum_mod
 from etl import content as content_mod
+from etl import audio as audio_mod
 from etl import review as review_mod
 from etl import oewn as oewn_mod
 
@@ -357,6 +358,69 @@ def run_validate_reading(args) -> int:
     return 0
 
 
+def run_audio(args) -> int:
+    """Phase 9: audio review drafts (curriculum/audio) and audio packs. register / validate / coverage / build / check-pack."""
+    root = Path(args.root)
+    if args.action == "coverage":
+        print(json.dumps(audio_mod.coverage(root), indent=1, sort_keys=True))
+        return 0
+    if args.action == "check-pack":
+        rep = audio_mod.validate_audio_pack(Path(args.pack), Path(args.reading_pack) if args.reading_pack else None, require_real=args.require_real)
+        print(json.dumps(rep, sort_keys=True))
+        return 0
+    if args.action == "register":
+        import hashlib
+        import wave
+        if not (args.lang and args.slug and args.locale and args.origin and args.clips_dir and args.license and args.attribution and args.source):
+            raise UsageError("register needs --lang --slug --locale --origin --clips-dir --license --attribution --source")
+        src = Path(args.clips_dir)
+        dest = Path(root) / "audio" / args.lang / args.slug
+        dest.mkdir(parents=True, exist_ok=True)
+        clips = []
+        for f in sorted(src.glob("*.wav")):
+            stem = f.stem
+            so = None if stem == "whole" else int(stem)
+            with wave.open(str(f), "rb") as w:
+                dur = int(1000 * w.getnframes() / w.getframerate())
+            shutil.copyfile(f, dest / f.name)
+            clips.append({"sentenceOrd": so, "file": f"{args.slug}/{f.name}", "format": "wav", "durationMs": max(1, dur),
+                          "sha256": hashlib.sha256(f.read_bytes()).hexdigest()})
+        d = {"slug": args.slug, "language": args.lang, "locale": args.locale, "origin": args.origin, "license": args.license, "attribution": args.attribution,
+             "source": args.source, "speaker": args.speaker, "voice": args.voice, "engine": args.engine, "reviews": audio_mod.new_reviews(), "clips": clips}
+        audio_mod.save(root, d)
+        print(f"registered {len(clips)} clips for {args.lang}/{args.slug} (all review facets pending)")
+        return 0
+    bad = 0
+    drafts = [audio_mod.load(root, lg, sl) for lg in audio_mod.LOCALES for sl in audio_mod.list_slugs(root, lg)]
+    for d in drafts:
+        for p in audio_mod.validate_draft(d) + audio_mod.verify_files(root, d):
+            print(f"{d.get('language')}/{d.get('slug')}: {p}")
+            bad += 1
+    if args.action == "validate":
+        print(f"{len(drafts)} audio drafts, {bad} problems")
+        return 1 if bad else 0
+    if bad:
+        raise PackError("fix the problems above first")
+    if not args.reading_pack:
+        raise UsageError("--reading-pack is required (the reading pack the clips belong to)")
+    rm = json.loads((Path(args.reading_pack) / "manifest.json").read_text(encoding="utf-8"))
+    ref = {"packId": rm["packId"], "minPackVersion": rm["packVersion"]}
+    import sqlite3 as _sq
+    con = _sq.connect(f"file:{Path(args.reading_pack) / 'reading.sqlite'}?mode=ro", uri=True)
+    try:
+        passages = {r[0] for r in con.execute("SELECT id FROM passage")}
+    finally:
+        con.close()
+    spec, included, skipped = audio_mod.assemble(root, pack_id=args.pack_id, pack_version=args.pack_version, reading_ref=ref, preview=args.preview, passages=passages)
+    for x in skipped:
+        print(f"skipped (not approved recorded audio): {x}")
+    if not spec["clips"]:
+        raise PackError("no audio to build: nothing is approved" + ("" if args.preview else " (use --preview for a labelled test pack)"))
+    out = audio_mod.build_audio_pack(Path(args.store), spec, Path(root) / "audio", reading_pack_dir=Path(args.reading_pack))
+    print(f"built {out} ({len(included)} passages, {len(spec['clips'])} clips{', PREVIEW fixture' if args.preview else ''})")
+    return 0
+
+
 def run_content(args) -> int:
     """Content track: validate / resolve / coverage / build reading packs from reviewable drafts (curriculum/reading)."""
     root = Path(args.root)
@@ -524,6 +588,19 @@ def main(argv=None) -> int:
     ct.add_argument("--pack-id", default="reading-original")
     ct.add_argument("--pack-version", default=None)
     ct.add_argument("--preview", action="store_true", help="UNREVIEWED drafts into a labelled fixture pack for sideloading onto a test device")
+    au = sub.add_parser("audio", help="Phase 9: audio review drafts (curriculum/audio) and audio packs")
+    au.add_argument("action", choices=["register", "validate", "coverage", "build", "check-pack"])
+    au.add_argument("--root", default="curriculum")
+    au.add_argument("--store", default="processed")
+    au.add_argument("--pack-id", default="audio-original")
+    au.add_argument("--pack-version", default=None)
+    au.add_argument("--reading-pack", help="reading pack directory the clips belong to")
+    au.add_argument("--pack", help="check-pack: audio pack directory")
+    au.add_argument("--require-real", action="store_true")
+    au.add_argument("--preview", action="store_true", help="UNREVIEWED/generated audio into a labelled fixture pack for a test device")
+    for a_, h_ in (("--lang", "en|zh"), ("--slug", "passage slug"), ("--locale", "en-US|en-GB|zh-TW"), ("--origin", "recorded|tts-generated"), ("--clips-dir", "folder of <ord>.wav and/or whole.wav"),
+                   ("--license", ""), ("--attribution", ""), ("--source", ""), ("--speaker", ""), ("--voice", ""), ("--engine", "")):
+        au.add_argument(a_, help=h_ or None)
     cu = sub.add_parser("curriculum", help="generate/validate/summarize English starter lists (slice C)")
     cu.add_argument("--candidates", default="curriculum/en/_candidates")
     cu.add_argument("--out", default="curriculum/en")
@@ -561,6 +638,10 @@ def main(argv=None) -> int:
             if args.action == "build" and not args.pack_version:
                 args.pack_version = datetime.date.today().strftime("%Y%m%d")
             return run_content(args)
+        if args.cmd == "audio":
+            if args.action == "build" and not args.pack_version:
+                args.pack_version = datetime.date.today().strftime("%Y%m%d")
+            return run_audio(args)
         if args.cmd == "build-reading":
             return run_build_reading(args)
         if args.cmd == "validate-reading":

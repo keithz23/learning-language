@@ -81,3 +81,9 @@ ETL Python on Mac builds portable pack. Android only validates/reads pack; use p
 ## Authored reading content (Phase 8 content track)
 Original passages are authored as reviewable drafts in `curriculum/reading/<lang>/<slug>.json` and assembled into a reading pack (`reading.sqlite` v1) by `etl.content` + `etl.reading`. Draft fields beyond the pack schema (`grammar`, `audio`, `explanationVi`) are validated and kept, not packed. Evidence: vocabulary references and questions ship as `reviewed` only after a named person approved that facet; sentence translations (Vietnamese) likewise. `generated` never ships. AI-assisted drafts record `generation.method`; the curated level is `reading-curated` / "Reading (curated)" with labels `Beginner 1|2`. See `docs/CONTENT_REVIEW.md`.
 
+
+## Audio packs and listening data (Phase 9)
+- `audio.sqlite` + `manifest.json` (`packKind: "audio"`, formatVersion 1, schemaVersion 1) is a separate pack kind. Clips point at reading passages by stable id and sentence ord; `reading.sqlite` v1 is unchanged. Licensing/provenance per clip is mandatory. A production pack holds only approved, **recorded** audio; machine-generated (`tts-generated`) or unreviewed audio exists only in a labelled fixture/preview pack, which the bundling gate refuses. Locales: en-US, en-GB, zh-TW (zh-CN never substitutes). Details and review flow: `docs/AUDIO_PACKS.md`.
+- Evidence class `generated` is never shipped: that now also covers synthesized speech.
+- `user.sqlite` v8 (`008_listening.sql`, additive): `listening_state`, `dictation_attempt`, `shadow_recording` (metadata only; recordings are private files on the device and never leave it). Listening time reuses `study_session`.
+- Recordings and pronunciation: no score or accuracy claim is stored or shown.

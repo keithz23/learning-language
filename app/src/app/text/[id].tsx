@@ -5,6 +5,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "@/lib/AppContext";
 import { deleteText, getText, ReaderText, splitSentences } from "@/lib/reader";
 import { forget } from "@/lib/readingState";
+import { forgetListening } from "@/lib/listening";
+import { removeRecordingFile } from "@/lib/audio/platform";
 import { LookupSheet } from "@/components/LookupSheet";
 import { ParaText, ReadPara, ReadSentence, ReaderControls, SentenceSheet, useReaderData, useReaderPrefs } from "@/components/Reader";
 import { useProgress } from "@/components/useProgress";
@@ -39,7 +41,7 @@ export default function TextScreen() {
   const remove = () =>
     Alert.alert("Delete this text?", "Saved words and flashcards are not affected.", [
       { text: "Cancel", style: "cancel" },
-      { text: "Delete", style: "destructive", onPress: () => void forget(state.user, "text", text.id).then(() => deleteText(state.user, text.id)).then(() => router.back()) },
+      { text: "Delete", style: "destructive", onPress: () => void forget(state.user, "text", text.id).then(() => forgetListening(state.user, "text", text.id, removeRecordingFile)).then(() => deleteText(state.user, text.id)).then(() => router.back()) },
     ]);
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>

@@ -1,6 +1,9 @@
 // Installed learning packs on the device: install (verified, atomic) and open (read-only). Platform glue; the
 // parsing/validation rules live in learningPack.ts (tested in Node). A broken or incompatible pack is skipped, never fatal.
 import { Directory, File, Paths } from "expo-file-system";
+import { guardInstall } from "./packSweep.ts";
+import { sweepInterrupted } from "./packFs.ts";
+export { sweepInterrupted };
 import * as SQLite from "expo-sqlite";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
@@ -24,20 +27,6 @@ async function openChecked(dir: Directory, manifest: LearningManifest): Promise<
   }
 }
 
-/**
- * Clean up what an install cut short (app killed, storage full) leaves behind: `.tmp-*` staging folders, and a version folder with no
- * manifest (the manifest is written last, so such a folder never held a usable pack). Holds no user data. Failures are ignored: the next launch retries.
- */
-export function sweepInterrupted(root: Directory): void {
-  try {
-    for (const d of root.list()) {
-      if (!(d instanceof Directory)) continue;
-      if (d.name.startsWith(".tmp-")) { d.delete(); continue; }
-      if (d.name.startsWith(".")) continue;
-      for (const v of d.list()) if (v instanceof Directory && !v.name.startsWith(".") && !new File(v, "manifest.json").exists) v.delete();
-    }
-  } catch {}
-}
 
 /** Open every installed learning pack that matches the active dictionary. Problems are returned, not thrown. */
 export async function loadLearningPacks(active: { packId: string; packVersion: string }): Promise<{ packs: OpenLearningPack[]; issues: LearningPackIssue[] }> {
@@ -81,7 +70,7 @@ async function sha256File(file: File): Promise<string> {
 }
 
 /** Install from the picked manifest.json + learning.sqlite. Verified in a temp folder first; an existing pack is never overwritten. */
-export async function installLearningPack(picked: File[], active: { packId: string; packVersion: string }): Promise<LearningManifest> {
+async function installLearningPackInner(picked: File[], active: { packId: string; packVersion: string }): Promise<LearningManifest> {
   const mf = picked.find((f) => f.name === "manifest.json"), dbf = picked.find((f) => f.name === "learning.sqlite");
   if (!mf || !dbf) throw new LearningPackError("Select both manifest.json and learning.sqlite.");
   const mtext = await mf.text();
@@ -126,7 +115,7 @@ export function removeLearningPack(packId: string, packVersion: string): void {
  * update with no user action. Absent folder = nothing bundled (the normal case until reviewed content exists). Manual import still works.
  * Problems are returned, never thrown. Pack versions the user imported are never replaced by a different pack id.
  */
-export async function installBundledLearningPacks(active: { packId: string; packVersion: string }): Promise<LearningPackIssue[]> {
+async function installBundledLearningPacksInner(active: { packId: string; packVersion: string }): Promise<LearningPackIssue[]> {
   const issues: LearningPackIssue[] = [];
   const root = new Directory(Paths.bundle, "learning-packs");
   if (!root.exists) return issues;
@@ -150,3 +139,9 @@ export async function installBundledLearningPacks(active: { packId: string; pack
   }
   return issues;
 }
+
+/** Runs with the install guard on, so a concurrent sweep cannot delete this install's half-written folder. */
+export const installLearningPack = (picked: File[], active: { packId: string; packVersion: string }): Promise<LearningManifest> => guardInstall(() => installLearningPackInner(picked, active));
+
+/** Runs with the install guard on, so a concurrent sweep cannot delete this install's half-written folder. */
+export const installBundledLearningPacks = (active: { packId: string; packVersion: string }): Promise<LearningPackIssue[]> => guardInstall(() => installBundledLearningPacksInner(active));

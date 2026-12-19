@@ -59,3 +59,21 @@ APK inspection done without a device: contains `assets/pack/manifest.json` (pack
 | 35 | Interrupted reading-pack install recovery | next launch removes `.tmp-*` and manifest-less folders | NOT RUN (APK not debuggable; code added, untested) |
 | 36 | Physical device, TalkBack | all of the above | NOT RUN |
 
+
+## Phase 9 additions (emulator, 2026-12-20, APK p9a)
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 37 | Read tab > Listen: library | Listen chip, UNREVIEWED tags, "about N min spoken", per-item audio line | PASS |
+| 38 | Open a zh draft, Play | zh-TW voice reported; sentence highlight advances; pause/resume | PASS (voice status first read "listed but not downloaded", then "reported offline" after init; see BACKLOG) |
+| 39 | Airplane mode ON, play an English text through the device voice | plays, sentence index advances | PASS (airplane_mode_on=1; en-US voice reported offline) |
+| 40 | Dictation, wrong answer | accuracy, missing/wrong/extra listed with labels, attempt number | PASS (zh, answer "abc": 0%, characters listed as missing) |
+| 41 | Shadowing, press Record | Android permission prompt appears only now; Deny shows a graceful message and everything else works | PASS |
+| 42 | Allow, record, stop, play back | take appears with duration; plays | PASS |
+| 43 | Recording, press Home, return | recording ended, no recording in background, take kept | PASS (after fix: take saved with a note) |
+| 44 | Import the PREVIEW audio pack (91 clips) via the picker, open a passage | "PREVIEW audio: machine-generated and not reviewed" shown; clips play through the file player | PASS |
+| 45 | Settings > voices: Test voice / Check again / voice picker | status text, voices listed | PASS (list shown; audible output not judged by tooling) |
+| 46 | Home Listening card after use | finished / time / dictation accuracy | PASS |
+| 47 | Delete a recording, Delete all, delete a text with recordings | file and row removed | Unit-tested (`listening.test.ts`); on-device delete tap NOT RUN |
+| 48 | Restart persistence of listening position and attempts | resumes at the sentence reached | PASS ("Continue listening … 50% heard" after relaunch) |
+| 49 | Interrupted audio/reading pack install recovery | cleanup keeps valid packs | Planner unit-tested; device run NOT RUN |
+| 50 | Physical device, TalkBack, Bluetooth audio | all of the above | NOT RUN |

@@ -12,6 +12,7 @@ import { englishLevelProgress, EnLevel } from "@/lib/learn";
 import { getLastLesson, lessonsCompleted, LastLesson } from "@/lib/lessons";
 import { prefsFor, startOfLocalDay } from "@/lib/logic";
 import { minutesText, readingStats, ReadingStats } from "@/lib/readingStats";
+import { commonErrors, listeningStats, ListeningStats } from "@/lib/listening";
 
 export default function Home() {
   const { c, s } = useUi();
@@ -20,6 +21,7 @@ export default function Home() {
   const top = useSafeAreaInsets().top;
   const [learn, setLearn] = useState<{ saved: number; total: number; lessons: number; last: LastLesson | null } | null>(null);
   const [reading, setReading] = useState<{ week: ReadingStats; total: ReadingStats } | null>(null);
+  const [listening, setListening] = useState<{ week: ListeningStats; total: ListeningStats; errors: Array<{ word: string; count: number }> } | null>(null);
   const [stats, setStats] = useState<{ today: number; streak: number; due: number; fresh: number; decks: number } | null>(null);
   useFocusEffect(
     useCallback(() => {
@@ -37,6 +39,7 @@ export default function Home() {
         let lp = { saved: 0, total: 0 };
         if (settings.mode === "en" && state.status === "ready") lp = (await englishLevelProgress(state.content, state.user))[settings.levelEn as EnLevel];
         setReading({ week: await readingStats(state.user, settings.mode, new Date(now.getTime() - 7 * 86400000)), total: await readingStats(state.user, settings.mode) });
+        setListening({ week: await listeningStats(state.user, settings.mode, new Date(now.getTime() - 7 * 86400000)), total: await listeningStats(state.user, settings.mode), errors: await commonErrors(state.user, settings.mode, 5) });
         setLearn({ ...lp, lessons, last });
         setStats({ today, streak, due: counts.total.due, fresh: counts.total.fresh, decks: counts.decks.length });
       })();
@@ -96,6 +99,17 @@ export default function Home() {
           </Text>
           {reading.week.wordsLookedUp || reading.week.wordsSaved ? <Text style={s.muted}>This week: {reading.week.wordsLookedUp} {reading.week.wordsLookedUp === 1 ? "word" : "words"} looked up, {reading.week.wordsSaved} saved</Text> : null}
           {reading.total.accuracy !== null ? <Text style={s.muted}>Comprehension questions: {reading.total.accuracy}% correct over {reading.total.quizzes} {reading.total.quizzes === 1 ? "quiz" : "quizzes"}</Text> : null}
+        </Pressable>
+      ) : null}
+      {listening && listening.total.completed + listening.total.inProgress + listening.total.sessions + listening.total.dictations + listening.total.shadowingSessions > 0 ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Listening this week. Open the listening library" style={s.card} onPress={() => router.push("/read")}>
+          <Text style={s.h2}>Listening</Text>
+          <Text style={[s.muted, { marginTop: 2 }]}>
+            {listening.total.completed} finished · {listening.total.inProgress} in progress{listening.week.secondsListened ? ` · ${minutesText(listening.week.secondsListened)} this week` : ""}
+          </Text>
+          {listening.total.dictationAccuracy !== null ? <Text style={s.muted}>Dictation: {listening.total.dictationAccuracy}% of words correct over {listening.total.dictations} {listening.total.dictations === 1 ? "sentence" : "sentences"}{listening.total.dictationRetries ? ` (${listening.total.dictationRetries} retries)` : ""}</Text> : null}
+          {listening.errors.length ? <Text style={s.muted}>Words you miss most: {listening.errors.map((e) => `${e.word} (${e.count})`).join(", ")}</Text> : null}
+          {listening.total.shadowingSessions ? <Text style={s.muted}>Shadowing: {listening.total.shadowingSessions} {listening.total.shadowingSessions === 1 ? "session" : "sessions"}, {listening.total.recordings} {listening.total.recordings === 1 ? "recording" : "recordings"} kept on this phone</Text> : null}
         </Pressable>
       ) : null}
       {stats ? (

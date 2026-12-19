@@ -10,8 +10,8 @@ import type { ReadingQuestion } from "../src/lib/readingPack.ts";
 const Q = (o: Partial<ReadingQuestion>): ReadingQuestion => ({ ord: 0, kind: "mcq", prompt: "p ____", explanation: "because", sentenceOrd: 0, lexemeRef: null,
   choices: [{ text: "A", correct: true }, { text: "B", correct: false }, { text: "C", correct: false }], ...o });
 
-test("schema is at v7 and the new tables are additive", async () => {
-  assert.equal(LATEST_USER_SCHEMA, 7);
+test("schema is at least v7 and the v7 tables are additive", async () => {
+  assert.ok(LATEST_USER_SCHEMA >= 7);
   const { db } = (await userDb()) as any;
   assert.deepEqual((await db.getAllAsync("PRAGMA table_info(quiz_result)")).map((c: any) => c.name), ["id", "source_id", "language_code", "correct", "total", "taken_at_utc"]);
   assert.equal((await db.getAllAsync("PRAGMA table_info(reading_event)")).length, 7);

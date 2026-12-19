@@ -35,3 +35,6 @@ python3 -m etl.cli content build --preview --pack-id reading-draft-preview ...  
 - A `--preview` pack is a fixture, non-redistributable, review line "UNREVIEWED DRAFT (preview only)", refused by `--require-real` and by the app's bundling gate. It is for sideloading onto a test device; the app labels the passage and its translations "UNREVIEWED".
 - The app is not told these are official levels; labels read "Reading (curated) Beginner N".
 - A qualified Traditional Chinese (Taiwan) reviewer and a Vietnamese reviewer are needed before any approval; the tool does not check that.
+
+## Audio review (Phase 9)
+Audio drafts (`curriculum/audio/<lang>/<slug>.json`) are reviewed at `/audio` in the same review tool: listen to each clip next to its sentence and approve the **audio** and **license** facets with your name. Only recorded audio can reach a production pack, and only when both facets are approved; machine-generated audio is never approved into production (`docs/AUDIO_PACKS.md`). No audio draft exists yet.

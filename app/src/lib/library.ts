@@ -12,7 +12,18 @@ export type LibraryItem = {
   topic: string | null; topicTitle: string | null; level: string | null; levelCurated: boolean;
   lengthText: string | null; timeText: string | null; createdAt: string | null; state: ReadState;
   packId?: string; // which installed reading pack holds a built-in passage
+  unreviewed: boolean; // a draft no person has reviewed yet (shown in both the reading and the listening library)
+  spokenMinutes: number | null; // estimated spoken length at normal speed
 };
+
+const WPM_EN = 140, CPM_ZH = 260; // spoken words per minute / characters per minute at 1x: a planning estimate, not a measurement
+/** Spoken length estimate in whole minutes (at least 1). Null if the size is unknown. */
+export function spokenMinutes(lang: Lang, units: number, unitKind: "word" | "char"): number | null {
+  if (!(units > 0)) return null;
+  const words = lang === "en" && unitKind === "char" ? units / 5.5 : units;
+  return Math.max(1, Math.round(lang === "en" ? words / WPM_EN : units / CPM_ZH));
+}
+export const spokenTimeText = (m: number | null): string | null => (m === null ? null : `about ${m} min spoken`);
 export type Status = "new" | "inProgress" | "done";
 
 export const statusOf = (s: ReadState): Status => (s.completedAt ? "done" : s.position > 0 ? "inProgress" : "new");
@@ -21,11 +32,13 @@ export const progressOf = (s: ReadState): number => (s.completedAt ? 1 : s.total
 
 export function fromPassage(p: PackPassage, state: ReadState = EMPTY_STATE): LibraryItem {
   return { kind: "pack", id: p.id, lang: p.lang, title: p.title, subtitle: p.titleAlt ?? p.summary, topic: p.topicSlug, topicTitle: p.topicTitle,
-    level: passageLevelText(p), levelCurated: p.curated, lengthText: lengthText(p), timeText: readingTimeText(p.estMinutes), createdAt: null, state, packId: p.packId };
+    level: passageLevelText(p), levelCurated: p.curated, lengthText: lengthText(p), timeText: readingTimeText(p.estMinutes), createdAt: null, state, packId: p.packId,
+    unreviewed: p.reviewedBy.startsWith("UNREVIEWED"), spokenMinutes: spokenMinutes(p.lang, p.unitCount, p.unitKind) };
 }
 export function fromText(t: Pick<ReaderText, "id" | "language_code" | "title" | "created_at_utc">, chars: number, state: ReadState = EMPTY_STATE): LibraryItem {
   return { kind: "text", id: t.id, lang: t.language_code, title: t.title, subtitle: null, topic: null, topicTitle: null, level: null, levelCurated: false,
-    lengthText: `${chars.toLocaleString("en-US")} characters`, timeText: null, createdAt: t.created_at_utc, state };
+    lengthText: `${chars.toLocaleString("en-US")} characters`, timeText: null, createdAt: t.created_at_utc, state,
+    unreviewed: false, spokenMinutes: spokenMinutes(t.language_code, chars, "char") };
 }
 
 export type Filter = { scope: "all" | "builtin" | "mine" | "saved"; topic: string | null; level: string | null; status: Status | "any" };

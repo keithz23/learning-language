@@ -181,3 +181,12 @@
 - **Not packed yet:** grammar references, audio/transcript references, Vietnamese explanations (kept in drafts for Phase 9/10 schema work).
 - **Original-content licence** is an owner decision (SOURCES.json entry `project-original-drafts`); the source release is `redistributable: false` until set.
 
+
+## 2026-12-20 Phase 9: listening, dictation, shadowing (owner: language-learning-engine; schema: language-sqlite-packs)
+- **One local native module, no new dependency.** expo-audio/expo-speech cannot build offline (media3 is not in the Gradle cache; installing would be an unapproved download), so `app/modules/learning-audio` wraps `TextToSpeech`, `MediaPlayer`, `MediaRecorder`. Gives honest voice facts (`isNetworkConnectionRequired`, `notInstalled`), a single engine, and `synthesizeToFile`.
+- **Voice policy:** en-US > en-GB > other English (labelled); zh **zh-TW only**, never silently zh-CN; "offline" claimed only when the platform reports it; the native `strictRegion` flag refuses a language-only zh match.
+- **Audio is its own pack kind** (not reading schema v2): no migration, v1 reading packs untouched; clips by stable passage id + sentence ord; sentence-level sync only (no invented word timing); production = approved recorded audio only.
+- **Dictation is deterministic and documented** (`docs/DICTATION.md`): weighted edit-distance alignment (substitution 3, gap 2), contractions accepted either way by default, Chinese per character, simplified never accepted unless the learner opts in.
+- **Microphone:** permission requested only on a Record tap; recording stops when the app backgrounds (the take is kept); no scores; recordings deletable individually, all at once, and with their text.
+- **Install safety:** `sweepInterrupted` is now a tested pure planner (`packSweep.ts`) and nothing is swept while an install runs in the process (`guardInstall`), so cleanup cannot delete an active or valid pack.
+- **Release gating unchanged:** all 20 draft passages stay pending; no audio draft exists; the preview audio pack is machine-generated, labelled PREVIEW in the UI, and refused for bundling.

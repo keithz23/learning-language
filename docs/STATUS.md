@@ -1,5 +1,33 @@
 # Status
 
+**Phase 9 (listening, dictation, shadowing) implemented 2026-12-20 on top of checkpoint `aaa5c72`; UNCOMMITTED, awaiting your approval. Latest APK: `dist/learning-language-p9a-debugsigned.apk` + optional PREVIEW audio pack `dist/phase9-audio-preview/` (with the existing `dist/phase8-draft-preview/`). Physical device and TalkBack NOT RUN. Phase 10 not started.**
+
+## Phase 9 — Listening, Dictation & Pronunciation (2026-12-20, slices A–G)
+Details: `docs/LISTENING.md` (provider, limits, privacy), `docs/DICTATION.md`, `docs/AUDIO_PACKS.md`; decisions in DECISIONS; follow-ups in BACKLOG; device steps 37–50.
+
+### Feature completion matrix
+| Slice | Result |
+|---|---|
+| A audio provider, platform TTS | DONE: local Kotlin module (TTS/MediaPlayer/MediaRecorder), voice policy (en-US>en-GB; zh-TW only), voice status + Test voice + Check again in Settings |
+| B listening library | DONE: Read/Listen toggle on the Read tab, language/topic/level filters, continue + recently played, per-language progress, UNREVIEWED tags, spoken-time estimate, audio-pack availability line |
+| C player and transcript | DONE: play/pause/stop/prev/next/replay, 0.6–1.5×, repeat sentence, A–B, continuous or one sentence, show/hide transcript, sentence highlight, long-press a sentence to play from it, tap-to-lookup + save into FSRS, position persisted |
+| D dictation | DONE: listen-only, replay, type, reveal, missing/wrong/extra report, accuracy, attempt history, retry missed, focus words to the dictionary; rules documented; zh per character, no silent simplified |
+| E shadowing | DONE: reference playback, record on tap (permission only then), indicator, playback, delete one/all, history; no scores |
+| F audio pack + review | DONE: `audio.sqlite` v1, builder, validator, CLI (`audio register/validate/coverage/build/check-pack`), review-server `/audio`, app installer + playback of clips; production = approved recorded only |
+| G analytics, regression, APK | DONE except device: Home Listening card, Read-tab summary, `sweepInterrupted` planner tested, install guard, regression green, APK built, emulator run |
+
+### Verification (this machine, 2026-12-20)
+- `npm test` 181/181 pass; `tsc --noEmit` clean; Python suite 507 tests OK (includes 20 new audio-pack tests).
+- Kotlin module compiled; release APK `dist/learning-language-p9a-debugsigned.apk`: 184,177,398 bytes (175.6 MiB, under the 210 MiB target), SHA-256 `3508fab02676c5860af5b9fab5ac056683b57edd3eb10c42c689972a81dce25a`, debug-signed (v2, CN=Android Debug), permissions: **RECORD_AUDIO only, no INTERNET**.
+- Rebuilt Phase 8 preview pack re-verified unchanged: manifest `c835fb37…05c2b`, reading.sqlite `3da098f5…658ff`.
+- PREVIEW audio pack (macOS `say` Samantha/Meijia, 91 clips, 10.5 MB, fixture, refs checked against the reading preview pack) installs and plays on the emulator.
+- Emulator (Google TTS, API arm64 AVD): library, listen, offline TTS with airplane mode ON, zh-TW voice, dictation, permission deny/allow, recording, playback, background-stops-recording, restart persistence, audio-pack import: PASS (see checklist 37–50). Found and fixed on the way: stale-token crash on first open, background-stopped recording not saved, stale "playing" icon after recording.
+
+### Remaining blockers
+- **Engineering:** none known on the emulator. NOT RUN: physical device, TalkBack, Bluetooth/audio-focus with other apps, a second TTS engine, on-device delete taps, interrupted-install device run.
+- **Content release:** unchanged and now larger: no passage approved (zh-TW and Vietnamese reviewers needed); no *recorded* audio exists, and only recorded+reviewed audio may enter a production pack (TTS output is preview only); the owner must set the licence of original content and recordings.
+- **Phase 10 readiness:** engineering ready to start (nothing in Phase 9 blocks it); not started, awaiting your decision. Content-release readiness: NOT ready.
+
 **Phase 8 closed 2026-12-19 (local checkpoint commit, not pushed). Content track established: 20 draft passages, all pending review. Latest APK for device testing: `dist/learning-language-p8b-debugsigned.apk` + sideload pack `dist/phase8-draft-preview/`.**
 
 **Phase 8 (reading and immersion) implemented, uncommitted, awaiting your review; see the Phase 8 section first.**

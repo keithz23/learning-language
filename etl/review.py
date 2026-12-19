@@ -14,6 +14,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from etl import audio as aud
 from etl import content as ct
 from etl import curriculum as cu
 
@@ -114,7 +115,7 @@ def apply_review(root: Path, lang: str, theme: str, key: str, decision: str, rev
 PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Starter review</title>
 <style>body{font:15px system-ui;margin:16px;max-width:1000px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}
 .keep{background:#e8f5e9}.drop{background:#fdecea}.unsure{background:#fff8e1}button{margin:1px;padding:4px 8px}code{font-size:12px;color:#555}#cov{margin:8px 0}</style>
-<p><a href="/reading">Reading passages review &rarr;</a></p><h1>Starter list review</h1><p>Label for approved content: <b>Starter (curated)</b>. Nothing is approved until you press Keep. Changes are saved to <code>curriculum/en/*.csv</code> immediately.</p>
+<p><a href="/reading">Reading passages review &rarr;</a> &middot; <a href="/audio">Audio review &rarr;</a></p><h1>Starter list review</h1><p>Label for approved content: <b>Starter (curated)</b>. Nothing is approved until you press Keep. Changes are saved to <code>curriculum/en/*.csv</code> immediately.</p>
 <p>Language <select id=lang><option>en</option></select> Theme <select id=theme></select> Status <select id=status><option value="">all</option><option>pending</option><option>keep</option><option>drop</option><option>unsure</option></select>
 Your name <input id=who size=14 placeholder="reviewer name"></p><div id=cov></div><p id=msg role=status></p><table id=t></table>
 <script>
@@ -184,6 +185,29 @@ $('lang').onchange=()=>{$('detail').innerHTML='';loadList()};loadList();
 </script>"""
 
 
+AUDIO_PAGE = """<!doctype html><meta charset=utf-8><title>Audio review</title>
+<style>body{font:16px system-ui;max-width:900px;margin:20px auto;padding:0 12px}.card{border:1px solid #bbb;border-radius:8px;padding:10px;margin:10px 0}.bad{color:#a00}button{min-height:36px;margin:2px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}</style>
+<p><a href="/">Starter lists</a> &middot; <a href="/reading">Reading passages</a></p><h1>Audio review</h1>
+<p>Listen to each clip against the text. <b>Nothing is approved until you press Approve with your name.</b> Machine-generated (TTS) audio can never enter a production pack, only a labelled preview pack.</p>
+<div class=row><select id=lang><option>en<option>zh</select> <input id=who placeholder="Your name" maxlength=40> <span id=msg></span></div><div id=list></div><div id=one></div>
+<script>
+const $=id=>document.getElementById(id);
+const api=async u=>{const r=await fetch(u);const j=await r.json();if(!r.ok)throw new Error(j.error);return j};
+const post=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json','X-Review':'1'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error);return j};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadList(){const l=await api('/api/au/list?lang='+$('lang').value);$('list').innerHTML=l.length?'':'<p>No audio drafts yet. Use <code>python3 -m etl.cli audio register</code>.</p>';
+for(const x of l){const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${esc(x.slug)}</b> &middot; ${esc(x.origin)} &middot; ${esc(x.locale)} &middot; <b>${esc(x.overall)}</b> <button>Open</button>`;d.querySelector('button').onclick=()=>open_(x.slug);$('list').appendChild(d)}}
+async function open_(slug){const lang=$('lang').value;const d=await api(`/api/au/draft?lang=${lang}&slug=${slug}`);let h=`<div class=card><h2>${esc(slug)}</h2><p>${esc(d.draft.origin)} &middot; voice ${esc(d.draft.voice||'-')} &middot; license ${esc(d.draft.license)} &middot; ${esc(d.draft.attribution)}</p>`;
+if(d.draft.origin==='tts-generated')h+='<p class=bad>Machine-generated audio. Cannot enter a production pack.</p>';
+if(d.problems.length)h+='<p class=bad>'+d.problems.map(esc).join('<br>')+'</p>';
+d.draft.clips.forEach((c,i)=>{h+=`<div class=row><span>#${c.sentenceOrd===null?'whole':c.sentenceOrd}</span><audio controls preload=none src="/api/au/file?lang=${lang}&slug=${slug}&i=${i}"></audio><span>${esc(d.sentences[c.sentenceOrd]||'')}</span></div>`});
+for(const f of ['audio','license']){const r=d.draft.reviews[f];h+=`<div class=row><b>${f}</b> ${esc(r.status)} ${esc(r.by)} ${esc(r.on)} <input id=n_${f} placeholder=note value="${esc(r.note)}"><button data-f=${f} data-d=approved>Approve</button><button data-f=${f} data-d=needs-correction>Needs correction</button><button data-f=${f} data-d=rejected>Reject</button><button data-f=${f} data-d=pending>Reset</button></div>`}
+$('one').innerHTML=h+'</div>';
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=async()=>{try{await post('/api/au/review',{lang,slug,facet:b.dataset.f,decision:b.dataset.d,reviewer:$('who').value,note:$('n_'+b.dataset.f).value});$('msg').textContent='Saved';await loadList();open_(slug)}catch(x){$('msg').textContent='Error: '+x.message}})}
+$('lang').onchange=loadList;loadList();
+</script>"""
+
+
 def make_handler(root: Path, port_getter, dictionary: Path | None = None):
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -215,6 +239,31 @@ def make_handler(root: Path, port_getter, dictionary: Path | None = None):
                     return self._send(200, PAGE.encode(), "text/html")
                 if u.path == "/reading":
                     return self._send(200, READING_PAGE.encode(), "text/html")
+                if u.path == "/audio":
+                    return self._send(200, AUDIO_PAGE.encode(), "text/html")
+                if u.path == "/api/au/list":
+                    out = []
+                    for sl in aud.list_slugs(root, q.get("lang", "en")):
+                        d = aud.load(root, q["lang"], sl)
+                        out.append({"slug": sl, "origin": d["origin"], "locale": d["locale"], "overall": aud.overall(d)})
+                    return self._send(200, out)
+                if u.path == "/api/au/draft":
+                    lang, slug = q.get("lang", "en"), q.get("slug", "")
+                    d = aud.load(root, lang, slug)
+                    try:
+                        sents = {i: s["text"] for i, (_, s) in enumerate(ct.sentences(ct.load(root, lang, slug)))}
+                    except ct.ContentError:
+                        sents = {}
+                    return self._send(200, {"draft": d, "problems": aud.validate_draft(d) + aud.verify_files(root, d), "sentences": sents})
+                if u.path == "/api/au/file":
+                    d = aud.load(root, q.get("lang", "en"), q.get("slug", ""))
+                    c = d["clips"][int(q.get("i", "-1"))]
+                    base = (Path(root) / "audio" / d["language"]).resolve()
+                    f = (base / c["file"]).resolve()
+                    if base not in f.parents or not f.is_file():
+                        return self._send(404, {"error": "no such file"})
+                    ctype = {"wav": "audio/wav", "m4a": "audio/mp4", "mp3": "audio/mpeg", "ogg": "audio/ogg"}[c["format"]]
+                    return self._send(200, f.read_bytes(), ctype)
                 if u.path == "/api/rd/coverage":
                     return self._send(200, ct.coverage(root))
                 if u.path == "/api/rd/list":
@@ -231,14 +280,14 @@ def make_handler(root: Path, port_getter, dictionary: Path | None = None):
                     return self._send(200, coverage(root, q.get("lang", "en")))
                 if u.path == "/api/rows":
                     return self._send(200, load_rows(root, q.get("lang", "en"), q.get("theme") or None, q.get("status") or None))
-            except (ReviewError, ct.ContentError) as e:
+            except (ReviewError, ct.ContentError, aud.AudioError, ValueError, IndexError) as e:
                 return self._send(400, {"error": str(e)})
             self._send(404, {"error": "not found"})
 
         def do_POST(self):
             if not self._host_ok():
                 return self._send(403, {"error": "bad host"})
-            if self.path not in ("/api/review", "/api/rd/review", "/api/rd/edit") or self.headers.get("X-Review") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
+            if self.path not in ("/api/review", "/api/rd/review", "/api/rd/edit", "/api/au/review") or self.headers.get("X-Review") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
                 return self._send(400, {"error": "bad request"})
             n = int(self.headers.get("Content-Length") or 0)
             if n <= 0 or n > MAX_BODY:
@@ -248,12 +297,15 @@ def make_handler(root: Path, port_getter, dictionary: Path | None = None):
                 if self.path == "/api/rd/review":
                     d = ct.apply_facet(root, str(b.get("lang", "")), str(b.get("slug", "")), str(b.get("facet", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
                     return self._send(200, {"overall": ct.overall(d)})
+                if self.path == "/api/au/review":
+                    d = aud.apply_facet(root, str(b.get("lang", "")), str(b.get("slug", "")), str(b.get("facet", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
+                    return self._send(200, {"overall": aud.overall(d)})
                 if self.path == "/api/rd/edit":
                     d = ct.apply_edit(root, str(b.get("lang", "")), str(b.get("slug", "")), b.get("patch") or {}, str(b.get("reviewer", "")))
                     return self._send(200, {"overall": ct.overall(d)})
                 r = apply_review(root, str(b.get("lang", "")), str(b.get("theme", "")), str(b.get("key", "")), str(b.get("decision", "")), str(b.get("reviewer", "")), str(b.get("note", "")))
                 return self._send(200, r)
-            except (ReviewError, ct.ContentError, ValueError, AttributeError, KeyError, IndexError, TypeError) as e:
+            except (ReviewError, ct.ContentError, aud.AudioError, ValueError, AttributeError, KeyError, IndexError, TypeError) as e:
                 return self._send(400, {"error": str(e)})
     return H
 

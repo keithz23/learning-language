@@ -37,6 +37,9 @@ function Shell() {
         <Stack.Screen name="text-words" options={{ title: "Words in this text" }} />
         <Stack.Screen name="discover" options={{ title: "Learn" }} />
         <Stack.Screen name="lesson" options={{ title: "Lesson", gestureEnabled: false }} />
+        <Stack.Screen name="listen/[id]" options={{ title: "Listen" }} />
+        <Stack.Screen name="dictation" options={{ title: "Dictation" }} />
+        <Stack.Screen name="shadow" options={{ title: "Shadowing" }} />
         <Stack.Screen name="deck/[id]" options={{ title: "Deck" }} />
         <Stack.Screen name="word/[id]" options={{ title: "Word" }} />
         <Stack.Screen name="q/[term]" options={{ title: "Search" }} />

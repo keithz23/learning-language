@@ -1,6 +1,9 @@
 // Installed reading packs on the device: install (verified, atomic) and open (read-only). Platform glue; the
 // parsing/validation rules live in readingPack.ts (tested in Node). A broken or incompatible pack is skipped, never fatal.
 import { Directory, File, Paths } from "expo-file-system";
+import { guardInstall } from "./packSweep.ts";
+import { sweepInterrupted } from "./packFs.ts";
+export { sweepInterrupted };
 import * as SQLite from "expo-sqlite";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
@@ -25,20 +28,6 @@ async function openChecked(dir: Directory, manifest: ReadingManifest): Promise<S
   }
 }
 
-/**
- * Clean up what an install cut short (app killed, storage full) leaves behind: `.tmp-*` staging folders, and a version folder with no
- * manifest (the manifest is written last, so such a folder never held a usable pack). Holds no user data. Failures are ignored: the next launch retries.
- */
-export function sweepInterrupted(root: Directory): void {
-  try {
-    for (const d of root.list()) {
-      if (!(d instanceof Directory)) continue;
-      if (d.name.startsWith(".tmp-")) { d.delete(); continue; }
-      if (d.name.startsWith(".")) continue;
-      for (const v of d.list()) if (v instanceof Directory && !v.name.startsWith(".") && !new File(v, "manifest.json").exists) v.delete();
-    }
-  } catch {}
-}
 
 /** Open every installed reading pack that matches the active dictionary. Problems are returned, not thrown. */
 export async function loadReadingPacks(active: { packId: string; packVersion: string }): Promise<{ packs: OpenReadingPack[]; issues: ReadingPackIssue[] }> {
@@ -66,7 +55,7 @@ export async function loadReadingPacks(active: { packId: string; packVersion: st
   return { packs, issues };
 }
 
-async function sha256File(file: File): Promise<string> {
+export async function sha256File(file: File): Promise<string> {
   const h = file.open();
   try {
     const hash = sha256.create();
@@ -82,7 +71,7 @@ async function sha256File(file: File): Promise<string> {
 }
 
 /** Install from the picked manifest.json + reading.sqlite. Verified in a temp folder first; an existing pack is never overwritten. */
-export async function installReadingPack(picked: File[], active: { packId: string; packVersion: string }): Promise<ReadingManifest> {
+async function installReadingPackInner(picked: File[], active: { packId: string; packVersion: string }): Promise<ReadingManifest> {
   const mf = picked.find((f) => f.name === "manifest.json"), dbf = picked.find((f) => f.name === "reading.sqlite");
   if (!mf || !dbf) throw new ReadingPackError("Select both manifest.json and reading.sqlite.");
   const mtext = await mf.text();
@@ -127,7 +116,7 @@ export function removeReadingPack(packId: string, packVersion: string): void {
  * update with no user action. Absent folder = nothing bundled (the normal case until reviewed content exists). Manual import still works.
  * Problems are returned, never thrown. Pack versions the user imported are never replaced by a different pack id.
  */
-export async function installBundledReadingPacks(active: { packId: string; packVersion: string }): Promise<ReadingPackIssue[]> {
+async function installBundledReadingPacksInner(active: { packId: string; packVersion: string }): Promise<ReadingPackIssue[]> {
   const issues: ReadingPackIssue[] = [];
   const root = new Directory(Paths.bundle, "reading-packs");
   if (!root.exists) return issues;
@@ -151,3 +140,9 @@ export async function installBundledReadingPacks(active: { packId: string; packV
   }
   return issues;
 }
+
+/** Runs with the install guard on, so a concurrent sweep cannot delete this install's half-written folder. */
+export const installReadingPack = (picked: File[], active: { packId: string; packVersion: string }): Promise<ReadingManifest> => guardInstall(() => installReadingPackInner(picked, active));
+
+/** Runs with the install guard on, so a concurrent sweep cannot delete this install's half-written folder. */
+export const installBundledReadingPacks = (active: { packId: string; packVersion: string }): Promise<ReadingPackIssue[]> => guardInstall(() => installBundledReadingPacksInner(active));

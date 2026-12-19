@@ -6,6 +6,7 @@ import { useUi } from "@/lib/theme";
 import { Button, Segmented } from "@/lib/ui";
 import { LevelPicker } from "@/components/LevelPicker";
 import { prefsFor } from "@/lib/logic";
+import { VoiceSettings } from "@/components/VoiceSettings";
 
 const MiB = (n: number) => `${(n / 1048576).toFixed(0)} MiB`;
 
@@ -31,6 +32,7 @@ export default function SettingsScreen() {
         return (
           <View key={lang}>
             <Text style={s.section}>{name}</Text>
+            <VoiceSettings lang={lang} />
             {lang === "en" ? (
               <>
                 <Text style={[s.muted, { marginBottom: 6 }]}>Level</Text>
