@@ -189,7 +189,7 @@ export async function planLesson(content: SQLiteDatabase, user: SQLiteDatabase, 
     const rows = (await enIdsAtLevel(content, src.level)).filter((r) => !saved.has(r.id));
     rows.sort((a, b) => fnv1a(a.id) - fnv1a(b.id) || (a.id < b.id ? -1 : 1));
     const items = await hydrate(content, rows.slice(0, o.count).map((r) => r.id), `CEFR ${src.level}`);
-    return { lang: o.lang, source: src, items, orderNote: `Words from level ${src.level}, in a fixed pseudo-random order. Not sorted by usefulness.` };
+    return { lang: o.lang, source: src, items, orderNote: `Words from level ${src.level}, in a fixed pseudo-random order. Not sorted by usefulness. English definitions are WordNet senses in WordNet order; they are not matched to the CEFR-J sense of the word.` };
   }
   const ids = src.ids.filter((id) => !saved.has(id)).slice(0, o.count);
   return { lang: o.lang, source: src, items: await hydrate(content, ids, src.origin), orderNote: "In the order of the approved lesson." };

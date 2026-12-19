@@ -143,3 +143,12 @@ test("shouldInstallBundled: first launch, app update, never over a different imp
   assert.equal(shouldInstallBundled({ packId: "other", packVersion: "1" }, b), false, "user imported a different pack");
   assert.equal(shouldInstallBundled({ packId: "p", packVersion: "1" }, null), false);
 });
+
+import { staleVersionsToDelete } from "../src/lib/logic.ts";
+test("staleVersionsToDelete: old versions go only once the pointer names the new one (S6 upgrade regression)", () => {
+  assert.deepEqual(staleVersionsToDelete(["20261218", "20261219"], "20261219", { packVersion: "20261219" }), ["20261218"]);
+  // pointer still names the old version: delete nothing, or the active pack vanishes and the dictionary is empty
+  assert.deepEqual(staleVersionsToDelete(["20261218", "20261219"], "20261219", { packVersion: "20261218" }), []);
+  assert.deepEqual(staleVersionsToDelete(["20261218", "20261219"], "20261219", null), []);
+  assert.deepEqual(staleVersionsToDelete(["20261219"], "20261219", { packVersion: "20261219" }), []);
+});

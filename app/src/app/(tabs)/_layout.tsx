@@ -17,6 +17,7 @@ export default function TabsLayout() {
       tabBarActiveTintColor: c.primary, tabBarInactiveTintColor: c.muted,
       tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.line },
       tabBarLabelStyle: { fontSize: 12 },
+      tabBarAllowFontScaling: false, // five labels share one row: at 2.0x system font they were cut ("Searc…")
     }}>
       <Tabs.Screen name="index" options={{ title: "Home", headerShown: false, tabBarIcon: icon("home-outline") }} />
       <Tabs.Screen name="search" options={{ title: "Search", tabBarIcon: icon("search-outline") }} />

@@ -147,3 +147,9 @@
 - **Review tool is local-only stdlib.** No framework, no database, no auth: it edits the canonical CSVs the validator already guards, and refuses anything that does not validate. A decision needs a reviewer name; there is no bulk approve. Rejected: a web app or spreadsheet sync.
 - **Nothing is bundled unless approved and redistributable.** `stageLearningPacks` and `bundledPackProblem` refuse fixtures and `redistributable: false`; an empty source folder stages nothing.
 - **`raw/` unlock.** Adding a dataset needs writing under `raw/`, which is read-only; it was unlocked just for the user-approved download and sums registration, then re-locked.
+
+## 2026-12-19 Pack pointer and old-version cleanup (Phase 7.1 stabilization)
+- The pointer `packs/current.json` is overwritten in place when it exists (`File.move` does not replace an existing file on Android). An install counts as successful only when the active pack is the one just installed.
+- Old pack versions are deleted only when the pointer names the new version (`staleVersionsToDelete`); a failed swap leaves the previous pack and the user data intact.
+- English definitions are shown as WordNet senses in WordNet order; the UI states they are not matched to the CEFR-J sense. No sense matching is guessed.
+- Bottom tab labels do not scale with the system font (five labels share one row); everything else does.

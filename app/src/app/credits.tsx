@@ -33,7 +33,7 @@ export default function Credits() {
   return (
     <ScrollView style={s.screen} contentContainerStyle={{ paddingBottom: 48 }}>
       <Text style={s.h1}>Sources and licenses</Text>
-      <Text style={s.muted}>Everything here works offline. Dictionary data was prepared from the sources below; licenses and attributions are read from the installed dictionary ({state.pack.packId} {state.pack.packVersion}).</Text>
+      <Text style={s.muted}>Everything here works offline. English definitions come from Open English WordNet in its own sense order and are not matched to the sense a level list had in mind (for example "bat"). Dictionary data was prepared from the sources below; licenses and attributions are read from the installed dictionary ({state.pack.packId} {state.pack.packVersion}).</Text>
       <Text style={s.section}>Dictionary</Text>
       {dict.map((r) => block(r, r.slug + r.version))}
       <Text style={s.section}>Learning packs</Text>

@@ -39,8 +39,10 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Full suite takes ≈3.5 min (real-data gates ≈85 s): consider a fast/slow split before the suite grows.
 
 ## Evidence still NOT RUN
-- Phase 7.1 checklist items not run: upgrade from the S6 APK (step 2), TalkBack (15), a physical device; dark mode and large font only partly checked (see STATUS).
-- Found on the emulator, not fixed: tab labels cut at 2.0x font; Chinese longest-match segmentation ("說明天"); first-WordNet-sense definitions can mismatch the CEFR-J sense ("bat"); gap above the definition when the phonetics line is empty.
+- Phase 7.1 checklist items still not run: TalkBack (15), a physical device; dark mode and large font only partly checked (see STATUS). The S6 upgrade (step 2) passed on p71d.
+- Deferred with reasons (STATUS, "Phase 7.1 final stabilization"): Chinese longest-match segmentation ("說明天"; needs a licensed frequency source); WordNet definitions not matched to the CEFR-J sense ("bat"; needs sense-level mapping or review).
+- Unexplained once: `ReactHostImpl.onHostPause` assertion crash on the first launch after a failed upgrade; not reproduced in two later upgrades.
+- Pack-version swap now exercised on an emulator (S6 20261218 to 20261219); interrupted-install recovery and a second consecutive swap are still NOT RUN.
 - Android device/emulator behaviour, airplane mode, import interruption, cold-cache lookup timings (Phase 1).
 
 ## Phase 1 app (found during implementation)

@@ -3,7 +3,7 @@ import { Directory, File, Paths } from "expo-file-system";
 import * as SQLite from "expo-sqlite";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import { isSafeName, Manifest, PackImportError, parseManifest, shouldInstallBundled } from "./logic";
+import { isSafeName, Manifest, PackImportError, parseManifest, shouldInstallBundled, staleVersionsToDelete } from "./logic";
 
 export type ActivePack = {
   packId: string;
@@ -270,18 +270,24 @@ async function installPack(
         bytes: manifest.file.bytes,
       }),
     );
-    ptmp.move(currentFile());
+    // File.move does not replace an existing file on Android, so on an upgrade the old pointer stayed in place.
+    const cur = currentFile();
+    if (cur.exists) {
+      cur.write(JSON.stringify({ packId: manifest.packId, packVersion: manifest.packVersion, bytes: manifest.file.bytes }));
+      try { ptmp.delete(); } catch {}
+    } else ptmp.move(cur);
+    const isNew = (p: ActivePack | null) => !!p && p.packId === manifest.packId && p.packVersion === manifest.packVersion;
     let pack = getActivePack();
-    for (let i = 0; !pack && i < 8; i++) {
+    for (let i = 0; !isNew(pack) && i < 8; i++) {
       await new Promise((r) => setTimeout(r, 300));
       pack = getActivePack();
     }
-    if (!pack) {
+    if (!isNew(pack)) {
       const f = new File(verDir, "content.sqlite");
       throw new PackImportError(`activation failed verification (file exists=${f.exists}, size=${f.size}, expected=${manifest.file.bytes}, pointer exists=${currentFile().exists})`);
     }
     return {
-      pack,
+      pack: pack!,
       timings: { copyMs, hashMs, checkMs, totalMs: Date.now() - t0 },
     };
   } catch (e) {
@@ -359,8 +365,8 @@ async function ensureBundledPackOnce(onProgress: (p: Progress) => void): Promise
     throw new Error(`installing the built-in dictionary failed: ${String((e as any)?.message ?? e)}`);
   });
   try {
-    for (const item of new Directory(packsDir(), m.packId).list())
-      if (item instanceof Directory && item.name !== m.packVersion) item.delete();
+    const dirs = new Directory(packsDir(), m.packId).list().filter((i): i is Directory => i instanceof Directory);
+    for (const name of staleVersionsToDelete(dirs.map((d) => d.name), m.packVersion, getActivePack())) dirs.find((d) => d.name === name)!.delete();
   } catch {}
   return pack;
 }

@@ -62,6 +62,7 @@ test("planLesson level: deterministic, level-only, excludes saved words, shows n
   assert.equal(c2.items.length, 4);
   assert.ok(!c2.items.some((x) => x.lexemeId === a.items[0].lexemeId));
   assert.ok(c2.orderNote.includes("fixed pseudo-random"));
+  assert.ok(c2.orderNote.includes("not matched to the CEFR-J sense"), "definitions are not claimed to match the CEFR-J sense");
 });
 
 test("planLesson: saved words of the other language do not hide words (independent per language)", async () => {

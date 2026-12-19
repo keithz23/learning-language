@@ -177,6 +177,16 @@ export function computeStreak(times: Date[], now: Date): number {
   return n;
 }
 
+/**
+ * Old versions of a pack that may be deleted after `keep` was installed. Never the version the pointer actually names,
+ * and nothing at all unless the pointer already names `keep`: deleting while the pointer still names an older version
+ * leaves a dangling pointer and an empty dictionary (seen on a real S6 -> 7.1 upgrade).
+ */
+export function staleVersionsToDelete(dirNames: string[], keep: string, active: { packVersion: string } | null): string[] {
+  if (!active || active.packVersion !== keep) return [];
+  return dirNames.filter((n) => n !== keep);
+}
+
 /** Should the bundled pack be installed over what is active? Only when nothing is active, or the active pack is an older version of the same bundled pack. Never over a different pack the user imported. */
 export function shouldInstallBundled(active: { packId: string; packVersion: string } | null, bundled: { packId: string; packVersion: string } | null): boolean {
   if (!bundled) return false;
