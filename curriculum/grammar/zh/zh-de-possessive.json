@@ -1,0 +1,319 @@
+{
+ "slug": "zh-de-possessive",
+ "language": "zh",
+ "conceptKey": "zh.de-possessive",
+ "title": "的",
+ "titleVi": "的: sở hữu và bổ nghĩa cho danh từ",
+ "order": 11,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.basic-sentence-order"
+ ],
+ "objectives": [
+  "Dùng 的 để chỉ sở hữu: 我的書.",
+  "Dùng 的 sau tính từ hoặc cụm động từ để bổ nghĩa cho danh từ.",
+  "Biết khi nào có thể bỏ 的."
+ ],
+ "summaryVi": "的 nối phần bổ nghĩa với danh từ đứng sau nó. Phần bổ nghĩa luôn đứng TRƯỚC danh từ, ngược với tiếng Việt.",
+ "pattern": "A + 的 + B (B của A) · 形容詞 + 的 + 名詞 · 動詞片語 + 的 + 名詞",
+ "context": {
+  "text": "這是我的手機。這是好吃的蛋餅。",
+  "vi": "Đây là điện thoại của tôi. Đây là bánh trứng ngon."
+ },
+ "rules": [
+  {
+   "vi": "Sở hữu: người/vật + 的 + danh từ. Người sở hữu đứng trước.",
+   "pattern": "我的書 · 老師的電腦"
+  },
+  {
+   "vi": "Tính từ + 的 + danh từ; tính từ một âm tiết thường không cần 的.",
+   "pattern": "好吃的菜 · 新書"
+  },
+  {
+   "vi": "Cụm động từ + 的 + danh từ: phần mô tả đứng trước danh từ.",
+   "pattern": "我喜歡的歌 · 昨天買的書"
+  },
+  {
+   "vi": "Có thể bỏ 的 với người thân và nơi chốn quen thuộc.",
+   "pattern": "我媽媽 · 我家 · 我們學校"
+  }
+ ],
+ "noteLocal": "Trong đời sống ở Đài Loan, người ta hay bỏ 的 khi nói về người thân và nơi quen thuộc (我媽媽, 我們學校, 我家); nói vậy rất tự nhiên.",
+ "examples": [
+  {
+   "text": "這是我的書。",
+   "vi": "Đây là sách của tôi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "他是我朋友。",
+   "vi": "Anh ấy là bạn tôi.",
+   "polarity": "positive",
+   "noteVi": "Có thể bỏ 的 với 朋友."
+  },
+  {
+   "text": "這是好吃的蛋餅。",
+   "vi": "Đây là bánh trứng ngon.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我喜歡的歌很好聽。",
+   "vi": "Bài hát tôi thích rất hay.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這是書我的。",
+   "vi": "Đây là sách của tôi.",
+   "polarity": "negative",
+   "noteVi": "SAI: người sở hữu phải đứng trước: 這是我的書。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "這是書我的。",
+   "right": "這是我的書。",
+   "whyVi": "Phần bổ nghĩa (我的) đứng trước danh từ.",
+   "tag": "de-order"
+  },
+  {
+   "wrong": "這是老師書。",
+   "right": "這是老師的書。",
+   "whyVi": "Danh từ + danh từ chỉ sở hữu cần 的.",
+   "tag": "missing-de-possessive"
+  },
+  {
+   "wrong": "昨天買書很好看。",
+   "right": "昨天買的書很好看。",
+   "whyVi": "Cụm động từ bổ nghĩa cho danh từ cần 的.",
+   "tag": "missing-de-modifier"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "de-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "這是我____手機。",
+   "answers": [
+    "的"
+   ],
+   "explanationVi": "我的 + danh từ chỉ sở hữu."
+  },
+  {
+   "key": "de-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "'Sách của giáo viên':",
+   "choices": [
+    {
+     "text": "老師的書",
+     "correct": true
+    },
+    {
+     "text": "的老師書",
+     "correct": false,
+     "tag": "de-order"
+    },
+    {
+     "text": "老師書的",
+     "correct": false,
+     "tag": "de-order"
+    }
+   ],
+   "explanationVi": "Người sở hữu + 的 + vật."
+  },
+  {
+   "key": "de-fill2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "昨天買____書很好看。",
+   "answers": [
+    "的"
+   ],
+   "explanationVi": "Cụm động từ bổ nghĩa cho 書 cần 的."
+  },
+  {
+   "key": "order-de",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "的",
+    "這",
+    "好吃",
+    "是",
+    "蛋餅"
+   ],
+   "answers": [
+    [
+     "這",
+     "是",
+     "好吃",
+     "的",
+     "蛋餅"
+    ]
+   ],
+   "explanationVi": "Tính từ + 的 + danh từ."
+  },
+  {
+   "key": "errid-de",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "這",
+    "是",
+    "書",
+    "我",
+    "的",
+    "。"
+   ],
+   "wrong": [
+    2,
+    3
+   ],
+   "explanationVi": "Phải nói 我的書; 書 và 我 bị đặt ngược."
+  },
+  {
+   "key": "errfix-de",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "這是老師書。",
+   "answers": [
+    "這是老師的書。"
+   ],
+   "explanationVi": "Thêm 的 giữa 老師 và 書."
+  },
+  {
+   "key": "match-de",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對中文和越南語。 (Match each phrase with its meaning.)",
+   "pairs": [
+    {
+     "left": "我的書",
+     "right": "sách của tôi"
+    },
+    {
+     "left": "好吃的菜",
+     "right": "món ăn ngon"
+    },
+    {
+     "left": "我喜歡的歌",
+     "right": "bài hát tôi thích"
+    },
+    {
+     "left": "我媽媽",
+     "right": "mẹ tôi (bỏ 的 được)"
+    }
+   ],
+   "explanationVi": "的 nối phần bổ nghĩa với danh từ."
+  },
+  {
+   "key": "construct-de",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu giới thiệu một đồ vật của bạn, dùng 我的.",
+   "words": [
+    "這是",
+    "我的"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "這是我的手機。",
+    "這是我的新書。"
+   ],
+   "checklistVi": "Kiểm tra: 我的 đứng ngay trước danh từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "手機",
+   "headword": "手機",
+   "lexemeRef": "79b3d2ee-0fa8-5daa-9070-25bee1e0bbca"
+  },
+  {
+   "surface": "書",
+   "headword": "書",
+   "hint": "book",
+   "lexemeRef": "a68adcb7-91af-533c-9679-447907aa10d5"
+  },
+  {
+   "surface": "蛋餅",
+   "headword": "蛋餅",
+   "lexemeRef": "994f7ba7-2f7b-5bbc-97d0-e841b23e9ed1"
+  },
+  {
+   "surface": "好吃",
+   "headword": "好吃",
+   "hint": "tasty",
+   "lexemeRef": "c2ad08dc-dd7d-57b6-977c-92c4981138b0"
+  },
+  {
+   "surface": "老師",
+   "headword": "老師",
+   "lexemeRef": "dec8d871-968b-5a45-b126-4a80d0c5bab5"
+  }
+ ],
+ "passages": [
+  "zh-my-room"
+ ],
+ "estMinutes": 7,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

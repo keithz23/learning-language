@@ -1,0 +1,353 @@
+{
+ "slug": "zh-question-words",
+ "language": "zh",
+ "conceptKey": "zh.question-words",
+ "title": "Question words",
+ "titleVi": "Từ nghi vấn: 什麼, 誰, 哪裡, 怎麼, 為什麼, 幾, 多少, 哪個",
+ "order": 7,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.ma-questions"
+ ],
+ "objectives": [
+  "Đặt từ nghi vấn đúng ở vị trí của câu trả lời.",
+  "Phân biệt 幾 và 多少.",
+  "Không thêm 嗎 vào câu có từ nghi vấn."
+ ],
+ "summaryVi": "Trong tiếng Trung, từ nghi vấn đứng đúng vị trí mà câu trả lời sẽ đứng; không đảo trật tự câu và không cần 嗎.",
+ "pattern": "你吃什麼？ → 我吃麵。 (từ nghi vấn thay chỗ câu trả lời)",
+ "context": {
+  "text": "你叫什麼名字？我叫小美。你住哪裡？我住台北。",
+  "vi": "Bạn tên gì? Tôi tên Tiểu Mỹ. Bạn ở đâu? Tôi ở Đài Bắc."
+ },
+ "rules": [
+  {
+   "vi": "Thay phần được hỏi bằng từ nghi vấn, giữ nguyên trật tự: 什麼 (gì), 誰 (ai), 哪裡 (ở đâu).",
+   "pattern": "他是誰？ · 你去哪裡？"
+  },
+  {
+   "vi": "幾 + lượng từ hỏi số lượng nhỏ; 多少 hỏi số lượng bất kỳ và hỏi giá.",
+   "pattern": "你有幾個哥哥？ · 這個多少錢？"
+  },
+  {
+   "vi": "為什麼 (tại sao) và 怎麼 (như thế nào) đứng trước động từ.",
+   "pattern": "你為什麼不去？ · 這個字怎麼說？"
+  },
+  {
+   "vi": "哪 + lượng từ hỏi 'cái nào'. Không thêm 嗎 vào câu có từ nghi vấn.",
+   "pattern": "你要哪個？"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "怎麼 + 沒/不 + động từ cũng hỏi 'sao lại' với ý ngạc nhiên.",
+   "example": "你怎麼沒來？"
+  }
+ ],
+ "noteLocal": "Khi hỏi giá ở chợ Đài Loan, ngoài 這個多少錢？ bạn có thể nghe 這個怎麼賣？ (cái này bán thế nào / giá bao nhiêu).",
+ "examples": [
+  {
+   "text": "你叫什麼名字？",
+   "vi": "Bạn tên là gì?",
+   "polarity": "positive"
+  },
+  {
+   "text": "他是誰？",
+   "vi": "Anh ấy là ai?",
+   "polarity": "positive"
+  },
+  {
+   "text": "你去哪裡？",
+   "vi": "Bạn đi đâu?",
+   "polarity": "positive"
+  },
+  {
+   "text": "這個多少錢？",
+   "vi": "Cái này bao nhiêu tiền?",
+   "polarity": "positive"
+  },
+  {
+   "text": "你為什麼不去？",
+   "vi": "Sao bạn không đi?",
+   "polarity": "positive"
+  },
+  {
+   "text": "你吃什麼嗎？",
+   "vi": "Bạn ăn gì?",
+   "polarity": "negative",
+   "noteVi": "SAI: câu có 什麼 không thêm 嗎: 你吃什麼？"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "你吃什麼嗎？",
+   "right": "你吃什麼？",
+   "whyVi": "Từ nghi vấn đã tạo câu hỏi, không thêm 嗎.",
+   "tag": "question-word-ma"
+  },
+  {
+   "wrong": "你什麼吃？",
+   "right": "你吃什麼？",
+   "whyVi": "什麼 đứng ở vị trí của tân ngữ, sau động từ.",
+   "tag": "question-word-position"
+  },
+  {
+   "wrong": "你有幾哥哥？",
+   "right": "你有幾個哥哥？",
+   "whyVi": "幾 luôn đi với lượng từ.",
+   "tag": "ji-no-measure"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "qw-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "他是____？ (Who?)",
+   "choices": [
+    {
+     "text": "誰",
+     "correct": true
+    },
+    {
+     "text": "哪裡",
+     "correct": false,
+     "tag": "wrong-question-word"
+    },
+    {
+     "text": "幾",
+     "correct": false,
+     "tag": "wrong-question-word"
+    }
+   ],
+   "explanationVi": "Hỏi 'ai' dùng 誰."
+  },
+  {
+   "key": "qw-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "你去____？ (where?)",
+   "answers": [
+    "哪裡"
+   ],
+   "explanationVi": "Hỏi nơi chốn dùng 哪裡."
+  },
+  {
+   "key": "order-qw",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "想",
+    "你",
+    "什麼",
+    "吃"
+   ],
+   "answers": [
+    [
+     "你",
+     "想",
+     "吃",
+     "什麼"
+    ]
+   ],
+   "explanationVi": "什麼 đứng sau động từ, ở chỗ của tân ngữ."
+  },
+  {
+   "key": "errid-qw",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "你",
+    "什麼",
+    "吃",
+    "？"
+   ],
+   "wrong": [
+    1,
+    2
+   ],
+   "explanationVi": "Phải là 你吃什麼？"
+  },
+  {
+   "key": "errfix-qw",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "你吃什麼嗎？",
+   "answers": [
+    "你吃什麼？"
+   ],
+   "explanationVi": "Bỏ 嗎."
+  },
+  {
+   "key": "duoshao-mcq",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "Hỏi giá: 這個____錢？",
+   "choices": [
+    {
+     "text": "多少",
+     "correct": true
+    },
+    {
+     "text": "幾",
+     "correct": false,
+     "tag": "ji-vs-duoshao"
+    },
+    {
+     "text": "什麼",
+     "correct": false,
+     "tag": "wrong-question-word"
+    }
+   ],
+   "explanationVi": "Hỏi giá dùng 多少錢."
+  },
+  {
+   "key": "match-qw",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對詞和意思。 (Match each word with its meaning.)",
+   "pairs": [
+    {
+     "left": "什麼",
+     "right": "cái gì"
+    },
+    {
+     "left": "誰",
+     "right": "ai"
+    },
+    {
+     "left": "哪裡",
+     "right": "ở đâu"
+    },
+    {
+     "left": "為什麼",
+     "right": "tại sao"
+    },
+    {
+     "left": "怎麼",
+     "right": "như thế nào / làm sao"
+    }
+   ],
+   "explanationVi": "Mỗi từ nghi vấn thay thế một phần của câu trả lời."
+  },
+  {
+   "key": "construct-qw",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "用這些詞造問句。 (Make a question with these words.)",
+   "words": [
+    "你",
+    "住",
+    "哪裡"
+   ],
+   "answers": [
+    "你住哪裡？",
+    "你住在哪裡？"
+   ],
+   "explanationVi": "哪裡 đứng ở chỗ của địa điểm trả lời."
+  },
+  {
+   "key": "construct-qw-open",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu hỏi bạn muốn hỏi người bạn mới, dùng một từ nghi vấn.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "你叫什麼名字？",
+    "你喜歡吃什麼？"
+   ],
+   "checklistVi": "Kiểm tra: từ nghi vấn đứng ở chỗ của câu trả lời và không có 嗎.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "什麼",
+   "headword": "什麼",
+   "lexemeRef": "15ae5f94-6b18-5657-a5e7-546bfd5c9f40"
+  },
+  {
+   "surface": "誰",
+   "headword": "誰",
+   "lexemeRef": "9b2d8a14-364c-56ed-933f-21a1789e6ac4"
+  },
+  {
+   "surface": "哪裡",
+   "headword": "哪裡",
+   "lexemeRef": "4083822e-9c85-598c-a13e-11ab3b3e1a2e"
+  },
+  {
+   "surface": "名字",
+   "headword": "名字",
+   "lexemeRef": "40ad4419-de25-566e-b1f7-fd8058ab7876"
+  },
+  {
+   "surface": "多少",
+   "headword": "多少",
+   "hint": "how much",
+   "lexemeRef": "f2b02e30-03f7-5750-ab88-b6a0be2a4323"
+  }
+ ],
+ "passages": [
+  "zh-breakfast-shop"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

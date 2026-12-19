@@ -1,0 +1,325 @@
+{
+ "slug": "zh-bu-negation",
+ "language": "zh",
+ "conceptKey": "zh.bu-negation",
+ "title": "不",
+ "titleVi": "不 (không): phủ định động từ và tính từ",
+ "order": 4,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.shi-copula"
+ ],
+ "objectives": [
+  "Phủ định động từ và tính từ bằng 不.",
+  "Nói 不是 để phủ định 是.",
+  "Biết 不 dùng cho thói quen, tương lai, ý muốn (không dùng cho 有)."
+ ],
+ "summaryVi": "不 đặt ngay trước động từ hoặc tính từ để phủ định. 不 nói về thói quen, ý định và tính chất; còn 有 thì dùng 沒有.",
+ "pattern": "不 + 動詞 / 形容詞 · 不是 + 名詞",
+ "context": {
+  "text": "我不喝咖啡，我喝茶。這家店不貴。",
+  "vi": "Tôi không uống cà phê, tôi uống trà. Quán này không đắt."
+ },
+ "rules": [
+  {
+   "vi": "Đặt 不 ngay trước động từ hoặc tính từ.",
+   "pattern": "我不去。 · 這家店不貴。"
+  },
+  {
+   "vi": "Phủ định của 是 là 不是.",
+   "pattern": "他不是老師。"
+  },
+  {
+   "vi": "不 dùng cho thói quen, việc sẽ làm và điều mình không muốn.",
+   "pattern": "我不吃肉。 · 明天我不去。 · 我不想去。"
+  },
+  {
+   "vi": "Không dùng 不 với 有; nói 沒有 (xem bài 沒).",
+   "pattern": "我沒有錢。"
+  }
+ ],
+ "noteLocal": "Khi từ chối lịch sự ở Đài Loan, bạn sẽ hay nghe 不用了 (không cần đâu) hoặc 不用，謝謝 (không cần, cảm ơn).",
+ "examples": [
+  {
+   "text": "我不喝咖啡。",
+   "vi": "Tôi không uống cà phê.",
+   "polarity": "positive"
+  },
+  {
+   "text": "他不是老師。",
+   "vi": "Anh ấy không phải giáo viên.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這家店不貴。",
+   "vi": "Quán này không đắt.",
+   "polarity": "positive"
+  },
+  {
+   "text": "明天我不去學校。",
+   "vi": "Ngày mai tôi không đi học.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我不有時間。",
+   "vi": "Tôi không có thời gian.",
+   "polarity": "negative",
+   "noteVi": "SAI: phủ định của 有 là 沒有: 我沒有時間。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我不有錢。",
+   "right": "我沒有錢。",
+   "whyVi": "Không dùng 不 với 有; dùng 沒有.",
+   "tag": "bu-with-you"
+  },
+  {
+   "wrong": "他是不老師。",
+   "right": "他不是老師。",
+   "whyVi": "不 đứng trước 是, không đứng sau.",
+   "tag": "bu-after-shi"
+  },
+  {
+   "wrong": "這個不很好。",
+   "right": "這個不太好。",
+   "whyVi": "Muốn nói 'không … lắm' dùng 不太; 不很 không tự nhiên.",
+   "tag": "bu-hen-order"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "bu-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "他____是老師。",
+   "choices": [
+    {
+     "text": "不",
+     "correct": true
+    },
+    {
+     "text": "沒",
+     "correct": false,
+     "tag": "mei-with-shi"
+    },
+    {
+     "text": "有",
+     "correct": false,
+     "tag": "bu-with-you"
+    }
+   ],
+   "explanationVi": "Phủ định của 是 là 不是."
+  },
+  {
+   "key": "bu-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "這家店____貴。 (not expensive)",
+   "answers": [
+    "不",
+    "不太"
+   ],
+   "explanationVi": "不 đứng ngay trước tính từ."
+  },
+  {
+   "key": "order-bu",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "我",
+    "不",
+    "去",
+    "明天",
+    "學校"
+   ],
+   "answers": [
+    [
+     "我",
+     "明天",
+     "不",
+     "去",
+     "學校"
+    ],
+    [
+     "明天",
+     "我",
+     "不",
+     "去",
+     "學校"
+    ]
+   ],
+   "explanationVi": "Thời gian trước, 不 ngay trước động từ."
+  },
+  {
+   "key": "errid-bu",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "他",
+    "是",
+    "不",
+    "老師",
+    "。"
+   ],
+   "wrong": [
+    1,
+    2
+   ],
+   "explanationVi": "不 phải đứng trước 是: 他不是老師。"
+  },
+  {
+   "key": "errfix-bu",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "我不有錢。",
+   "answers": [
+    "我沒有錢。",
+    "我沒錢。"
+   ],
+   "explanationVi": "Phủ định của 有 là 沒有 (hoặc nói gọn 沒)."
+  },
+  {
+   "key": "bu-shi-mcq",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "Nói 'Anh ấy không phải bác sĩ':",
+   "choices": [
+    {
+     "text": "他不是醫生。",
+     "correct": true
+    },
+    {
+     "text": "他是不醫生。",
+     "correct": false,
+     "tag": "bu-after-shi"
+    },
+    {
+     "text": "他沒是醫生。",
+     "correct": false,
+     "tag": "mei-with-shi"
+    }
+   ],
+   "explanationVi": "不 + 是."
+  },
+  {
+   "key": "transform-bu",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "把句子變成否定句。 (Make the sentence negative.)",
+   "source": "我喝咖啡。",
+   "answers": [
+    "我不喝咖啡。"
+   ],
+   "explanationVi": "Thêm 不 trước động từ 喝."
+  },
+  {
+   "key": "construct-bu",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói bạn không ăn hoặc không uống gì, dùng 不.",
+   "words": [
+    "我",
+    "不"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我不吃牛肉。",
+    "我不喝酒。"
+   ],
+   "checklistVi": "Kiểm tra: 不 đứng ngay trước động từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "咖啡",
+   "headword": "咖啡",
+   "lexemeRef": "97052fb7-0b88-52dd-b77d-06eb5077afea"
+  },
+  {
+   "surface": "貴",
+   "headword": "貴",
+   "hint": "expensive",
+   "lexemeRef": "a50e396a-eae1-5914-bad2-27aaacfdb7fe"
+  },
+  {
+   "surface": "錢",
+   "headword": "錢",
+   "hint": "CL:",
+   "lexemeRef": "0402a464-3527-5984-a438-b73010c0bbf6"
+  },
+  {
+   "surface": "時間",
+   "headword": "時間",
+   "lexemeRef": "deb6891c-6b53-5846-982b-7d5a3ee33853"
+  },
+  {
+   "surface": "想",
+   "headword": "想",
+   "lexemeRef": "78793a44-f13e-5fa9-af7a-88176dad54fa"
+  }
+ ],
+ "passages": [
+  "zh-my-room"
+ ],
+ "estMinutes": 7,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

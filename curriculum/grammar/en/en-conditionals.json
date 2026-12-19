@@ -1,0 +1,344 @@
+{
+ "slug": "en-conditionals",
+ "language": "en",
+ "conceptKey": "en.conditionals",
+ "title": "Conditionals: zero, first (if + present, will) and second (if + past, would)",
+ "titleVi": "Câu điều kiện loại 0, 1 và 2",
+ "order": 14,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.future-forms",
+  "en.past-simple"
+ ],
+ "objectives": [
+  "Dùng câu điều kiện loại 0 cho sự thật và quy luật.",
+  "Dùng loại 1 cho tình huống có thể xảy ra ở tương lai.",
+  "Dùng loại 2 cho tình huống không có thật hoặc khó xảy ra ở hiện tại."
+ ],
+ "summaryVi": "Câu điều kiện có mệnh đề if (điều kiện) và mệnh đề kết quả. Dạng động từ thay đổi theo mức độ có thật của tình huống.",
+ "pattern": "Loại 0: if + hiện tại, hiện tại · Loại 1: if + hiện tại, will + V · Loại 2: if + quá khứ, would + V",
+ "context": {
+  "text": "If it rains tomorrow, we will stay home. If I had a car, I would drive to work.",
+  "vi": "Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà. Nếu tôi có xe hơi, tôi sẽ lái xe đi làm."
+ },
+ "rules": [
+  {
+   "vi": "Loại 0: sự thật luôn đúng. If + hiện tại đơn, hiện tại đơn.",
+   "pattern": "If you heat ice, it melts."
+  },
+  {
+   "vi": "Loại 1: tình huống có thể xảy ra ở tương lai. If + hiện tại đơn, will + động từ nguyên mẫu. Không dùng will trong mệnh đề if.",
+   "pattern": "If it rains, we will stay home."
+  },
+  {
+   "vi": "Loại 2: tình huống không có thật hoặc khó xảy ra ở hiện tại. If + quá khứ đơn, would + động từ nguyên mẫu. Với be thường dùng were cho mọi ngôi.",
+   "pattern": "If I had time, I would help you. · If I were you, I would wait."
+  },
+  {
+   "vi": "Mệnh đề if có thể đứng đầu hoặc cuối. Khi đứng đầu câu, ngăn cách bằng dấu phẩy.",
+   "pattern": "We will stay home if it rains."
+  }
+ ],
+ "exceptions": [],
+ "examples": [
+  {
+   "text": "If you heat ice, it melts.",
+   "vi": "Nếu bạn làm nóng nước đá, nó tan ra.",
+   "polarity": "positive"
+  },
+  {
+   "text": "If it rains tomorrow, we will stay home.",
+   "vi": "Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà.",
+   "polarity": "positive"
+  },
+  {
+   "text": "If I had a car, I would drive to work.",
+   "vi": "Nếu tôi có xe hơi, tôi sẽ lái xe đi làm.",
+   "polarity": "positive",
+   "noteVi": "Thực tế tôi không có xe."
+  },
+  {
+   "text": "I would help you if I had time.",
+   "vi": "Tôi sẽ giúp bạn nếu tôi có thời gian.",
+   "polarity": "positive"
+  },
+  {
+   "text": "If it will rain, we will stay home.",
+   "vi": "Nếu trời mưa, chúng tôi sẽ ở nhà.",
+   "polarity": "negative",
+   "noteVi": "SAI: không dùng will trong mệnh đề if: If it rains."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "If it will rain, we will stay home.",
+   "right": "If it rains, we will stay home.",
+   "whyVi": "Mệnh đề if dùng hiện tại đơn, không dùng will.",
+   "tag": "will-after-if"
+  },
+  {
+   "wrong": "If I would have time, I would help you.",
+   "right": "If I had time, I would help you.",
+   "whyVi": "Mệnh đề if loại 2 dùng quá khứ đơn, không dùng would.",
+   "tag": "would-after-if"
+  },
+  {
+   "wrong": "If I had more time, I will travel.",
+   "right": "If I had more time, I would travel.",
+   "whyVi": "Loại 2 dùng would ở mệnh đề kết quả.",
+   "tag": "would-will-mix"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "If it rains tomorrow, we ____ at home.",
+   "choices": [
+    {
+     "text": "will stay",
+     "correct": true
+    },
+    {
+     "text": "stayed",
+     "correct": false
+    },
+    {
+     "text": "staying",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Loại 1: mệnh đề kết quả dùng will + động từ nguyên mẫu."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "If you heat ice, it ____. (melt)",
+   "answers": [
+    "melts"
+   ],
+   "explanationVi": "Loại 0: hiện tại đơn; it dùng melts."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "If it rains tomorrow, I ____ stay home. (will)",
+   "answers": [
+    "will"
+   ],
+   "explanationVi": "Loại 1: kết quả dùng will + nguyên mẫu."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "If I ____ a car, I would drive to work.",
+   "choices": [
+    {
+     "text": "had",
+     "correct": true
+    },
+    {
+     "text": "have",
+     "correct": false
+    },
+    {
+     "text": "would have",
+     "correct": false,
+     "tag": "would-after-if"
+    }
+   ],
+   "explanationVi": "Loại 2: mệnh đề if dùng quá khứ đơn."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "If",
+    "it",
+    "will",
+    "rain",
+    "we",
+    "will",
+    "stay",
+    "home"
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Không dùng will trong mệnh đề if: If it rains."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "If I had more time, I will travel.",
+   "answers": [
+    "If I had more time, I would travel."
+   ],
+   "explanationVi": "Loại 2: mệnh đề kết quả dùng would."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "would",
+    "I",
+    "you",
+    "if",
+    "help",
+    "had",
+    "time",
+    "I"
+   ],
+   "answers": [
+    [
+     "I",
+     "would",
+     "help",
+     "you",
+     "if",
+     "I",
+     "had",
+     "time"
+    ]
+   ],
+   "explanationVi": "Kết quả (would + nguyên mẫu) đứng trước, if + quá khứ đơn đứng sau."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "application",
+   "prompt": "Match each conditional with an example.",
+   "pairs": [
+    {
+     "left": "Zero",
+     "right": "If you heat ice, it melts."
+    },
+    {
+     "left": "First",
+     "right": "If it rains, I will stay home."
+    },
+    {
+     "left": "Second",
+     "right": "If I had a car, I would drive."
+    }
+   ],
+   "explanationVi": "Loại 0 nói sự thật; loại 1 tình huống có thể xảy ra; loại 2 tình huống tưởng tượng."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write a sentence about what you would do if you had a lot of money.",
+   "words": [
+    "If",
+    "I",
+    "would"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "If I had a lot of money, I would travel.",
+    "If I had a lot of money, I would buy a house."
+   ],
+   "checklistVi": "Kiểm tra: if + quá khứ đơn, rồi would + động từ nguyên mẫu.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "rains",
+   "headword": "rain",
+   "pos": "verb",
+   "lexemeRef": "2c49ba1f-b6c1-5665-939b-b7e20ac98b91"
+  },
+  {
+   "surface": "melts",
+   "headword": "melt",
+   "pos": "verb",
+   "lexemeRef": "eb74a623-fa8f-59e5-8312-1d8e512b8215"
+  },
+  {
+   "surface": "travel",
+   "headword": "travel",
+   "pos": "verb",
+   "lexemeRef": "a934ba59-0e52-5925-8c52-431d3703222c"
+  },
+  {
+   "surface": "time",
+   "headword": "time",
+   "pos": "noun",
+   "lexemeRef": "5bf74d57-3c61-5cc5-b109-85f81b49a2c9"
+  },
+  {
+   "surface": "car",
+   "headword": "car",
+   "lexemeRef": "7cb57df5-50a5-5074-91f4-db4f58f35d28"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 10,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

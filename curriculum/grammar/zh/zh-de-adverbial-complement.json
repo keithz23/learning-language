@@ -1,0 +1,328 @@
+{
+ "slug": "zh-de-adverbial-complement",
+ "language": "zh",
+ "conceptKey": "zh.de-adverbial-complement",
+ "title": "地 and 得",
+ "titleVi": "地 và 得: trạng từ và bổ ngữ mức độ",
+ "order": 12,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.de-possessive"
+ ],
+ "objectives": [
+  "Dùng 地 để nối trạng từ với động từ.",
+  "Dùng 得 để nói mức độ của hành động (說得很好).",
+  "Phân biệt 的, 地, 得 ở mức cơ bản."
+ ],
+ "summaryVi": "地 đứng sau trạng từ, trước động từ (làm thế nào). 得 đứng sau động từ, trước phần mô tả mức độ (làm tốt/nhanh thế nào).",
+ "pattern": "形容詞 + 地 + 動詞 · 動詞 + 得 + 很 + 形容詞",
+ "context": {
+  "text": "他慢慢地走。她說得很好。",
+  "vi": "Anh ấy đi chậm rãi. Cô ấy nói rất giỏi."
+ },
+ "rules": [
+  {
+   "vi": "地: trạng từ + 地 + động từ.",
+   "pattern": "他慢慢地走。 · 她高興地說：「謝謝！」"
+  },
+  {
+   "vi": "得: động từ + 得 + mức độ. Dùng để nói làm tốt/nhanh/chậm thế nào.",
+   "pattern": "他跑得很快。"
+  },
+  {
+   "vi": "Có tân ngữ thì lặp động từ hoặc đưa tân ngữ lên trước.",
+   "pattern": "她說中文說得很好。 · 她中文說得很好。"
+  },
+  {
+   "vi": "Phủ định đặt 不 trong phần mô tả sau 得.",
+   "pattern": "他說得不好。"
+  }
+ ],
+ "noteLocal": "Trong chữ viết hằng ngày ở Đài Loan, đôi khi người ta cũng viết 的 thay cho 地 (như 慢慢的走). Khi học và viết chuẩn, hãy dùng 地 cho trạng từ và 得 cho bổ ngữ mức độ.",
+ "examples": [
+  {
+   "text": "他慢慢地走。",
+   "vi": "Anh ấy đi chậm rãi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "她高興地說：「謝謝！」",
+   "vi": "Cô ấy vui vẻ nói: 'Cảm ơn!'",
+   "polarity": "positive"
+  },
+  {
+   "text": "他說得很好。",
+   "vi": "Anh ấy nói rất giỏi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我跑得很慢。",
+   "vi": "Tôi chạy rất chậm.",
+   "polarity": "positive"
+  },
+  {
+   "text": "她中文說得很好。",
+   "vi": "Cô ấy nói tiếng Trung rất giỏi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "他說很好得。",
+   "vi": "Anh ấy nói rất giỏi.",
+   "polarity": "negative",
+   "noteVi": "SAI: 得 phải đứng ngay sau động từ: 他說得很好。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我跑很快得。",
+   "right": "我跑得很快。",
+   "whyVi": "得 đứng ngay sau động từ, rồi mới đến phần mô tả.",
+   "tag": "de-complement-order"
+  },
+  {
+   "wrong": "她說中文得很好。",
+   "right": "她說中文說得很好。",
+   "whyVi": "Có tân ngữ thì phải lặp động từ trước 得.",
+   "tag": "missing-repeated-verb"
+  },
+  {
+   "wrong": "他不說得好。",
+   "right": "他說得不好。",
+   "whyVi": "不 đặt trong phần mô tả sau 得.",
+   "tag": "bu-position"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "de3-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "他說____很好。",
+   "answers": [
+    "得"
+   ],
+   "explanationVi": "Động từ + 得 + mức độ."
+  },
+  {
+   "key": "di-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "他慢慢____走。",
+   "answers": [
+    "地"
+   ],
+   "explanationVi": "Trạng từ + 地 + động từ (cách viết chuẩn)."
+  },
+  {
+   "key": "de3-mcq",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "我跑____很快。",
+   "choices": [
+    {
+     "text": "得",
+     "correct": true
+    },
+    {
+     "text": "地",
+     "correct": false,
+     "tag": "de-vs-di"
+    },
+    {
+     "text": "的",
+     "correct": false,
+     "tag": "de-vs-di"
+    }
+   ],
+   "explanationVi": "Cách viết chuẩn của bổ ngữ mức độ là 得."
+  },
+  {
+   "key": "order-de3",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "很",
+    "跑",
+    "他",
+    "得",
+    "快"
+   ],
+   "answers": [
+    [
+     "他",
+     "跑",
+     "得",
+     "很",
+     "快"
+    ]
+   ],
+   "explanationVi": "Động từ + 得 + 很 + tính từ."
+  },
+  {
+   "key": "errid-de3",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "我",
+    "跑",
+    "很",
+    "快",
+    "得",
+    "。"
+   ],
+   "wrong": [
+    4
+   ],
+   "explanationVi": "得 phải đứng ngay sau 跑."
+  },
+  {
+   "key": "errfix-de3",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "她說中文得很好。",
+   "answers": [
+    "她說中文說得很好。",
+    "她中文說得很好。"
+   ],
+   "explanationVi": "Lặp động từ 說 hoặc đưa 中文 lên trước."
+  },
+  {
+   "key": "transform-de3",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "把句子變成否定句 (用不)。 (Make it negative with 不.)",
+   "source": "他走得很快。",
+   "answers": [
+    "他走得不快。"
+   ],
+   "explanationVi": "Thay 很 bằng 不 trong phần mô tả."
+  },
+  {
+   "key": "match-de3",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對句子和用法。 (Match each phrase with its use.)",
+   "pairs": [
+    {
+     "left": "慢慢地走",
+     "right": "trạng từ + 地 + động từ"
+    },
+    {
+     "left": "說得很好",
+     "right": "động từ + 得 + mức độ"
+    },
+    {
+     "left": "我的書",
+     "right": "danh từ + 的 + danh từ"
+    }
+   ],
+   "explanationVi": "的 / 地 / 得 có ba vai trò khác nhau."
+  },
+  {
+   "key": "construct-de3",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói bạn làm một việc nhanh/chậm/tốt thế nào, dùng 得.",
+   "words": [
+    "我",
+    "得"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我吃得很快。",
+    "我說中文說得不太好。"
+   ],
+   "checklistVi": "Kiểm tra: 得 đứng ngay sau động từ, sau đó là phần mô tả mức độ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "慢慢",
+   "headword": "慢慢",
+   "lexemeRef": "e9c01d33-0421-59c9-9b77-fc77451e760b"
+  },
+  {
+   "surface": "跑",
+   "headword": "跑",
+   "hint": "to run",
+   "lexemeRef": "62339505-ebd8-5a32-bad5-ed83201d6ea0"
+  },
+  {
+   "surface": "說",
+   "headword": "說",
+   "hint": "to tell",
+   "lexemeRef": "8fb8d1f8-9ed9-5b88-ace4-ec7939fb1829"
+  },
+  {
+   "surface": "快",
+   "headword": "快",
+   "lexemeRef": "0fbcac6a-7615-5abe-a01c-92af44ab2c9f"
+  },
+  {
+   "surface": "高興",
+   "headword": "高興",
+   "lexemeRef": "9f0b56e2-50ed-5bf7-bc2c-133001a6a22b"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

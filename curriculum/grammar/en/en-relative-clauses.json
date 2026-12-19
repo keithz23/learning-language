@@ -1,0 +1,336 @@
+{
+ "slug": "en-relative-clauses",
+ "language": "en",
+ "conceptKey": "en.relative-clauses",
+ "title": "Relative clauses (who, which, that, where; defining clauses only)",
+ "titleVi": "Mệnh đề quan hệ (who, which, that, where)",
+ "order": 15,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.sentence-structure"
+ ],
+ "objectives": [
+  "Dùng who cho người, which cho vật, that cho cả hai, where cho nơi chốn.",
+  "Đặt mệnh đề quan hệ ngay sau danh từ nó bổ nghĩa.",
+  "Tránh thêm đại từ thừa trong mệnh đề."
+ ],
+ "summaryVi": "Mệnh đề quan hệ cho biết thêm về một danh từ để chỉ rõ đó là người hoặc vật nào. Nó đứng ngay sau danh từ và không có dấu phẩy (mệnh đề xác định).",
+ "pattern": "danh từ + who/that + động từ · danh từ + which/that + động từ · danh từ chỉ nơi + where + chủ ngữ + động từ",
+ "context": {
+  "text": "The woman who works here is my aunt. This is the cafe where we met.",
+  "vi": "Người phụ nữ làm việc ở đây là dì tôi. Đây là quán cà phê nơi chúng tôi đã gặp nhau."
+ },
+ "rules": [
+  {
+   "vi": "Who dùng cho người, which cho vật, that dùng được cho cả người và vật. Mệnh đề đứng ngay sau danh từ.",
+   "pattern": "the man who lives next door · the bag that is on the table"
+  },
+  {
+   "vi": "Who/which/that thay thế cho danh từ trong mệnh đề, vì vậy không thêm đại từ khác (she, it) cho cùng người hoặc vật.",
+   "pattern": "the girl who sings (không phải who she sings)"
+  },
+  {
+   "vi": "Where dùng sau danh từ chỉ nơi chốn, theo sau là chủ ngữ + động từ.",
+   "pattern": "the school where I study"
+  },
+  {
+   "vi": "Khi who/which/that là tân ngữ của mệnh đề, có thể bỏ đi.",
+   "pattern": "The movie (that) we saw was long."
+  }
+ ],
+ "exceptions": [],
+ "examples": [
+  {
+   "text": "The woman who works here is my aunt.",
+   "vi": "Người phụ nữ làm việc ở đây là dì tôi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "I like the bag that is on the table.",
+   "vi": "Tôi thích chiếc túi ở trên bàn.",
+   "polarity": "positive"
+  },
+  {
+   "text": "This is the school where I study.",
+   "vi": "Đây là ngôi trường nơi tôi học.",
+   "polarity": "positive"
+  },
+  {
+   "text": "The pizza which we ordered was cold.",
+   "vi": "Chiếc pizza chúng tôi gọi đã nguội.",
+   "polarity": "positive"
+  },
+  {
+   "text": "The man which lives next door is kind.",
+   "vi": "Người đàn ông sống bên cạnh rất tốt bụng.",
+   "polarity": "negative",
+   "noteVi": "SAI: với người dùng who hoặc that, không dùng which."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "The man which lives next door is kind.",
+   "right": "The man who lives next door is kind.",
+   "whyVi": "Người thì dùng who (hoặc that).",
+   "tag": "who-which"
+  },
+  {
+   "wrong": "The book who I read was good.",
+   "right": "The book that I read was good.",
+   "whyVi": "Vật thì dùng that hoặc which, không dùng who.",
+   "tag": "who-which"
+  },
+  {
+   "wrong": "The girl who she sings is my friend.",
+   "right": "The girl who sings is my friend.",
+   "whyVi": "Who đã thay cho she nên không thêm she.",
+   "tag": "extra-pronoun"
+  },
+  {
+   "wrong": "This is the cafe where we met there.",
+   "right": "This is the cafe where we met.",
+   "whyVi": "Where đã chỉ nơi chốn, không thêm there.",
+   "tag": "extra-pronoun"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "The girl ____ sits next to me is Mia.",
+   "choices": [
+    {
+     "text": "who",
+     "correct": true
+    },
+    {
+     "text": "which",
+     "correct": false,
+     "tag": "who-which"
+    },
+    {
+     "text": "where",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Girl là người nên dùng who."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "This is the park ____ we play football.",
+   "answers": [
+    "where"
+   ],
+   "explanationVi": "Park là nơi chốn nên dùng where."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "I like the shirt ____ you bought.",
+   "choices": [
+    {
+     "text": "that",
+     "correct": true
+    },
+    {
+     "text": "who",
+     "correct": false,
+     "tag": "who-which"
+    },
+    {
+     "text": "where",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Shirt là vật nên dùng that hoặc which; who chỉ dùng cho người."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "The man ____ lives next door is a teacher.",
+   "answers": [
+    "who",
+    "that"
+   ],
+   "explanationVi": "Người thì dùng who hoặc that."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "The",
+    "book",
+    "who",
+    "I",
+    "read",
+    "was",
+    "good",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Book là vật; dùng that hoặc which."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "The girl who she sings is my friend.",
+   "answers": [
+    "The girl who sings is my friend.",
+    "The girl that sings is my friend."
+   ],
+   "explanationVi": "Who đã thay cho she nên bỏ she."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "woman",
+    "who",
+    "The",
+    "here",
+    "works",
+    "is",
+    "my",
+    "aunt"
+   ],
+   "answers": [
+    [
+     "The",
+     "woman",
+     "who",
+     "works",
+     "here",
+     "is",
+     "my",
+     "aunt"
+    ]
+   ],
+   "explanationVi": "Mệnh đề who works here đứng ngay sau danh từ woman."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Join the two sentences with who.",
+   "source": "I know a boy. He plays the guitar.",
+   "answers": [
+    "I know a boy who plays the guitar."
+   ],
+   "explanationVi": "Who thay cho he và nối hai câu."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write one sentence about a person you know using who.",
+   "words": [
+    "who"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "I have a friend who speaks three languages.",
+    "My sister is the person who cooks at home."
+   ],
+   "checklistVi": "Kiểm tra: who đứng ngay sau danh từ chỉ người và theo sau là động từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "woman",
+   "headword": "woman",
+   "lexemeRef": "4533455a-b1b4-5809-bc5a-8815cd7c2b47"
+  },
+  {
+   "surface": "shirt",
+   "headword": "shirt",
+   "lexemeRef": "a58eda4f-1ca2-5d85-96ca-92ac3db9cd81"
+  },
+  {
+   "surface": "park",
+   "headword": "park",
+   "pos": "noun",
+   "lexemeRef": "e828d485-58c4-583d-9f28-bcde56e818e9"
+  },
+  {
+   "surface": "guitar",
+   "headword": "guitar",
+   "lexemeRef": "a56b92a0-3669-53ef-977f-0677384b61a2"
+  },
+  {
+   "surface": "neighbor",
+   "headword": "neighbor",
+   "lexemeRef": "2b9bdd29-f6e6-53d2-be6c-6c9408099901"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 9,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

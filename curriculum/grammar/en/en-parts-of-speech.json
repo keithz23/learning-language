@@ -1,0 +1,338 @@
+{
+ "slug": "en-parts-of-speech",
+ "language": "en",
+ "conceptKey": "en.parts-of-speech",
+ "title": "Parts of speech (noun, verb, adjective, adverb, pronoun, preposition)",
+ "titleVi": "Từ loại: danh từ, động từ, tính từ, trạng từ, đại từ, giới từ",
+ "order": 1,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [],
+ "objectives": [
+  "Nhận ra danh từ, động từ, tính từ, trạng từ, đại từ và giới từ trong câu đơn giản.",
+  "Biết tính từ bổ nghĩa cho danh từ, còn trạng từ bổ nghĩa cho động từ."
+ ],
+ "summaryVi": "Mỗi từ tiếng Anh có một vai trò (từ loại). Biết từ loại giúp bạn đặt từ đúng chỗ và chọn đúng dạng từ khi viết câu.",
+ "pattern": "danh từ (người, vật) · động từ (hành động) · tính từ (mô tả danh từ) · trạng từ (mô tả động từ) · đại từ (thay danh từ) · giới từ (chỉ quan hệ)",
+ "context": {
+  "text": "My sister is a nurse. She works quickly in a big hospital.",
+  "vi": "Chị tôi là y tá. Chị ấy làm việc nhanh trong một bệnh viện lớn."
+ },
+ "rules": [
+  {
+   "vi": "Danh từ gọi tên người, vật, nơi chốn (sister, hospital). Động từ chỉ hành động hoặc trạng thái (work, is). Đại từ thay cho danh từ (she, they, it).",
+   "pattern": "My sister works. She works."
+  },
+  {
+   "vi": "Tính từ mô tả danh từ và đứng trước danh từ hoặc sau be. Trạng từ mô tả động từ (cách làm) và thường có đuôi -ly.",
+   "pattern": "a big hospital · works quickly"
+  },
+  {
+   "vi": "Giới từ đứng trước danh từ để chỉ vị trí, thời gian, hướng (in, on, at, to).",
+   "pattern": "in a hospital · on Monday"
+  },
+  {
+   "vi": "Dùng tính từ để mô tả người/vật, dùng trạng từ để mô tả cách hành động. Không đổi chỗ cho nhau: quick (tính từ) – quickly (trạng từ).",
+   "pattern": "a quick bus · The bus moves quickly."
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Một số từ vừa là tính từ vừa là trạng từ với cùng dạng, ví dụ fast và hard: a fast car, He runs fast.",
+   "example": "She works hard."
+  }
+ ],
+ "examples": [
+  {
+   "text": "The teacher is kind.",
+   "vi": "Cô giáo tốt bụng.",
+   "polarity": "positive",
+   "noteVi": "The teacher: danh từ; kind: tính từ."
+  },
+  {
+   "text": "He drives carefully.",
+   "vi": "Anh ấy lái xe cẩn thận.",
+   "polarity": "positive",
+   "noteVi": "carefully là trạng từ, mô tả động từ drives."
+  },
+  {
+   "text": "They live in a small house.",
+   "vi": "Họ sống trong một ngôi nhà nhỏ.",
+   "polarity": "positive",
+   "noteVi": "in: giới từ; small: tính từ."
+  },
+  {
+   "text": "She gave it to me.",
+   "vi": "Cô ấy đưa nó cho tôi.",
+   "polarity": "positive",
+   "noteVi": "she, it, me đều là đại từ."
+  },
+  {
+   "text": "She sings beautiful.",
+   "vi": "Cô ấy hát hay.",
+   "polarity": "negative",
+   "noteVi": "SAI: sau động từ sings cần trạng từ beautifully."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "He drives careful.",
+   "right": "He drives carefully.",
+   "whyVi": "Mô tả cách lái xe (động từ) thì dùng trạng từ carefully.",
+   "tag": "adj-for-adv"
+  },
+  {
+   "wrong": "She is very happily.",
+   "right": "She is very happy.",
+   "whyVi": "Sau be dùng tính từ happy, không dùng trạng từ.",
+   "tag": "adv-for-adj"
+  },
+  {
+   "wrong": "Me like tea.",
+   "right": "I like tea.",
+   "whyVi": "Làm chủ ngữ phải dùng đại từ chủ ngữ I, không phải me.",
+   "tag": "object-pronoun-subject"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "verb-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "In the sentence 'The dog runs fast', which word is the verb?",
+   "choices": [
+    {
+     "text": "runs",
+     "correct": true
+    },
+    {
+     "text": "dog",
+     "correct": false
+    },
+    {
+     "text": "The",
+     "correct": false
+    },
+    {
+     "text": "fast",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Runs chỉ hành động nên là động từ. Dog là danh từ, fast mô tả cách chạy."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "guided",
+   "prompt": "Match each word with its part of speech.",
+   "pairs": [
+    {
+     "left": "teacher",
+     "right": "danh từ"
+    },
+    {
+     "left": "happy",
+     "right": "tính từ"
+    },
+    {
+     "left": "quickly",
+     "right": "trạng từ"
+    },
+    {
+     "left": "she",
+     "right": "đại từ"
+    },
+    {
+     "left": "in",
+     "right": "giới từ"
+    },
+    {
+     "left": "eat",
+     "right": "động từ"
+    }
+   ],
+   "explanationVi": "Danh từ gọi tên, tính từ mô tả danh từ, trạng từ mô tả động từ, đại từ thay danh từ, giới từ chỉ quan hệ."
+  },
+  {
+   "key": "adv-1",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "She sings ____.",
+   "choices": [
+    {
+     "text": "beautifully",
+     "correct": true
+    },
+    {
+     "text": "beautiful",
+     "correct": false,
+     "tag": "adj-for-adv"
+    },
+    {
+     "text": "beauty",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Cần trạng từ để mô tả động từ sings: beautifully."
+  },
+  {
+   "key": "pron-1",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "____ am a student.",
+   "answers": [
+    "I"
+   ],
+   "explanationVi": "Chủ ngữ ngôi thứ nhất số ít là I."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "He",
+    "drives",
+    "careful",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Careful là tính từ. Sau động từ drives cần trạng từ carefully."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "application",
+   "prompt": "Correct the sentence.",
+   "sentence": "She is very happily.",
+   "answers": [
+    "She is very happy."
+   ],
+   "explanationVi": "Sau be dùng tính từ happy."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "bag",
+    "has",
+    "red",
+    "a",
+    "She"
+   ],
+   "answers": [
+    [
+     "She",
+     "has",
+     "a",
+     "red",
+     "bag"
+    ]
+   ],
+   "explanationVi": "Chủ ngữ + động từ + a + tính từ + danh từ: tính từ red đứng trước bag."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write one sentence with a noun, a verb and an adjective.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "The soup is hot.",
+    "I have a new phone."
+   ],
+   "checklistVi": "Kiểm tra: câu có danh từ, động từ và một tính từ đứng trước danh từ hoặc sau be.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "teacher",
+   "headword": "teacher",
+   "lexemeRef": "d1010559-abf6-5c9b-a54f-384ab79911f5"
+  },
+  {
+   "surface": "happy",
+   "headword": "happy",
+   "lexemeRef": "0be9bfcd-8d27-5ce8-8296-a8e16676cc7b"
+  },
+  {
+   "surface": "quickly",
+   "headword": "quickly",
+   "lexemeRef": "365ffcec-d3f1-5942-bb5c-be8b8521055e"
+  },
+  {
+   "surface": "runs",
+   "headword": "run",
+   "pos": "verb",
+   "lexemeRef": "5fd7f1f6-9f0f-5c2f-abf6-a0c8e19a1ec9"
+  },
+  {
+   "surface": "bag",
+   "headword": "bag",
+   "lexemeRef": "fae8f1ca-b4fb-5e45-a942-eb3bf5d2d897"
+  }
+ ],
+ "passages": [
+  "en-a-rainy-day"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

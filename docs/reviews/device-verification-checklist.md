@@ -77,3 +77,19 @@ APK inspection done without a device: contains `assets/pack/manifest.json` (pack
 | 48 | Restart persistence of listening position and attempts | resumes at the sentence reached | PASS ("Continue listening … 50% heard" after relaunch) |
 | 49 | Interrupted audio/reading pack install recovery | cleanup keeps valid packs | Planner unit-tested; device run NOT RUN |
 | 50 | Physical device, TalkBack, Bluetooth audio | all of the above | NOT RUN |
+
+## Phase 10 additions (emulator, 2026-12-20, APK p10)
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 51 | Study > Open grammar lessons with no pack | empty state explains how to import | PASS |
+| 52 | Import `dist/phase10-grammar-preview` (manifest.json + grammar.sqlite) via the picker | installed, "PREVIEW: unreviewed drafts" note; lessons listed with UNREVIEWED tag | PASS (after fixing an install bug: a moved database file was missing; install now copies and verifies) |
+| 53 | Lesson flow Context > Explanation > Guided > Recall > Application > Review (English) | steps shown, Vietnamese text, labelled examples, practice | PASS |
+| 54 | Exercises: multiple choice, match (6 pairs), fill, error-fix, ordering, build-a-sentence (self-assessed) | feedback with Vietnamese explanation; self-assessed asks for self-judgement | PASS (error-id and transform not individually driven on the device; engine unit-tested) |
+| 55 | Finish lesson | first-try score, mastery level, next-review date, "completion is not mastery" | PASS ("Needs review", next review date shown after a deliberately poor run) |
+| 56 | Mistake Notebook | wrong answers listed with expected/submitted/category; filters; retry replays the exercise from the pack | PASS |
+| 57 | Chinese lesson opens and renders | Traditional characters, Vietnamese text | PASS (context step) |
+| 58 | Restart persistence | progress, mastery, plan survive force-stop | PASS |
+| 59 | Airplane mode ON, open a lesson | works (the app has no INTERNET permission anyway) | PASS (airplane_mode_on=1) |
+| 60 | Home "Today's plan" | items with minutes and reasons; mistake retry appears after mistakes; done flags | PASS |
+| 61 | Dark mode review, long session, 40-minute plan | no clipping | NOT RUN |
+| 62 | Physical device, TalkBack (lesson, exercises, notebook, plan) | all of the above | NOT RUN |

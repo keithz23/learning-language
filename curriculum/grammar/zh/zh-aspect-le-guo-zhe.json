@@ -1,0 +1,342 @@
+{
+ "slug": "zh-aspect-le-guo-zhe",
+ "language": "zh",
+ "conceptKey": "zh.aspect-le-guo-zhe",
+ "title": "Aspect particles 了, 過, 著",
+ "titleVi": "Trợ từ thể: 了, 過, 著",
+ "order": 13,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.mei-negation"
+ ],
+ "objectives": [
+  "Dùng 了 cho hành động đã hoàn thành.",
+  "Dùng 過 cho trải nghiệm đã từng có.",
+  "Dùng 著 cho trạng thái đang tiếp diễn, và biết cách phủ định."
+ ],
+ "summaryVi": "Tiếng Trung không chia động từ theo thì. Thay vào đó, trợ từ đứng sau động từ cho biết: đã xong (了), đã từng (過), đang giữ trạng thái (著).",
+ "pattern": "動詞 + 了 · 動詞 + 過 · 動詞 + 著 · 沒(有) + 動詞 (+ 過)",
+ "context": {
+  "text": "昨天我吃了小籠包。我去過台南。",
+  "vi": "Hôm qua tôi đã ăn bánh bao nhỏ. Tôi từng đi Đài Nam."
+ },
+ "rules": [
+  {
+   "vi": "了 sau động từ: hành động đã hoàn thành. 了 cuối câu: tình huống mới thay đổi.",
+   "pattern": "我吃了早餐。 · 下雨了。"
+  },
+  {
+   "vi": "過 sau động từ: đã từng trải qua. Phủ định: 沒(有) + động từ + 過.",
+   "pattern": "我去過台南。 · 我沒去過台南。"
+  },
+  {
+   "vi": "著 sau động từ: trạng thái đang tiếp diễn.",
+   "pattern": "門開著。 · 他拿著一杯茶。"
+  },
+  {
+   "vi": "Phủ định hành động đã xảy ra dùng 沒(有) và bỏ 了.",
+   "pattern": "我沒吃早餐。"
+  }
+ ],
+ "noteLocal": "Câu hỏi 你有沒有去過台南？ rất thông dụng ở Đài Loan; trả lời ngắn là 有 / 沒有, hoặc 去過 / 沒去過.",
+ "examples": [
+  {
+   "text": "我吃了早餐。",
+   "vi": "Tôi đã ăn sáng.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我去過台南。",
+   "vi": "Tôi từng đi Đài Nam.",
+   "polarity": "positive"
+  },
+  {
+   "text": "門開著。",
+   "vi": "Cửa đang mở.",
+   "polarity": "positive"
+  },
+  {
+   "text": "下雨了。",
+   "vi": "Trời mưa rồi.",
+   "polarity": "positive",
+   "noteVi": "了 cuối câu cho biết tình huống mới."
+  },
+  {
+   "text": "我沒去過台南。",
+   "vi": "Tôi chưa từng đi Đài Nam.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我沒吃了早餐。",
+   "vi": "Tôi chưa ăn sáng.",
+   "polarity": "negative",
+   "noteVi": "SAI: phủ định với 沒 thì bỏ 了: 我沒吃早餐。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我沒吃了早餐。",
+   "right": "我沒吃早餐。",
+   "whyVi": "Câu phủ định với 沒 không dùng 了.",
+   "tag": "mei-with-le"
+  },
+  {
+   "wrong": "我去台南過。",
+   "right": "我去過台南。",
+   "whyVi": "過 đứng ngay sau động từ, trước tân ngữ.",
+   "tag": "guo-position"
+  },
+  {
+   "wrong": "他拿一杯茶著。",
+   "right": "他拿著一杯茶。",
+   "whyVi": "著 đứng ngay sau động từ.",
+   "tag": "zhe-position"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "aspect-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "我去____台南。 (đã từng đi)",
+   "choices": [
+    {
+     "text": "過",
+     "correct": true
+    },
+    {
+     "text": "著",
+     "correct": false,
+     "tag": "aspect-mix"
+    },
+    {
+     "text": "得",
+     "correct": false,
+     "tag": "aspect-mix"
+    }
+   ],
+   "explanationVi": "過 nói về trải nghiệm đã có."
+  },
+  {
+   "key": "le-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "我吃____早餐。 (đã ăn xong)",
+   "answers": [
+    "了"
+   ],
+   "explanationVi": "了 sau động từ cho biết đã hoàn thành."
+  },
+  {
+   "key": "zhe-mcq",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "『門開著』 nghĩa là gì?",
+   "choices": [
+    {
+     "text": "Cửa đang mở.",
+     "correct": true
+    },
+    {
+     "text": "Cửa đã từng mở.",
+     "correct": false
+    },
+    {
+     "text": "Cửa sẽ mở.",
+     "correct": false
+    }
+   ],
+   "explanationVi": "著 diễn tả trạng thái đang tiếp diễn."
+  },
+  {
+   "key": "order-guo",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "去",
+    "沒",
+    "我",
+    "過",
+    "台南"
+   ],
+   "answers": [
+    [
+     "我",
+     "沒",
+     "去",
+     "過",
+     "台南"
+    ]
+   ],
+   "explanationVi": "沒 + động từ + 過 + tân ngữ."
+  },
+  {
+   "key": "errid-le",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "我",
+    "沒",
+    "吃",
+    "了",
+    "早餐",
+    "。"
+   ],
+   "wrong": [
+    3
+   ],
+   "explanationVi": "Câu phủ định với 沒 không có 了."
+  },
+  {
+   "key": "errfix-le",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "我沒吃了早餐。",
+   "answers": [
+    "我沒吃早餐。",
+    "我沒有吃早餐。"
+   ],
+   "explanationVi": "Bỏ 了."
+  },
+  {
+   "key": "match-aspect",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對句子和意思。 (Match each sentence with its meaning.)",
+   "pairs": [
+    {
+     "left": "我吃了蛋餅。",
+     "right": "Tôi đã ăn bánh trứng."
+    },
+    {
+     "left": "我吃過蛋餅。",
+     "right": "Tôi từng ăn bánh trứng."
+    },
+    {
+     "left": "他拿著傘。",
+     "right": "Anh ấy đang cầm ô."
+    },
+    {
+     "left": "我沒去過。",
+     "right": "Tôi chưa từng đi."
+    }
+   ],
+   "explanationVi": "Mỗi trợ từ cho biết một khía cạnh khác nhau của hành động."
+  },
+  {
+   "key": "transform-guo",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "把句子變成否定句。 (Make the sentence negative.)",
+   "source": "我去過台南。",
+   "answers": [
+    "我沒去過台南。",
+    "我沒有去過台南。"
+   ],
+   "explanationVi": "Phủ định của 過 là 沒(有) + động từ + 過."
+  },
+  {
+   "key": "construct-guo",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói bạn từng đến một nơi nào, dùng 過.",
+   "words": [
+    "我",
+    "過"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我去過台北。",
+    "我吃過小籠包。"
+   ],
+   "checklistVi": "Kiểm tra: 過 đứng ngay sau động từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "早餐",
+   "headword": "早餐",
+   "lexemeRef": "b59319a0-1aa8-5301-902c-8bea30410b2f"
+  },
+  {
+   "surface": "台南",
+   "headword": "台南",
+   "lexemeRef": "ad56a0c4-e307-57f5-9129-036dbf28a954"
+  },
+  {
+   "surface": "門",
+   "headword": "門",
+   "hint": "gate",
+   "lexemeRef": "d7ab1d77-c4ed-58bf-9e32-8e44cd98cc7c"
+  },
+  {
+   "surface": "傘",
+   "headword": "傘",
+   "lexemeRef": "d7aef14f-dc79-534b-b995-ada32250b4b5"
+  }
+ ],
+ "passages": [
+  "zh-night-market",
+  "zh-weekend-bike"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

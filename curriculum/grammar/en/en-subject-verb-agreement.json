@@ -1,0 +1,319 @@
+{
+ "slug": "en-subject-verb-agreement",
+ "language": "en",
+ "conceptKey": "en.subject-verb-agreement",
+ "title": "Subject–verb agreement (he/she/it + -s, there is/are, everyone/each)",
+ "titleVi": "Sự hòa hợp giữa chủ ngữ và động từ",
+ "order": 4,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.present-simple"
+ ],
+ "objectives": [
+  "Chọn động từ số ít hoặc số nhiều đúng theo chủ ngữ.",
+  "Dùng there is / there are đúng.",
+  "Nhớ everyone, each là số ít."
+ ],
+ "summaryVi": "Động từ phải khớp với chủ ngữ chính về số ít/số nhiều. Chủ ngữ số ít ngôi thứ ba dùng động từ thêm -s, is, has.",
+ "pattern": "chủ ngữ số ít + V-s / is / has · chủ ngữ số nhiều + V / are / have · There is + số ít · There are + số nhiều",
+ "context": {
+  "text": "There are two books on the desk. Everyone likes the red one.",
+  "vi": "Có hai quyển sách trên bàn. Ai cũng thích quyển màu đỏ."
+ },
+ "rules": [
+  {
+   "vi": "Chủ ngữ số ít (he, she, it, the baby) dùng động từ thêm -s, is, has. Chủ ngữ số nhiều (they, my parents) dùng động từ nguyên mẫu, are, have.",
+   "pattern": "The baby sleeps. · My parents work."
+  },
+  {
+   "vi": "Động từ hòa hợp với danh từ chính của chủ ngữ, không phải danh từ đứng gần nó.",
+   "pattern": "The box of apples is heavy."
+  },
+  {
+   "vi": "Sau There dùng is với danh từ số ít hoặc không đếm được, dùng are với danh từ số nhiều.",
+   "pattern": "There is a cat. · There are three cats."
+  },
+  {
+   "vi": "Everyone, everybody, each, someone, nobody là số ít, nên dùng động từ số ít.",
+   "pattern": "Everyone likes music. · Each student has a pen."
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Hai chủ ngữ nối bằng and thì là số nhiều.",
+   "example": "Tom and Mia are friends."
+  },
+  {
+   "vi": "Một số danh từ số nhiều bất quy tắc như children, people dùng động từ số nhiều.",
+   "example": "The children are in the park."
+  }
+ ],
+ "examples": [
+  {
+   "text": "The baby sleeps all day.",
+   "vi": "Em bé ngủ cả ngày.",
+   "polarity": "positive"
+  },
+  {
+   "text": "My parents work in a bank.",
+   "vi": "Bố mẹ tôi làm việc ở ngân hàng.",
+   "polarity": "positive"
+  },
+  {
+   "text": "There is a cat in the garden.",
+   "vi": "Có một con mèo trong vườn.",
+   "polarity": "positive"
+  },
+  {
+   "text": "Everyone likes music.",
+   "vi": "Ai cũng thích âm nhạc.",
+   "polarity": "positive",
+   "noteVi": "Everyone là số ít nên dùng likes."
+  },
+  {
+   "text": "There is two cats in the garden.",
+   "vi": "Có hai con mèo trong vườn.",
+   "polarity": "negative",
+   "noteVi": "SAI: two cats là số nhiều, phải dùng There are."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "He have a car.",
+   "right": "He has a car.",
+   "whyVi": "Với he/she/it dùng has, không dùng have.",
+   "tag": "have-has"
+  },
+  {
+   "wrong": "There is two books on the table.",
+   "right": "There are two books on the table.",
+   "whyVi": "Danh từ số nhiều đi với There are.",
+   "tag": "there-is-are"
+  },
+  {
+   "wrong": "Everyone like music.",
+   "right": "Everyone likes music.",
+   "whyVi": "Everyone là số ít nên động từ thêm -s.",
+   "tag": "everyone-plural"
+  },
+  {
+   "wrong": "The box of apples are heavy.",
+   "right": "The box of apples is heavy.",
+   "whyVi": "Chủ ngữ chính là box (số ít), không phải apples.",
+   "tag": "nearest-noun"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "My brother ____ football every Sunday.",
+   "choices": [
+    {
+     "text": "plays",
+     "correct": true
+    },
+    {
+     "text": "play",
+     "correct": false,
+     "tag": "missing-s"
+    }
+   ],
+   "explanationVi": "My brother là số ít (he), nên động từ thêm -s: plays."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "There ____ a book on the desk.",
+   "answers": [
+    "is"
+   ],
+   "explanationVi": "A book là số ít nên dùng There is."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "There ____ five students in the room.",
+   "choices": [
+    {
+     "text": "are",
+     "correct": true
+    },
+    {
+     "text": "is",
+     "correct": false,
+     "tag": "there-is-are"
+    }
+   ],
+   "explanationVi": "Five students là số nhiều nên dùng There are."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "Everyone ____ happy today.",
+   "answers": [
+    "is"
+   ],
+   "explanationVi": "Everyone là số ít nên dùng is."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "Each",
+    "student",
+    "have",
+    "a",
+    "pen",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Each student là số ít, nên phải dùng has."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "The box of apples are heavy.",
+   "answers": [
+    "The box of apples is heavy."
+   ],
+   "explanationVi": "Chủ ngữ chính là the box (số ít) nên dùng is."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "chairs",
+    "are",
+    "There",
+    "in",
+    "two",
+    "room",
+    "the"
+   ],
+   "answers": [
+    [
+     "There",
+     "are",
+     "two",
+     "chairs",
+     "in",
+     "the",
+     "room"
+    ]
+   ],
+   "explanationVi": "There are + danh từ số nhiều + giới từ chỉ nơi chốn."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Change They to He.",
+   "source": "They have a dog.",
+   "answers": [
+    "He has a dog."
+   ],
+   "explanationVi": "Với he dùng has thay cho have."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "student",
+   "headword": "student",
+   "lexemeRef": "68883313-487a-5d90-8dac-2290e3f80fb9"
+  },
+  {
+   "surface": "everyone",
+   "headword": "everyone",
+   "lexemeRef": "8cebcf1e-a657-5f28-bb31-c0a5c2ab2b11"
+  },
+  {
+   "surface": "heavy",
+   "headword": "heavy",
+   "lexemeRef": "b82ed78f-6fa2-5375-9498-b8bd97dcbb40"
+  },
+  {
+   "surface": "room",
+   "headword": "room",
+   "pos": "noun",
+   "lexemeRef": "f0bc613d-ed8c-5e50-a7a6-d1c2f5d94fc0"
+  },
+  {
+   "surface": "parents",
+   "headword": "parent",
+   "lexemeRef": "62deb291-617f-57b2-9a37-df0bf14b45a8"
+  }
+ ],
+ "passages": [
+  "en-by-train",
+  "en-weekend-plans"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

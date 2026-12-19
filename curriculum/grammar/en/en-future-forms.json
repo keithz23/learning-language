@@ -1,0 +1,322 @@
+{
+ "slug": "en-future-forms",
+ "language": "en",
+ "conceptKey": "en.future-forms",
+ "title": "Future: will and be going to",
+ "titleVi": "Thì tương lai: will và be going to",
+ "order": 8,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.present-simple"
+ ],
+ "objectives": [
+  "Dùng will + động từ nguyên mẫu để nói về tương lai.",
+  "Dùng be going to cho dự định.",
+  "Tạo câu phủ định và câu hỏi với will và be going to."
+ ],
+ "summaryVi": "Tiếng Anh có hai cách nói về tương lai: will + động từ nguyên mẫu, và am/is/are going to + động từ nguyên mẫu. Cả hai đều dùng dạng nguyên mẫu của động từ chính.",
+ "pattern": "S + will + V · S + won't + V · Will + S + V? · S + am/is/are going to + V",
+ "context": {
+  "text": "I'm going to visit my aunt on Sunday. It will be fun.",
+  "vi": "Chủ nhật tôi sẽ đi thăm dì. Chắc sẽ vui."
+ },
+ "rules": [
+  {
+   "vi": "Will + động từ nguyên mẫu, dùng cho dự đoán, lời hứa, quyết định lúc nói. Không thêm -s và không có to sau will.",
+   "pattern": "It will rain tomorrow. · I'll help you."
+  },
+  {
+   "vi": "Be going to + động từ nguyên mẫu, thường dùng cho kế hoạch, dự định. Phải có am/is/are.",
+   "pattern": "I'm going to study tonight. · She is going to travel."
+  },
+  {
+   "vi": "Phủ định: will not (won't), am/is/are not going to. Câu hỏi: Will + S + V? và Are you going to + V?",
+   "pattern": "She won't come. · Are you going to buy a bike?"
+  }
+ ],
+ "exceptions": [],
+ "examples": [
+  {
+   "text": "It will be cold tomorrow.",
+   "vi": "Ngày mai trời sẽ lạnh.",
+   "polarity": "positive"
+  },
+  {
+   "text": "I'm going to study tonight.",
+   "vi": "Tối nay tôi sẽ học bài.",
+   "polarity": "positive",
+   "noteVi": "Kế hoạch đã có."
+  },
+  {
+   "text": "She won't come to the party.",
+   "vi": "Cô ấy sẽ không đến bữa tiệc.",
+   "polarity": "positive"
+  },
+  {
+   "text": "Are you going to buy a bike?",
+   "vi": "Bạn định mua một chiếc xe đạp à?",
+   "polarity": "positive"
+  },
+  {
+   "text": "She will goes to school.",
+   "vi": "Cô ấy sẽ đi học.",
+   "polarity": "negative",
+   "noteVi": "SAI: sau will dùng nguyên mẫu go."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "I will to go.",
+   "right": "I will go.",
+   "whyVi": "Sau will không có to.",
+   "tag": "will-plus-to"
+  },
+  {
+   "wrong": "She will comes tomorrow.",
+   "right": "She will come tomorrow.",
+   "whyVi": "Sau will động từ không thêm -s.",
+   "tag": "will-plus-s"
+  },
+  {
+   "wrong": "I going to visit my aunt.",
+   "right": "I am going to visit my aunt.",
+   "whyVi": "Cần am/is/are trước going to.",
+   "tag": "missing-be"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "Tomorrow it ____ rain.",
+   "choices": [
+    {
+     "text": "will",
+     "correct": true
+    },
+    {
+     "text": "wills",
+     "correct": false,
+     "tag": "will-plus-s"
+    },
+    {
+     "text": "will to",
+     "correct": false,
+     "tag": "will-plus-to"
+    }
+   ],
+   "explanationVi": "Will không đổi theo ngôi và đi thẳng với động từ nguyên mẫu."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "I am ____ to visit my aunt on Sunday.",
+   "answers": [
+    "going"
+   ],
+   "explanationVi": "Cấu trúc: am/is/are going to + động từ nguyên mẫu."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "Which sentence is correct?",
+   "choices": [
+    {
+     "text": "She will come tomorrow.",
+     "correct": true
+    },
+    {
+     "text": "She will comes tomorrow.",
+     "correct": false,
+     "tag": "will-plus-s"
+    },
+    {
+     "text": "She will to come tomorrow.",
+     "correct": false,
+     "tag": "will-plus-to"
+    }
+   ],
+   "explanationVi": "Sau will dùng nguyên mẫu, không thêm -s và không có to."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "We ____ be late tomorrow. (negative, use will)",
+   "answers": [
+    "won't",
+    "will not"
+   ],
+   "explanationVi": "Phủ định của will là will not (won't)."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "I",
+    "going",
+    "to",
+    "visit",
+    "my",
+    "aunt",
+    "."
+   ],
+   "wrong": [
+    1
+   ],
+   "explanationVi": "Thiếu am trước going: I am going to visit."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "She will goes to the party.",
+   "answers": [
+    "She will go to the party."
+   ],
+   "explanationVi": "Sau will dùng nguyên mẫu go."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "study",
+    "you",
+    "to",
+    "Are",
+    "going",
+    "tonight"
+   ],
+   "answers": [
+    [
+     "Are",
+     "you",
+     "going",
+     "to",
+     "study",
+     "tonight"
+    ]
+   ],
+   "explanationVi": "Câu hỏi: Are + chủ ngữ + going to + động từ nguyên mẫu."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Rewrite with will.",
+   "source": "I am going to call him.",
+   "answers": [
+    "I will call him."
+   ],
+   "explanationVi": "Thay am going to bằng will; động từ giữ nguyên mẫu. I'll cũng được chấp nhận."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write two sentences about your plans for tomorrow.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "I am going to visit my friend. I will call you in the evening."
+   ],
+   "checklistVi": "Kiểm tra: dùng will hoặc am/is/are going to, và động từ sau đó ở dạng nguyên mẫu.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "tomorrow",
+   "headword": "tomorrow",
+   "pos": "adverb",
+   "lexemeRef": "9ebdad22-561e-5cdb-946f-1ad671c383f0"
+  },
+  {
+   "surface": "visit",
+   "headword": "visit",
+   "pos": "verb",
+   "lexemeRef": "c4fd2a43-5f9c-547c-90ee-cf10eea5e7ec"
+  },
+  {
+   "surface": "party",
+   "headword": "party",
+   "lexemeRef": "81ade1b7-4d2a-541d-b821-bc64fab5ce9a"
+  },
+  {
+   "surface": "study",
+   "headword": "study",
+   "pos": "verb",
+   "lexemeRef": "352f15da-eda9-5e6f-8864-412d921aadbb"
+  },
+  {
+   "surface": "tonight",
+   "headword": "tonight",
+   "pos": "adverb",
+   "lexemeRef": "1441a2a3-1fd7-5a0f-b104-6a4e1da41286"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

@@ -1,0 +1,334 @@
+{
+ "slug": "en-present-simple",
+ "language": "en",
+ "conceptKey": "en.present-simple",
+ "title": "Present simple, including be (am/is/are), negatives and yes/no questions with do/does",
+ "titleVi": "Thì hiện tại đơn (gồm be, phủ định và câu hỏi với do/does)",
+ "order": 3,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.sentence-structure"
+ ],
+ "objectives": [
+  "Dùng hiện tại đơn cho thói quen, việc lặp lại và sự thật.",
+  "Thêm -s/-es cho he/she/it và dùng am/is/are đúng.",
+  "Tạo câu phủ định và câu hỏi yes/no với do/does."
+ ],
+ "summaryVi": "Hiện tại đơn dùng để nói về thói quen, lịch trình và sự thật. Với he/she/it, động từ thêm -s. Phủ định và câu hỏi dùng do/does.",
+ "pattern": "I/you/we/they + V · he/she/it + V-s · S + do/does + not + V · Do/Does + S + V? · be: am/is/are",
+ "context": {
+  "text": "Anna works in a bank. She doesn't work on Sunday.",
+  "vi": "Anna làm việc ở ngân hàng. Chủ nhật cô ấy không làm việc."
+ },
+ "rules": [
+  {
+   "vi": "Với he/she/it, thêm -s (works). Thêm -es sau -s, -sh, -ch, -x, -o (watches, goes). Phụ âm + y đổi thành -ies (studies).",
+   "pattern": "She works. · He watches TV. · It studies."
+  },
+  {
+   "vi": "Phủ định và câu hỏi với động từ thường dùng do/does. Sau do/does, động từ luôn ở dạng nguyên mẫu (không -s).",
+   "pattern": "She doesn't like tea. · Does she like tea?"
+  },
+  {
+   "vi": "Động từ be: I am, he/she/it is, you/we/they are. Phủ định thêm not; câu hỏi đảo be lên trước chủ ngữ, không dùng do.",
+   "pattern": "I am not tired. · Are they at home?"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Have đổi thành has với he/she/it. Trong câu hỏi và phủ định vẫn dùng have sau does.",
+   "example": "She has a bike. · Does she have a bike?"
+  }
+ ],
+ "examples": [
+  {
+   "text": "I work in an office.",
+   "vi": "Tôi làm việc trong một văn phòng.",
+   "polarity": "positive"
+  },
+  {
+   "text": "She goes to school by bus.",
+   "vi": "Cô ấy đi học bằng xe buýt.",
+   "polarity": "positive",
+   "noteVi": "goes: thêm -es với go."
+  },
+  {
+   "text": "He doesn't eat meat.",
+   "vi": "Anh ấy không ăn thịt.",
+   "polarity": "positive",
+   "noteVi": "Sau doesn't dùng eat (không -s)."
+  },
+  {
+   "text": "Does she like tea?",
+   "vi": "Cô ấy có thích trà không?",
+   "polarity": "positive"
+  },
+  {
+   "text": "She don't like coffee.",
+   "vi": "Cô ấy không thích cà phê.",
+   "polarity": "negative",
+   "noteVi": "SAI: với she phải dùng doesn't."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "He work every day.",
+   "right": "He works every day.",
+   "whyVi": "Chủ ngữ he cần động từ thêm -s.",
+   "tag": "missing-s"
+  },
+  {
+   "wrong": "She doesn't likes tea.",
+   "right": "She doesn't like tea.",
+   "whyVi": "Sau does/doesn't, động từ ở dạng nguyên mẫu.",
+   "tag": "verb-s-after-does"
+  },
+  {
+   "wrong": "Do he play football?",
+   "right": "Does he play football?",
+   "whyVi": "Với he/she/it dùng Does.",
+   "tag": "do-does"
+  },
+  {
+   "wrong": "She is work at a bank.",
+   "right": "She works at a bank.",
+   "whyVi": "Không dùng be cùng với động từ thường.",
+   "tag": "be-plus-verb"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "She ____ to school every day.",
+   "choices": [
+    {
+     "text": "goes",
+     "correct": true
+    },
+    {
+     "text": "go",
+     "correct": false,
+     "tag": "missing-s"
+    },
+    {
+     "text": "is go",
+     "correct": false,
+     "tag": "be-plus-verb"
+    }
+   ],
+   "explanationVi": "He/she/it cần động từ thêm -es: goes."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "He ____ TV every night. (watch)",
+   "answers": [
+    "watches"
+   ],
+   "explanationVi": "Watch tận cùng -ch nên thêm -es: watches."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "____ she like tea?",
+   "choices": [
+    {
+     "text": "Does",
+     "correct": true
+    },
+    {
+     "text": "Do",
+     "correct": false,
+     "tag": "do-does"
+    },
+    {
+     "text": "Is",
+     "correct": false,
+     "tag": "be-plus-verb"
+    }
+   ],
+   "explanationVi": "Câu hỏi với she dùng Does + động từ nguyên mẫu."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "They ____ like fish. (negative)",
+   "answers": [
+    "don't",
+    "do not"
+   ],
+   "explanationVi": "Phủ định với they: do not (don't) + động từ nguyên mẫu."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "She",
+    "doesn't",
+    "likes",
+    "coffee",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Sau doesn't dùng like, không thêm -s."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "Do he play football?",
+   "answers": [
+    "Does he play football?"
+   ],
+   "explanationVi": "Với he dùng Does."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "eat",
+    "school",
+    "you",
+    "Do",
+    "lunch",
+    "at"
+   ],
+   "answers": [
+    [
+     "Do",
+     "you",
+     "eat",
+     "lunch",
+     "at",
+     "school"
+    ]
+   ],
+   "explanationVi": "Câu hỏi: Do + chủ ngữ + động từ nguyên mẫu + phần còn lại."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Make it a question.",
+   "source": "She likes tea.",
+   "answers": [
+    "Does she like tea?"
+   ],
+   "explanationVi": "Thêm Does ở đầu và đưa động từ về dạng nguyên mẫu: like."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write two sentences about your day. Use one -s verb for another person.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "I wake up at six. My sister wakes up at seven."
+   ],
+   "checklistVi": "Kiểm tra: động từ với he/she/it thêm -s hoặc -es; với I/you/we/they không thêm.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "works",
+   "headword": "work",
+   "pos": "verb",
+   "lexemeRef": "8f3ee8b0-2828-5393-8068-53a0a4468884"
+  },
+  {
+   "surface": "goes",
+   "headword": "go",
+   "pos": "verb",
+   "lexemeRef": "7f8b8866-5495-5b2f-bf96-1352f1ba6a11"
+  },
+  {
+   "surface": "watches",
+   "headword": "watch",
+   "pos": "verb",
+   "lexemeRef": "0eeab99c-0826-5120-9680-461430590fc9"
+  },
+  {
+   "surface": "coffee",
+   "headword": "coffee",
+   "lexemeRef": "cc000d80-2ac9-5daa-bf03-1f33cfa047ee"
+  },
+  {
+   "surface": "office",
+   "headword": "office",
+   "lexemeRef": "49e42541-9b66-5819-a8fe-7c9d1fdb9b35"
+  }
+ ],
+ "passages": [
+  "en-my-morning",
+  "en-my-family"
+ ],
+ "estMinutes": 10,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "slug": "en-articles",
+ "language": "en",
+ "conceptKey": "en.articles",
+ "title": "Articles: a, an, the",
+ "titleVi": "Mạo từ: a, an, the",
+ "order": 5,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.parts-of-speech"
+ ],
+ "objectives": [
+  "Chọn đúng a hoặc an trước danh từ đếm được số ít.",
+  "Dùng the khi người nghe đã biết bạn nói về cái nào.",
+  "Biết khi nào không cần mạo từ (danh từ số nhiều nói chung, danh từ không đếm được)."
+ ],
+ "summaryVi": "Tiếng Anh thường cần một từ đứng trước danh từ để cho biết đó là một cái bất kỳ (a/an), một cái cụ thể (the), hay không cần từ nào.",
+ "pattern": "a/an + danh từ đếm được số ít · the + danh từ cụ thể · (không có mạo từ) + số nhiều / không đếm được",
+ "context": {
+  "text": "I bought a book and an umbrella. The book is about cooking.",
+  "vi": "Tôi đã mua một quyển sách và một cái ô. Quyển sách đó nói về nấu ăn."
+ },
+ "rules": [
+  {
+   "vi": "Dùng a trước danh từ đếm được số ít bắt đầu bằng âm phụ âm; dùng an trước âm nguyên âm. Chú ý đến ÂM, không phải chữ cái: an hour, a university.",
+   "pattern": "a book · an apple · an hour · a university"
+  },
+  {
+   "vi": "Lần đầu nhắc đến một thứ thì dùng a/an. Lần sau, khi người nghe đã biết đó là thứ nào, dùng the.",
+   "pattern": "I saw a dog. The dog was big."
+  },
+  {
+   "vi": "Dùng the với thứ duy nhất hoặc đã xác định rõ trong hoàn cảnh: the sun, the door (cửa ở đây).",
+   "pattern": "Please close the door."
+  },
+  {
+   "vi": "Không dùng a/an với danh từ số nhiều hoặc không đếm được. Khi nói chung, thường không cần mạo từ.",
+   "pattern": "I like apples. · Water is important."
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Nhiều bữa ăn và môn học nói chung không dùng mạo từ: have breakfast, study math.",
+   "example": "We have breakfast at seven."
+  },
+  {
+   "vi": "Với go to school/bed/work, dùng không mạo từ khi nói về hoạt động quen thuộc.",
+   "example": "She goes to work by bus."
+  }
+ ],
+ "examples": [
+  {
+   "text": "She has a cat.",
+   "vi": "Cô ấy có một con mèo.",
+   "polarity": "positive"
+  },
+  {
+   "text": "He eats an orange every day.",
+   "vi": "Anh ấy ăn một quả cam mỗi ngày.",
+   "polarity": "positive"
+  },
+  {
+   "text": "Open the window, please.",
+   "vi": "Làm ơn mở cửa sổ ra.",
+   "polarity": "positive",
+   "noteVi": "Cả hai người đều biết cửa sổ nào."
+  },
+  {
+   "text": "I wait for a hour.",
+   "vi": "Tôi đợi một tiếng.",
+   "polarity": "negative",
+   "noteVi": "SAI: hour bắt đầu bằng âm nguyên âm, phải là an hour."
+  },
+  {
+   "text": "She likes the music.",
+   "vi": "Cô ấy thích bản nhạc đó.",
+   "polarity": "positive",
+   "noteVi": "Nói về một bản nhạc cụ thể. Nói chung sẽ là: She likes music."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "I have a apple.",
+   "right": "I have an apple.",
+   "whyVi": "Apple bắt đầu bằng âm nguyên âm /æ/, nên dùng an.",
+   "tag": "a-an-choice"
+  },
+  {
+   "wrong": "She is a engineer.",
+   "right": "She is an engineer.",
+   "whyVi": "Engineer bắt đầu bằng âm nguyên âm, nên dùng an.",
+   "tag": "a-an-choice"
+  },
+  {
+   "wrong": "I like the apples.",
+   "right": "I like apples.",
+   "whyVi": "Khi nói chung về một loại thì không dùng the.",
+   "tag": "unneeded-the"
+  },
+  {
+   "wrong": "I need a water.",
+   "right": "I need some water.",
+   "whyVi": "Water là danh từ không đếm được nên không dùng a.",
+   "tag": "a-with-uncountable"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "a-an-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "She is ____ honest person.",
+   "choices": [
+    {
+     "text": "an",
+     "correct": true
+    },
+    {
+     "text": "a",
+     "correct": false,
+     "tag": "a-an-choice"
+    },
+    {
+     "text": "the",
+     "correct": false,
+     "tag": "unneeded-the"
+    }
+   ],
+   "explanationVi": "Honest đọc là /ˈɒnɪst/, âm đầu là nguyên âm (h câm), nên dùng an."
+  },
+  {
+   "key": "a-an-2",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "He wants ____ umbrella.",
+   "answers": [
+    "an"
+   ],
+   "explanationVi": "Umbrella bắt đầu bằng âm nguyên âm /ʌ/ nên dùng an."
+  },
+  {
+   "key": "the-2nd-mention",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "I saw a film last night. ____ film was very funny.",
+   "choices": [
+    {
+     "text": "The",
+     "correct": true
+    },
+    {
+     "text": "A",
+     "correct": false,
+     "tag": "a-an-choice"
+    },
+    {
+     "text": "An",
+     "correct": false,
+     "tag": "a-an-choice"
+    }
+   ],
+   "explanationVi": "Đây là lần nhắc lại bộ phim đã được nói đến, nên dùng The."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "She",
+    "is",
+    "a",
+    "engineer",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Engineer bắt đầu bằng âm nguyên âm, nên phải là an engineer. Lỗi nằm ở từ a."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "I need a water.",
+   "answers": [
+    "I need water.",
+    "I need some water.",
+    "I need the water.",
+    "I need a glass of water.",
+    "I need a bottle of water."
+   ],
+   "explanationVi": "Water là danh từ không đếm được, không dùng a. Có thể bỏ mạo từ, dùng some, hoặc dùng a glass of water."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "has",
+    "She",
+    "an",
+    "old",
+    "car"
+   ],
+   "answers": [
+    [
+     "She",
+     "has",
+     "an",
+     "old",
+     "car"
+    ]
+   ],
+   "explanationVi": "Mạo từ dùng theo từ đứng ngay sau nó: old bắt đầu bằng nguyên âm nên là an old car."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "application",
+   "prompt": "Match each phrase with the rule it follows.",
+   "pairs": [
+    {
+     "left": "an hour",
+     "right": "âm nguyên âm (h câm)"
+    },
+    {
+     "left": "a university",
+     "right": "âm phụ âm /j/"
+    },
+    {
+     "left": "the sun",
+     "right": "chỉ có một, ai cũng biết"
+    },
+    {
+     "left": "I like apples.",
+     "right": "số nhiều, nói chung: không mạo từ"
+    }
+   ],
+   "explanationVi": "Chú ý đến âm đầu của từ, không chỉ chữ cái đầu."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write one sentence about something you have, using a or an.",
+   "words": [
+    "I",
+    "have"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "I have a bike.",
+    "I have an old phone."
+   ],
+   "checklistVi": "Kiểm tra: danh từ là số ít đếm được, và a/an khớp với âm đầu của từ ngay sau nó.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "umbrella",
+   "headword": "umbrella",
+   "lexemeRef": "250ef8fd-9488-56fa-a51a-ad8473b61ad2"
+  },
+  {
+   "surface": "engineer",
+   "headword": "engineer",
+   "pos": "noun",
+   "lexemeRef": "6312330d-0523-577e-94e0-6f1d820734cb"
+  },
+  {
+   "surface": "honest",
+   "headword": "honest",
+   "lexemeRef": "ce3d93fb-bd0f-510a-8258-590cc41059d9"
+  }
+ ],
+ "passages": [
+  "en-at-the-market"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "slug": "en-sentence-structure",
+ "language": "en",
+ "conceptKey": "en.sentence-structure",
+ "title": "Basic sentence structure (subject + verb + object; adjective before noun; adverb placement basics)",
+ "titleVi": "Cấu trúc câu cơ bản: chủ ngữ + động từ + tân ngữ",
+ "order": 2,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.parts-of-speech"
+ ],
+ "objectives": [
+  "Viết câu đơn theo thứ tự chủ ngữ + động từ + tân ngữ.",
+  "Đặt tính từ trước danh từ.",
+  "Đặt trạng từ đúng chỗ trong câu đơn giản."
+ ],
+ "summaryVi": "Câu tiếng Anh có thứ tự khá cố định: ai làm (chủ ngữ), làm gì (động từ), làm với cái gì (tân ngữ). Thứ tự từ quan trọng hơn trong tiếng Việt.",
+ "pattern": "Chủ ngữ + động từ + tân ngữ (+ nơi chốn / thời gian)",
+ "context": {
+  "text": "My sister reads a book every night.",
+  "vi": "Chị tôi đọc một quyển sách mỗi tối."
+ },
+ "rules": [
+  {
+   "vi": "Câu tiếng Anh luôn có chủ ngữ và động từ. Tân ngữ đứng ngay sau động từ.",
+   "pattern": "She (S) reads (V) a book (O)."
+  },
+  {
+   "vi": "Tính từ đứng TRƯỚC danh từ (ngược với tiếng Việt: nhà lớn → a big house).",
+   "pattern": "a red car · a small dog"
+  },
+  {
+   "vi": "Trạng từ tần suất (always, often, never) đứng trước động từ thường và sau be.",
+   "pattern": "She often reads. · She is often late."
+  },
+  {
+   "vi": "Không chen trạng từ giữa động từ và tân ngữ. Đặt trạng từ cách thức hoặc thời gian ở cuối câu.",
+   "pattern": "I like tea very much. · I eat rice every day."
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Trạng từ thời gian như yesterday, today có thể đứng đầu câu để nhấn mạnh.",
+   "example": "Today I am at home."
+  }
+ ],
+ "examples": [
+  {
+   "text": "He plays football.",
+   "vi": "Anh ấy chơi bóng đá.",
+   "polarity": "positive"
+  },
+  {
+   "text": "I eat rice every day.",
+   "vi": "Tôi ăn cơm mỗi ngày.",
+   "polarity": "positive",
+   "noteVi": "Thời gian đứng cuối câu."
+  },
+  {
+   "text": "She has a small dog.",
+   "vi": "Cô ấy có một con chó nhỏ.",
+   "polarity": "positive",
+   "noteVi": "Tính từ small đứng trước dog."
+  },
+  {
+   "text": "They always walk to school.",
+   "vi": "Họ luôn đi bộ đến trường.",
+   "polarity": "positive",
+   "noteVi": "always đứng trước động từ walk."
+  },
+  {
+   "text": "I have a car red.",
+   "vi": "Tôi có một chiếc xe màu đỏ.",
+   "polarity": "negative",
+   "noteVi": "SAI: tính từ red phải đứng trước car: a red car."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "I like very much music.",
+   "right": "I like music very much.",
+   "whyVi": "Không chen trạng từ giữa động từ và tân ngữ.",
+   "tag": "adverb-between-verb-object"
+  },
+  {
+   "wrong": "She reads often books.",
+   "right": "She often reads books.",
+   "whyVi": "Trạng từ tần suất đứng trước động từ thường.",
+   "tag": "frequency-adverb-position"
+  },
+  {
+   "wrong": "I have a car red.",
+   "right": "I have a red car.",
+   "whyVi": "Tính từ đứng trước danh từ.",
+   "tag": "adj-after-noun"
+  },
+  {
+   "wrong": "Is cold today.",
+   "right": "It is cold today.",
+   "whyVi": "Câu tiếng Anh cần chủ ngữ; dùng It cho thời tiết.",
+   "tag": "missing-subject"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "order-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "Which sentence has the correct word order?",
+   "choices": [
+    {
+     "text": "She has a red bag.",
+     "correct": true
+    },
+    {
+     "text": "She has a bag red.",
+     "correct": false,
+     "tag": "adj-after-noun"
+    },
+    {
+     "text": "She a red bag has.",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Thứ tự đúng: chủ ngữ + động từ + tân ngữ, và tính từ red đứng trước bag."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "guided",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "milk",
+    "drinks",
+    "She"
+   ],
+   "answers": [
+    [
+     "She",
+     "drinks",
+     "milk"
+    ]
+   ],
+   "explanationVi": "Chủ ngữ She, động từ drinks, tân ngữ milk."
+  },
+  {
+   "key": "freq-1",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "She ____ reads at night. (a frequency word)",
+   "answers": [
+    "always",
+    "often",
+    "usually",
+    "sometimes",
+    "never",
+    "rarely"
+   ],
+   "explanationVi": "Trạng từ tần suất đứng trước động từ reads."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "I",
+    "like",
+    "very",
+    "much",
+    "music",
+    "."
+   ],
+   "wrong": [
+    2,
+    3
+   ],
+   "explanationVi": "Không chen very much giữa động từ và tân ngữ. Câu đúng: I like music very much."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "I like very much music.",
+   "answers": [
+    "I like music very much.",
+    "I like music a lot.",
+    "I really like music."
+   ],
+   "explanationVi": "Tân ngữ music đứng ngay sau động từ like, trạng từ đứng sau."
+  },
+  {
+   "key": "order-2",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "walk",
+    "to",
+    "always",
+    "They",
+    "school"
+   ],
+   "answers": [
+    [
+     "They",
+     "always",
+     "walk",
+     "to",
+     "school"
+    ]
+   ],
+   "explanationVi": "Trạng từ always đứng trước động từ walk."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "application",
+   "prompt": "Match each part of 'My brother plays football every Sunday.'",
+   "pairs": [
+    {
+     "left": "My brother",
+     "right": "chủ ngữ (ai làm?)"
+    },
+    {
+     "left": "plays",
+     "right": "động từ (làm gì?)"
+    },
+    {
+     "left": "football",
+     "right": "tân ngữ (đối tượng của hành động)"
+    },
+    {
+     "left": "every Sunday",
+     "right": "trạng ngữ thời gian"
+    }
+   ],
+   "explanationVi": "Các thành phần theo thứ tự: chủ ngữ, động từ, tân ngữ, thời gian."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write one sentence with a subject, a verb, an object and a time word.",
+   "words": [
+    "I"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "I drink tea every morning.",
+    "My mother cooks dinner every evening."
+   ],
+   "checklistVi": "Kiểm tra: có chủ ngữ, động từ, tân ngữ ngay sau động từ, và từ chỉ thời gian ở cuối.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "football",
+   "headword": "football",
+   "lexemeRef": "4b715c5e-cd83-53d0-ae4c-61eac84001fb"
+  },
+  {
+   "surface": "rice",
+   "headword": "rice",
+   "lexemeRef": "8f528ac9-6332-57ff-b8f5-5ac4775489ad"
+  },
+  {
+   "surface": "always",
+   "headword": "always",
+   "lexemeRef": "ebaa0493-2662-5f78-a72e-496df0db285e"
+  },
+  {
+   "surface": "small",
+   "headword": "small",
+   "lexemeRef": "137649c0-34b2-5cf1-be4c-e2b8a603347e"
+  },
+  {
+   "surface": "dog",
+   "headword": "dog",
+   "lexemeRef": "22216577-5888-5c2f-80a4-3076743ad014"
+  }
+ ],
+ "passages": [
+  "en-at-the-market"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

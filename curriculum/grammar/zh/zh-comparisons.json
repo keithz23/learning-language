@@ -1,0 +1,318 @@
+{
+ "slug": "zh-comparisons",
+ "language": "zh",
+ "conceptKey": "zh.comparisons",
+ "title": "Comparisons",
+ "titleVi": "So sánh: 比, 沒有, 跟…一樣, 比較, 最",
+ "order": 14,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.shi-copula"
+ ],
+ "objectives": [
+  "Dùng A 比 B + tính từ để so sánh hơn.",
+  "Dùng 沒有 và 跟…一樣 để so sánh kém và bằng.",
+  "Dùng 比較 và 最 để nói mức độ."
+ ],
+ "summaryVi": "So sánh hơn: A 比 B + tính từ (không có 很). So sánh kém: A 沒有 B + tính từ. Bằng nhau: A 跟 B 一樣 + tính từ.",
+ "pattern": "A + 比 + B + 形容詞 · A + 沒有 + B + (那麼) + 形容詞 · A + 跟 + B + 一樣 + 形容詞 · 比較 / 最 + 形容詞",
+ "context": {
+  "text": "今天比昨天冷。我最喜歡冬天。",
+  "vi": "Hôm nay lạnh hơn hôm qua. Tôi thích mùa đông nhất."
+ },
+ "rules": [
+  {
+   "vi": "A 比 B + tính từ. Không đặt 很 trước tính từ trong câu có 比; muốn nói mức chênh thì thêm sau tính từ.",
+   "pattern": "他比我高。 · 他比我高一點。 · 這個比那個貴很多。"
+  },
+  {
+   "vi": "So sánh kém: A 沒有 B + tính từ (có thể thêm 那麼).",
+   "pattern": "我沒有他高。"
+  },
+  {
+   "vi": "Bằng nhau: A 跟 B 一樣 + tính từ.",
+   "pattern": "我跟哥哥一樣高。"
+  },
+  {
+   "vi": "比較 nghĩa 'khá/hơn' (so ngầm); 最 nghĩa 'nhất'.",
+   "pattern": "我比較喜歡茶。 · 這道菜最好吃。"
+  }
+ ],
+ "noteLocal": "Khi chọn món hoặc chọn đồ ở Đài Loan, người ta hay nói 我比較喜歡… (tôi thích … hơn) để nói sở thích một cách nhẹ nhàng.",
+ "examples": [
+  {
+   "text": "他比我高。",
+   "vi": "Anh ấy cao hơn tôi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "今天比昨天冷。",
+   "vi": "Hôm nay lạnh hơn hôm qua.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這個比那個貴很多。",
+   "vi": "Cái này đắt hơn cái kia nhiều.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我跟哥哥一樣高。",
+   "vi": "Tôi cao bằng anh trai.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我沒有他高。",
+   "vi": "Tôi không cao bằng anh ấy.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這道菜最好吃。",
+   "vi": "Món này ngon nhất.",
+   "polarity": "positive"
+  },
+  {
+   "text": "他比我很高。",
+   "vi": "Anh ấy cao hơn tôi.",
+   "polarity": "negative",
+   "noteVi": "SAI: không đặt 很 trong câu 比: 他比我高。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "他比我很高。",
+   "right": "他比我高。",
+   "whyVi": "Câu 比 không dùng 很 trước tính từ.",
+   "tag": "hen-in-bi"
+  },
+  {
+   "wrong": "我比他不高。",
+   "right": "我沒有他高。",
+   "whyVi": "So sánh kém dùng 沒有, không dùng 比…不.",
+   "tag": "bu-in-bi"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "bi-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "他____我高。",
+   "choices": [
+    {
+     "text": "比",
+     "correct": true
+    },
+    {
+     "text": "很",
+     "correct": false,
+     "tag": "hen-in-bi"
+    },
+    {
+     "text": "是",
+     "correct": false,
+     "tag": "shi-in-comparison"
+    }
+   ],
+   "explanationVi": "A 比 B + tính từ."
+  },
+  {
+   "key": "yiyang-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "我跟哥哥____高。",
+   "answers": [
+    "一樣"
+   ],
+   "explanationVi": "A 跟 B 一樣 + tính từ."
+  },
+  {
+   "key": "order-bi",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "比",
+    "今天",
+    "冷",
+    "昨天"
+   ],
+   "answers": [
+    [
+     "今天",
+     "比",
+     "昨天",
+     "冷"
+    ]
+   ],
+   "explanationVi": "A 比 B + tính từ."
+  },
+  {
+   "key": "errid-bi",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "他",
+    "比",
+    "我",
+    "很",
+    "高",
+    "。"
+   ],
+   "wrong": [
+    3
+   ],
+   "explanationVi": "Câu 比 không dùng 很."
+  },
+  {
+   "key": "errfix-bi",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "我比他不高。",
+   "answers": [
+    "我沒有他高。",
+    "我沒有他那麼高。",
+    "我不比他高。"
+   ],
+   "explanationVi": "Dùng 沒有 để nói 'không bằng'."
+  },
+  {
+   "key": "zui-mcq",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "'Quán này ngon nhất':",
+   "choices": [
+    {
+     "text": "這家店最好吃。",
+     "correct": true
+    },
+    {
+     "text": "這家店很最好吃。",
+     "correct": false,
+     "tag": "zui-misuse"
+    },
+    {
+     "text": "這家店最比好吃。",
+     "correct": false,
+     "tag": "zui-misuse"
+    }
+   ],
+   "explanationVi": "最 + tính từ, không thêm 很 hay 比."
+  },
+  {
+   "key": "transform-bi",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "用比合併句子。 (Combine with 比: He is taller than me.)",
+   "source": "他高，我矮。",
+   "answers": [
+    "他比我高。"
+   ],
+   "explanationVi": "Chuyển thành A 比 B + tính từ."
+  },
+  {
+   "key": "construct-bi",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu so sánh hai thứ, dùng 比.",
+   "words": [
+    "比"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "夏天比冬天熱。",
+    "我的手機比他的新。"
+   ],
+   "checklistVi": "Kiểm tra: A 比 B + tính từ, không có 很 trước tính từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "高",
+   "headword": "高",
+   "hint": "tall",
+   "lexemeRef": "c7242a17-f7da-52f8-9be1-6a3ae4193c6d"
+  },
+  {
+   "surface": "冷",
+   "headword": "冷",
+   "hint": "cold",
+   "lexemeRef": "4354af53-8486-57cb-8332-ba2e93d0f61b"
+  },
+  {
+   "surface": "貴",
+   "headword": "貴",
+   "hint": "expensive",
+   "lexemeRef": "a50e396a-eae1-5914-bad2-27aaacfdb7fe"
+  },
+  {
+   "surface": "一樣",
+   "headword": "一樣",
+   "lexemeRef": "662ddc97-0995-51c5-95b8-be8b2f196b84"
+  },
+  {
+   "surface": "比較",
+   "headword": "比較",
+   "lexemeRef": "e1c021db-0987-5608-b721-9e5a79ddbad8"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

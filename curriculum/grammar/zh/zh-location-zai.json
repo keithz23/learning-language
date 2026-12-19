@@ -1,0 +1,339 @@
+{
+ "slug": "zh-location-zai",
+ "language": "zh",
+ "conceptKey": "zh.location-zai",
+ "title": "在 for location",
+ "titleVi": "在 chỉ nơi chốn",
+ "order": 10,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.basic-sentence-order"
+ ],
+ "objectives": [
+  "Nói ai/cái gì ở đâu bằng 在.",
+  "Đặt 在 + nơi chốn trước động từ.",
+  "Dùng từ phương vị: 上面, 裡面, 旁邊."
+ ],
+ "summaryVi": "在 nghĩa là 'ở'. Nói nơi một hành động diễn ra thì dùng 在 + nơi chốn đứng TRƯỚC động từ.",
+ "pattern": "人/物 + 在 + 地點 · 主語 + 在 + 地點 + 動詞 · 地點 + 上面/裡面/旁邊",
+ "context": {
+  "text": "媽媽在廚房。她在廚房煮飯。",
+  "vi": "Mẹ ở trong bếp. Mẹ nấu cơm trong bếp."
+ },
+ "rules": [
+  {
+   "vi": "在 là động từ 'ở': người/vật + 在 + nơi chốn.",
+   "pattern": "我在家。"
+  },
+  {
+   "vi": "Nơi hành động xảy ra: 在 + nơi chốn đứng trước động từ.",
+   "pattern": "他在公園跑步。"
+  },
+  {
+   "vi": "Từ phương vị: 上面 (trên), 下面 (dưới), 裡面 (trong), 外面 (ngoài), 前面 (trước), 後面 (sau), 旁邊 (bên cạnh).",
+   "pattern": "書在桌子上面。"
+  },
+  {
+   "vi": "Phân biệt: 有 nói 'ở đó có gì'; 在 nói 'vật đã biết ở đâu'.",
+   "pattern": "桌上有書。 · 書在桌上。"
+  }
+ ],
+ "noteLocal": "Trong lời nói ở Đài Loan, 在家 (ở nhà) không cần thêm 裡; còn với đồ vật thường dùng 裡面 hoặc 裡: 手機在包包裡面。",
+ "examples": [
+  {
+   "text": "我在家。",
+   "vi": "Tôi ở nhà.",
+   "polarity": "positive"
+  },
+  {
+   "text": "書在桌子上面。",
+   "vi": "Quyển sách ở trên bàn.",
+   "polarity": "positive"
+  },
+  {
+   "text": "他在公園跑步。",
+   "vi": "Anh ấy chạy bộ ở công viên.",
+   "polarity": "positive"
+  },
+  {
+   "text": "手機在包包裡面。",
+   "vi": "Điện thoại ở trong túi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "書桌在窗戶旁邊。",
+   "vi": "Bàn học ở cạnh cửa sổ.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我看書在家。",
+   "vi": "Tôi đọc sách ở nhà.",
+   "polarity": "negative",
+   "noteVi": "SAI: 在家 phải đứng trước động từ: 我在家看書。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我看書在家。",
+   "right": "我在家看書。",
+   "whyVi": "在 + nơi chốn đứng trước động từ.",
+   "tag": "place-after-verb"
+  },
+  {
+   "wrong": "書在桌子。",
+   "right": "書在桌子上。",
+   "whyVi": "Với đồ vật thường cần từ phương vị: 桌子上.",
+   "tag": "missing-location-word"
+  },
+  {
+   "wrong": "他在是學校。",
+   "right": "他在學校。",
+   "whyVi": "在 là động từ 'ở', không dùng cùng 是.",
+   "tag": "zai-with-shi"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "zai-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "媽媽____廚房。",
+   "choices": [
+    {
+     "text": "在",
+     "correct": true
+    },
+    {
+     "text": "很",
+     "correct": false,
+     "tag": "hen-before-noun"
+    },
+    {
+     "text": "了",
+     "correct": false,
+     "tag": "wrong-particle"
+    }
+   ],
+   "explanationVi": "在 + nơi chốn: 'ở trong bếp'."
+  },
+  {
+   "key": "zai-order-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "哪一句正確？ (Which sentence is correct?)",
+   "choices": [
+    {
+     "text": "我在家看書。",
+     "correct": true
+    },
+    {
+     "text": "我看書在家。",
+     "correct": false,
+     "tag": "place-after-verb"
+    },
+    {
+     "text": "我看在家書。",
+     "correct": false,
+     "tag": "place-after-verb"
+    }
+   ],
+   "explanationVi": "在家 đứng trước 看書."
+  },
+  {
+   "key": "zai-fill",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "手機在包包____。 (inside)",
+   "answers": [
+    "裡",
+    "裡面"
+   ],
+   "explanationVi": "裡/裡面 là 'bên trong'."
+  },
+  {
+   "key": "order-zai",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "在",
+    "他",
+    "公園",
+    "跑步"
+   ],
+   "answers": [
+    [
+     "他",
+     "在",
+     "公園",
+     "跑步"
+    ]
+   ],
+   "explanationVi": "Chủ ngữ + 在 + nơi chốn + động từ."
+  },
+  {
+   "key": "errid-zai",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "我",
+    "看書",
+    "在",
+    "家",
+    "。"
+   ],
+   "wrong": [
+    1,
+    2
+   ],
+   "explanationVi": "看書 đứng sai chỗ; 在家 phải đứng trước nó."
+  },
+  {
+   "key": "errfix-zai",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "書在桌子。",
+   "answers": [
+    "書在桌子上。",
+    "書在桌上。",
+    "書在桌子上面。"
+   ],
+   "explanationVi": "Thêm từ phương vị 上 hoặc 上面."
+  },
+  {
+   "key": "match-zai",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對方位詞和意思。 (Match each location word with its meaning.)",
+   "pairs": [
+    {
+     "left": "上面",
+     "right": "phía trên"
+    },
+    {
+     "left": "裡面",
+     "right": "bên trong"
+    },
+    {
+     "left": "旁邊",
+     "right": "bên cạnh"
+    },
+    {
+     "left": "前面",
+     "right": "phía trước"
+    },
+    {
+     "left": "後面",
+     "right": "phía sau"
+    }
+   ],
+   "explanationVi": "Các từ phương vị thông dụng."
+  },
+  {
+   "key": "construct-zai",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói bạn hay làm gì ở đâu, dùng 在 + nơi chốn + động từ.",
+   "words": [
+    "我",
+    "在"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我在家看電視。",
+    "我在學校學中文。"
+   ],
+   "checklistVi": "Kiểm tra: 在 + nơi chốn đứng trước động từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "公園",
+   "headword": "公園",
+   "lexemeRef": "da1a35dc-d3f0-539e-8d46-40a22dde5a3a"
+  },
+  {
+   "surface": "桌子",
+   "headword": "桌子",
+   "lexemeRef": "ab92e126-ccf3-5b8c-b092-9ab8d8aece70"
+  },
+  {
+   "surface": "包包",
+   "headword": "包包",
+   "lexemeRef": "72f61472-d17e-5947-b5e6-402c786308d8"
+  },
+  {
+   "surface": "跑步",
+   "headword": "跑步",
+   "lexemeRef": "f9e4c490-cc3e-520b-89a1-7b0808665dd4"
+  },
+  {
+   "surface": "旁邊",
+   "headword": "旁邊",
+   "lexemeRef": "d9e92ccf-b53d-554f-9df7-7bec23003242"
+  }
+ ],
+ "passages": [
+  "zh-my-room",
+  "zh-my-family"
+ ],
+ "estMinutes": 7,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

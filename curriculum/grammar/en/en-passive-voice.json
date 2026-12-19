@@ -1,0 +1,328 @@
+{
+ "slug": "en-passive-voice",
+ "language": "en",
+ "conceptKey": "en.passive-voice",
+ "title": "Passive voice (be + past participle; by-agent optional)",
+ "titleVi": "Câu bị động (be + quá khứ phân từ)",
+ "order": 13,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.past-simple"
+ ],
+ "objectives": [
+  "Tạo câu bị động đơn giản ở hiện tại và quá khứ.",
+  "Hiểu khi nào dùng bị động và khi nào thêm by.",
+  "Biết động từ không có tân ngữ không dùng bị động."
+ ],
+ "summaryVi": "Câu bị động nhấn mạnh việc xảy ra với đối tượng nào, không nhấn mạnh người làm. Cấu trúc: be + quá khứ phân từ.",
+ "pattern": "S + am/is/are/was/were + V3 (+ by người làm)",
+ "context": {
+  "text": "This cake was made by my mother. It is eaten at every party.",
+  "vi": "Chiếc bánh này do mẹ tôi làm. Nó được ăn trong mọi bữa tiệc."
+ },
+ "rules": [
+  {
+   "vi": "Tân ngữ của câu chủ động trở thành chủ ngữ của câu bị động. Dùng be + quá khứ phân từ.",
+   "pattern": "The chef cooks the meal. → The meal is cooked."
+  },
+  {
+   "vi": "Chia be theo thì và chủ ngữ: hiện tại am/is/are, quá khứ was/were. Chủ ngữ số nhiều đi với are/were.",
+   "pattern": "The door is locked. · The letters were sent."
+  },
+  {
+   "vi": "Thêm by + người làm chỉ khi cần thiết; nếu không biết hoặc không quan trọng thì bỏ.",
+   "pattern": "The window was broken. · The song was written by Ann."
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Động từ không có tân ngữ như happen, arrive, sleep không dùng ở dạng bị động.",
+   "example": "The accident happened yesterday."
+  }
+ ],
+ "examples": [
+  {
+   "text": "English is spoken in many countries.",
+   "vi": "Tiếng Anh được nói ở nhiều nước.",
+   "polarity": "positive"
+  },
+  {
+   "text": "The door was locked.",
+   "vi": "Cửa đã được khóa.",
+   "polarity": "positive"
+  },
+  {
+   "text": "These cakes are made every morning.",
+   "vi": "Những chiếc bánh này được làm mỗi sáng.",
+   "polarity": "positive"
+  },
+  {
+   "text": "The song was written by my sister.",
+   "vi": "Bài hát do chị tôi viết.",
+   "polarity": "positive"
+  },
+  {
+   "text": "The accident was happened yesterday.",
+   "vi": "Vụ tai nạn xảy ra hôm qua.",
+   "polarity": "negative",
+   "noteVi": "SAI: happen không dùng bị động: The accident happened yesterday."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "The window broke by Tom.",
+   "right": "The window was broken by Tom.",
+   "whyVi": "Bị động cần be trước quá khứ phân từ.",
+   "tag": "missing-be-passive"
+  },
+  {
+   "wrong": "English is speak here.",
+   "right": "English is spoken here.",
+   "whyVi": "Sau be dùng quá khứ phân từ spoken.",
+   "tag": "base-form-passive"
+  },
+  {
+   "wrong": "The letters was sent yesterday.",
+   "right": "The letters were sent yesterday.",
+   "whyVi": "Letters là số nhiều nên dùng were.",
+   "tag": "was-were"
+  },
+  {
+   "wrong": "The accident was happened yesterday.",
+   "right": "The accident happened yesterday.",
+   "whyVi": "Happen không có tân ngữ nên không dùng bị động.",
+   "tag": "passive-intransitive"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "This letter ____ yesterday.",
+   "choices": [
+    {
+     "text": "was sent",
+     "correct": true
+    },
+    {
+     "text": "was send",
+     "correct": false,
+     "tag": "base-form-passive"
+    },
+    {
+     "text": "were sent",
+     "correct": false,
+     "tag": "was-were"
+    }
+   ],
+   "explanationVi": "Bị động quá khứ: was + quá khứ phân từ."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "The cake was ____ by my mother. (make)",
+   "answers": [
+    "made"
+   ],
+   "explanationVi": "Quá khứ phân từ của make là made."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "English ____ spoken in many countries.",
+   "answers": [
+    "is"
+   ],
+   "explanationVi": "Hiện tại, chủ ngữ số ít: is + quá khứ phân từ."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "These shoes ____ in Vietnam.",
+   "choices": [
+    {
+     "text": "are made",
+     "correct": true
+    },
+    {
+     "text": "are make",
+     "correct": false,
+     "tag": "base-form-passive"
+    },
+    {
+     "text": "is made",
+     "correct": false,
+     "tag": "was-were"
+    }
+   ],
+   "explanationVi": "Shoes là số nhiều nên dùng are + made."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "The",
+    "letters",
+    "was",
+    "sent",
+    "yesterday",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Letters là số nhiều nên dùng were."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "English is speak here.",
+   "answers": [
+    "English is spoken here."
+   ],
+   "explanationVi": "Cần quá khứ phân từ spoken."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "was",
+    "The",
+    "by",
+    "painted",
+    "Ana",
+    "picture"
+   ],
+   "answers": [
+    [
+     "The",
+     "picture",
+     "was",
+     "painted",
+     "by",
+     "Ana"
+    ]
+   ],
+   "explanationVi": "Chủ ngữ + was + quá khứ phân từ + by + người làm."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Make it passive.",
+   "source": "Ann wrote this song.",
+   "answers": [
+    "This song was written by Ann."
+   ],
+   "explanationVi": "Tân ngữ this song thành chủ ngữ; wrote thành was written; thêm by Ann."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write one passive sentence about a place or a product.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "Rice is grown in many countries.",
+    "This bag was made in Taiwan."
+   ],
+   "checklistVi": "Kiểm tra: có am/is/are/was/were và quá khứ phân từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "door",
+   "headword": "door",
+   "lexemeRef": "d2bbeefd-391a-5306-8b00-dd14d2d8a5df"
+  },
+  {
+   "surface": "letter",
+   "headword": "letter",
+   "lexemeRef": "77fad7a3-f27c-5587-9a95-dd1440216133"
+  },
+  {
+   "surface": "cake",
+   "headword": "cake",
+   "lexemeRef": "18e82f57-e285-5d7e-98c7-5948868d37ce"
+  },
+  {
+   "surface": "written",
+   "headword": "write",
+   "pos": "verb",
+   "lexemeRef": "1bbb6432-e167-5efa-a32e-70976f2a91e6"
+  },
+  {
+   "surface": "country",
+   "headword": "country",
+   "lexemeRef": "17ae6444-3aff-5d77-b6a9-4c9fc79cbf52"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 9,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

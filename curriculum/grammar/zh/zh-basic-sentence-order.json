@@ -1,0 +1,304 @@
+{
+ "slug": "zh-basic-sentence-order",
+ "language": "zh",
+ "conceptKey": "zh.basic-sentence-order",
+ "title": "基本句型",
+ "titleVi": "Câu cơ bản: Chủ ngữ + Động từ + Tân ngữ",
+ "order": 1,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [],
+ "objectives": [
+  "Đặt câu đơn giản theo thứ tự Chủ ngữ + Động từ + Tân ngữ.",
+  "Đặt từ chỉ thời gian trước động từ.",
+  "Dùng 很 trước tính từ làm vị ngữ."
+ ],
+ "summaryVi": "Câu tiếng Trung cơ bản có thứ tự giống tiếng Việt: ai + làm gì + cái gì. Điểm khác là từ chỉ thời gian đứng trước động từ, và tính từ thường đi với 很.",
+ "pattern": "主語 + 動詞 + 受詞 · 主語 + 時間 + 動詞 · 主語 + 很 + 形容詞",
+ "context": {
+  "text": "我每天喝茶。今天我很忙。",
+  "vi": "Tôi uống trà mỗi ngày. Hôm nay tôi rất bận."
+ },
+ "rules": [
+  {
+   "vi": "Thứ tự chính là Chủ ngữ + Động từ + Tân ngữ, giống tiếng Việt.",
+   "pattern": "我喝茶。"
+  },
+  {
+   "vi": "Từ chỉ thời gian (今天, 明天, 每天…) đứng sau chủ ngữ và TRƯỚC động từ, không đặt ở cuối câu.",
+   "pattern": "我明天去學校。 · 明天我去學校。"
+  },
+  {
+   "vi": "Khi tính từ làm vị ngữ, thường thêm 很 trước tính từ. Nếu bỏ 很, câu thường nghe như đang so sánh hoặc chưa trọn ý.",
+   "pattern": "他很高。"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Với tính từ làm vị ngữ, không thêm 是 trước tính từ (xem bài về 是).",
+   "example": "她很漂亮。"
+  }
+ ],
+ "noteLocal": "Trong lời nói hằng ngày ở Đài Loan, người ta hay thêm 喔, 啦 ở cuối câu để giọng thân mật hơn (我明天去喔)。 Đây là khẩu ngữ; khi viết trang trọng thì bỏ đi.",
+ "examples": [
+  {
+   "text": "我喝茶。",
+   "vi": "Tôi uống trà.",
+   "polarity": "positive"
+  },
+  {
+   "text": "她吃早餐。",
+   "vi": "Cô ấy ăn sáng.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我們明天去公園。",
+   "vi": "Ngày mai chúng tôi đi công viên.",
+   "polarity": "positive",
+   "noteVi": "明天 đứng trước động từ 去."
+  },
+  {
+   "text": "他很高。",
+   "vi": "Anh ấy rất cao.",
+   "polarity": "positive",
+   "noteVi": "很 nối chủ ngữ với tính từ."
+  },
+  {
+   "text": "我去學校明天。",
+   "vi": "Ngày mai tôi đi trường.",
+   "polarity": "negative",
+   "noteVi": "SAI: từ chỉ thời gian phải đứng trước động từ: 我明天去學校。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我去學校明天。",
+   "right": "我明天去學校。",
+   "whyVi": "Từ chỉ thời gian đứng trước động từ.",
+   "tag": "time-after-verb"
+  },
+  {
+   "wrong": "我喝咖啡每天。",
+   "right": "我每天喝咖啡。",
+   "whyVi": "每天 là từ chỉ thời gian, đặt trước động từ.",
+   "tag": "time-after-verb"
+  },
+  {
+   "wrong": "她是很漂亮。",
+   "right": "她很漂亮。",
+   "whyVi": "Không dùng 是 trước tính từ trong câu thông thường; dùng 很.",
+   "tag": "shi-before-adjective"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "order-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "哪一句的語序正確？ (Which sentence has the correct order?)",
+   "choices": [
+    {
+     "text": "我明天去學校。",
+     "correct": true
+    },
+    {
+     "text": "我去學校明天。",
+     "correct": false,
+     "tag": "time-after-verb"
+    },
+    {
+     "text": "去我明天學校。",
+     "correct": false,
+     "tag": "word-order"
+    }
+   ],
+   "explanationVi": "Thứ tự đúng: Chủ ngữ + thời gian + động từ + tân ngữ."
+  },
+  {
+   "key": "hen-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "(Dùng 很) 他____高。",
+   "answers": [
+    "很"
+   ],
+   "explanationVi": "Tính từ làm vị ngữ thường đi với 很: 他很高。"
+  },
+  {
+   "key": "order-time",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "去",
+    "我",
+    "公園",
+    "明天"
+   ],
+   "answers": [
+    [
+     "我",
+     "明天",
+     "去",
+     "公園"
+    ],
+    [
+     "明天",
+     "我",
+     "去",
+     "公園"
+    ]
+   ],
+   "explanationVi": "Từ chỉ thời gian có thể đứng đầu câu hoặc sau chủ ngữ, nhưng luôn trước động từ."
+  },
+  {
+   "key": "errid-time",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "我",
+    "去",
+    "學校",
+    "明天",
+    "。"
+   ],
+   "wrong": [
+    3
+   ],
+   "explanationVi": "明天 đặt sai chỗ; nó phải đứng trước 去."
+  },
+  {
+   "key": "errfix-shi",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "她是很漂亮。",
+   "answers": [
+    "她很漂亮。",
+    "她非常漂亮。",
+    "她好漂亮。",
+    "她真漂亮。"
+   ],
+   "explanationVi": "Bỏ 是: tính từ làm vị ngữ đi với 很 hoặc từ chỉ mức độ khác."
+  },
+  {
+   "key": "match-patterns",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對句子和句型。 (Match each sentence with its pattern.)",
+   "pairs": [
+    {
+     "left": "我喝茶。",
+     "right": "Chủ ngữ + động từ + tân ngữ"
+    },
+    {
+     "left": "我明天去學校。",
+     "right": "Từ chỉ thời gian đứng trước động từ"
+    },
+    {
+     "left": "他很高。",
+     "right": "很 + tính từ làm vị ngữ"
+    }
+   ],
+   "explanationVi": "Mỗi câu minh họa một quy tắc của bài."
+  },
+  {
+   "key": "construct-tomorrow",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói ngày mai bạn làm gì, dùng 明天 và một động từ.",
+   "words": [
+    "我",
+    "明天"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我明天去上班。",
+    "我明天喝咖啡。"
+   ],
+   "checklistVi": "Kiểm tra: 明天 đứng trước động từ, và câu theo thứ tự Chủ ngữ + Động từ + Tân ngữ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "學校",
+   "headword": "學校",
+   "lexemeRef": "f824e6e7-5027-5108-98ce-26a70f24eef1"
+  },
+  {
+   "surface": "公園",
+   "headword": "公園",
+   "lexemeRef": "da1a35dc-d3f0-539e-8d46-40a22dde5a3a"
+  },
+  {
+   "surface": "漂亮",
+   "headword": "漂亮",
+   "lexemeRef": "dc8a4608-ee0f-5a28-83b5-2c376f38be5b"
+  },
+  {
+   "surface": "早餐",
+   "headword": "早餐",
+   "lexemeRef": "b59319a0-1aa8-5301-902c-8bea30410b2f"
+  }
+ ],
+ "passages": [
+  "zh-morning"
+ ],
+ "estMinutes": 7,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

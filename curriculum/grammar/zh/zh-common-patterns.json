@@ -1,0 +1,346 @@
+{
+ "slug": "zh-common-patterns",
+ "language": "zh",
+ "conceptKey": "zh.common-patterns",
+ "title": "Common sentence patterns",
+ "titleVi": "Mẫu câu thường gặp",
+ "order": 15,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.question-words"
+ ],
+ "objectives": [
+  "Nối ý bằng 因為…所以…, 如果…就…, 雖然…但是….",
+  "Dùng 想, 要, 可以, 會 trước động từ.",
+  "Đặt từ nối và từ phụ đúng chỗ."
+ ],
+ "summaryVi": "Tiếng Trung thường dùng một cặp từ nối: 因為…所以…, 雖然…但是…, 如果…就…. Các từ 想/要/可以/會 đứng ngay trước động từ chính.",
+ "pattern": "因為 A，所以 B · 如果 A，就 B · 雖然 A，但是 B · 想/要/可以/會 + 動詞",
+ "context": {
+  "text": "因為下雨，所以我不去公園。如果明天不下雨，我就去。",
+  "vi": "Vì trời mưa nên tôi không đi công viên. Nếu mai không mưa thì tôi đi."
+ },
+ "rules": [
+  {
+   "vi": "因為 A，所以 B: nguyên nhân – kết quả. Tiếng Trung thường dùng cả hai từ.",
+   "pattern": "因為下雨，所以我不去公園。"
+  },
+  {
+   "vi": "如果 A，就 B: 就 đứng trước động từ của vế sau.",
+   "pattern": "如果你有時間，就來我家。"
+  },
+  {
+   "vi": "雖然 A，但是 B: 雖然 đi với 但是 (hoặc 可是), không đi với 所以.",
+   "pattern": "雖然很貴，但是很好吃。"
+  },
+  {
+   "vi": "想 (muốn), 要 (cần/sẽ), 可以 (được/có thể), 會 (biết/sẽ) đứng trước động từ; phủ định bằng 不.",
+   "pattern": "我想喝茶。 · 我會說中文。 · 這裡可以坐嗎？"
+  }
+ ],
+ "noteLocal": "Trong nói chuyện hằng ngày ở Đài Loan, bạn sẽ hay nghe 可是 hoặc 不過 thay cho 但是; 但是 nghe trang trọng hơn.",
+ "examples": [
+  {
+   "text": "因為下雨，所以我不去公園。",
+   "vi": "Vì trời mưa nên tôi không đi công viên.",
+   "polarity": "positive"
+  },
+  {
+   "text": "如果你有時間，就來我家。",
+   "vi": "Nếu bạn có thời gian thì đến nhà tôi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "雖然很貴，但是很好吃。",
+   "vi": "Tuy đắt nhưng rất ngon.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我會說中文。",
+   "vi": "Tôi biết nói tiếng Trung.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這裡可以坐嗎？",
+   "vi": "Ở đây ngồi được không?",
+   "polarity": "positive"
+  },
+  {
+   "text": "雖然很貴，所以很好吃。",
+   "vi": "Tuy đắt nhưng rất ngon.",
+   "polarity": "negative",
+   "noteVi": "SAI: 雖然 đi với 但是, không đi với 所以."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "雖然很累，所以我去。",
+   "right": "雖然很累，但是我去。",
+   "whyVi": "雖然 đi cặp với 但是.",
+   "tag": "suiran-suoyi"
+  },
+  {
+   "wrong": "我去想學校。",
+   "right": "我想去學校。",
+   "whyVi": "想 đứng trước động từ 去.",
+   "tag": "modal-position"
+  },
+  {
+   "wrong": "因為下雨，但是我不去。",
+   "right": "因為下雨，所以我不去。",
+   "whyVi": "因為 đi cặp với 所以.",
+   "tag": "yinwei-danshi"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "pat-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "雖然很貴，____很好吃。",
+   "choices": [
+    {
+     "text": "但是",
+     "correct": true
+    },
+    {
+     "text": "所以",
+     "correct": false,
+     "tag": "suiran-suoyi"
+    },
+    {
+     "text": "如果",
+     "correct": false,
+     "tag": "conjunction-mix"
+    }
+   ],
+   "explanationVi": "雖然 đi cặp với 但是."
+  },
+  {
+   "key": "pat-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "因為下雨，____我不去公園。",
+   "answers": [
+    "所以"
+   ],
+   "explanationVi": "因為 đi cặp với 所以."
+  },
+  {
+   "key": "pat-fill2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "如果明天不下雨，我____去公園。 (then)",
+   "answers": [
+    "就"
+   ],
+   "explanationVi": "如果…就… : 就 đứng trước động từ."
+  },
+  {
+   "key": "order-modal",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "我",
+    "中文",
+    "會",
+    "說"
+   ],
+   "answers": [
+    [
+     "我",
+     "會",
+     "說",
+     "中文"
+    ]
+   ],
+   "explanationVi": "會 đứng trước động từ 說."
+  },
+  {
+   "key": "errid-pat",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "雖然",
+    "很",
+    "累",
+    "，",
+    "所以",
+    "我",
+    "去",
+    "。"
+   ],
+   "wrong": [
+    4
+   ],
+   "explanationVi": "雖然 phải đi với 但是."
+  },
+  {
+   "key": "errfix-pat",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "我去想學校。",
+   "answers": [
+    "我想去學校。"
+   ],
+   "explanationVi": "想 đứng trước động từ 去."
+  },
+  {
+   "key": "keyi-mcq",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "'Ở đây ngồi được không?':",
+   "choices": [
+    {
+     "text": "這裡可以坐嗎？",
+     "correct": true
+    },
+    {
+     "text": "這裡坐可以嗎？",
+     "correct": false,
+     "tag": "modal-position"
+    },
+    {
+     "text": "這裡可以嗎坐？",
+     "correct": false,
+     "tag": "modal-position"
+    }
+   ],
+   "explanationVi": "可以 đứng trước động từ 坐; 嗎 ở cuối câu."
+  },
+  {
+   "key": "order-ruguo",
+   "type": "order",
+   "stage": "application",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "如果",
+    "有時間",
+    "我",
+    "就",
+    "去"
+   ],
+   "answers": [
+    [
+     "如果",
+     "有時間",
+     "我",
+     "就",
+     "去"
+    ],
+    [
+     "我",
+     "如果",
+     "有時間",
+     "就",
+     "去"
+    ]
+   ],
+   "explanationVi": "如果 mở vế đầu, 就 đứng trước động từ vế sau."
+  },
+  {
+   "key": "construct-pat",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói lý do bạn làm hoặc không làm gì, dùng 因為…所以….",
+   "words": [
+    "因為",
+    "所以"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "因為今天很熱，所以我喝冰茶。",
+    "因為我很忙，所以我不去。"
+   ],
+   "checklistVi": "Kiểm tra: có đủ 因為 và 所以, và nguyên nhân đứng trước kết quả.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "因為",
+   "headword": "因為",
+   "lexemeRef": "130129c5-8371-5ecd-a658-6403dd244ef6"
+  },
+  {
+   "surface": "所以",
+   "headword": "所以",
+   "lexemeRef": "51754467-7e59-56bd-bbab-e11ce1d9ec13"
+  },
+  {
+   "surface": "如果",
+   "headword": "如果",
+   "lexemeRef": "7fb10add-330a-5e63-9966-cd2250d6c584"
+  },
+  {
+   "surface": "雖然",
+   "headword": "雖然",
+   "lexemeRef": "5435e583-e644-5511-9448-95756a5aca83"
+  },
+  {
+   "surface": "但是",
+   "headword": "但是",
+   "lexemeRef": "a5d44b7b-69a4-5ddf-81ef-509d688b0e79"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

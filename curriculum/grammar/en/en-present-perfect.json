@@ -1,0 +1,332 @@
+{
+ "slug": "en-present-perfect",
+ "language": "en",
+ "conceptKey": "en.present-perfect",
+ "title": "Present perfect (have/has + past participle; ever, never, already, yet, for, since)",
+ "titleVi": "Thì hiện tại hoàn thành (have/has + quá khứ phân từ)",
+ "order": 12,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 3",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.past-simple"
+ ],
+ "objectives": [
+  "Tạo hiện tại hoàn thành với have/has + quá khứ phân từ.",
+  "Dùng ever, never, already, yet.",
+  "Dùng for và since đúng."
+ ],
+ "summaryVi": "Hiện tại hoàn thành nói về trải nghiệm hoặc việc đã xảy ra mà không nói rõ lúc nào, hoặc việc kéo dài đến hiện tại. Không dùng với mốc quá khứ cụ thể như yesterday.",
+ "pattern": "S + have/has + V3 · S + have/has not + V3 · Have/Has + S + V3?",
+ "context": {
+  "text": "I have lived here for five years. I have never visited Tokyo.",
+  "vi": "Tôi đã sống ở đây năm năm. Tôi chưa bao giờ đến Tokyo."
+ },
+ "rules": [
+  {
+   "vi": "Cấu trúc: have/has + quá khứ phân từ. Động từ có quy tắc thêm -ed; bất quy tắc có dạng riêng: go → gone, see → seen, eat → eaten, do → done, be → been.",
+   "pattern": "I have finished. · She has seen it."
+  },
+  {
+   "vi": "Ever (đã từng, trong câu hỏi), never (chưa bao giờ), already (rồi), yet (chưa, cuối câu phủ định hoặc câu hỏi).",
+   "pattern": "Have you ever eaten sushi? · I haven't finished yet."
+  },
+  {
+   "vi": "For + khoảng thời gian; since + mốc thời gian bắt đầu.",
+   "pattern": "for five years · since 2020"
+  },
+  {
+   "vi": "Không dùng hiện tại hoàn thành với thời điểm quá khứ cụ thể (yesterday, last year, in 2019); khi đó dùng quá khứ đơn.",
+   "pattern": "I saw him yesterday."
+  }
+ ],
+ "exceptions": [],
+ "examples": [
+  {
+   "text": "I have seen that film.",
+   "vi": "Tôi đã xem bộ phim đó.",
+   "polarity": "positive"
+  },
+  {
+   "text": "She has never eaten sushi.",
+   "vi": "Cô ấy chưa bao giờ ăn sushi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "Have you finished your homework yet?",
+   "vi": "Bạn đã làm xong bài tập chưa?",
+   "polarity": "positive"
+  },
+  {
+   "text": "We have lived here since 2019.",
+   "vi": "Chúng tôi sống ở đây từ năm 2019.",
+   "polarity": "positive"
+  },
+  {
+   "text": "I have visited Tokyo last year.",
+   "vi": "Năm ngoái tôi đã đến Tokyo.",
+   "polarity": "negative",
+   "noteVi": "SAI: có last year (thời điểm cụ thể) thì phải dùng quá khứ đơn: I visited Tokyo last year."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "I have saw that film.",
+   "right": "I have seen that film.",
+   "whyVi": "Sau have dùng quá khứ phân từ seen, không phải saw.",
+   "tag": "past-participle"
+  },
+  {
+   "wrong": "She have finished.",
+   "right": "She has finished.",
+   "whyVi": "Với she dùng has.",
+   "tag": "have-has"
+  },
+  {
+   "wrong": "I have seen him yesterday.",
+   "right": "I saw him yesterday.",
+   "whyVi": "Có yesterday nên dùng quá khứ đơn.",
+   "tag": "specific-time"
+  },
+  {
+   "wrong": "I live here since 2019.",
+   "right": "I have lived here since 2019.",
+   "whyVi": "Việc kéo dài từ quá khứ đến nay dùng hiện tại hoàn thành.",
+   "tag": "since-present-simple"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "I have ____ that film three times.",
+   "choices": [
+    {
+     "text": "seen",
+     "correct": true
+    },
+    {
+     "text": "saw",
+     "correct": false,
+     "tag": "past-participle"
+    },
+    {
+     "text": "see",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Sau have dùng quá khứ phân từ: seen."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "She has ____ her homework. (finish)",
+   "answers": [
+    "finished"
+   ],
+   "explanationVi": "Have/has + V-ed."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "They have lived here ____ 2020.",
+   "answers": [
+    "since"
+   ],
+   "explanationVi": "2020 là mốc thời gian nên dùng since."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "We have been friends ____ ten years.",
+   "choices": [
+    {
+     "text": "for",
+     "correct": true
+    },
+    {
+     "text": "since",
+     "correct": false,
+     "tag": "for-since"
+    }
+   ],
+   "explanationVi": "Ten years là khoảng thời gian nên dùng for."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "I",
+    "have",
+    "saw",
+    "that",
+    "film",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Cần quá khứ phân từ: have seen."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "I have seen him yesterday.",
+   "answers": [
+    "I saw him yesterday."
+   ],
+   "explanationVi": "Yesterday là thời điểm cụ thể nên dùng quá khứ đơn."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "been",
+    "Taiwan",
+    "Have",
+    "to",
+    "ever",
+    "you"
+   ],
+   "answers": [
+    [
+     "Have",
+     "you",
+     "ever",
+     "been",
+     "to",
+     "Taiwan"
+    ]
+   ],
+   "explanationVi": "Câu hỏi: Have + chủ ngữ + ever + quá khứ phân từ."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Make it negative and end with yet.",
+   "source": "She has finished her homework.",
+   "answers": [
+    "She hasn't finished her homework yet.",
+    "She has not finished her homework yet.",
+    "She hasn't yet finished her homework.",
+    "She has not yet finished her homework."
+   ],
+   "explanationVi": "Phủ định: hasn't + quá khứ phân từ; yet thường đứng cuối câu."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write one sentence about something you have never done.",
+   "words": [
+    "I",
+    "have",
+    "never"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "I have never visited Japan.",
+    "I have never eaten snails."
+   ],
+   "checklistVi": "Kiểm tra: have never + quá khứ phân từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "seen",
+   "headword": "see",
+   "pos": "verb",
+   "lexemeRef": "9168296f-329a-5fb8-9415-faedcf473cd8"
+  },
+  {
+   "surface": "finished",
+   "headword": "finish",
+   "pos": "verb",
+   "lexemeRef": "c4d83648-1033-5633-a2c0-28e977732490"
+  },
+  {
+   "surface": "homework",
+   "headword": "homework",
+   "lexemeRef": "059d2dee-1ed5-5415-b8e4-307e46d07cf4"
+  },
+  {
+   "surface": "visited",
+   "headword": "visit",
+   "pos": "verb",
+   "lexemeRef": "c4fd2a43-5f9c-547c-90ee-cf10eea5e7ec"
+  },
+  {
+   "surface": "film",
+   "headword": "film",
+   "pos": "noun",
+   "lexemeRef": "c0d49cda-b0f1-558c-96a8-7b7e35122c75"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 10,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

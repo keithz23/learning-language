@@ -21,6 +21,7 @@ from etl import reading as reading_mod
 from etl import curriculum as curriculum_mod
 from etl import content as content_mod
 from etl import audio as audio_mod
+from etl import grammar as grammar_mod
 from etl import review as review_mod
 from etl import oewn as oewn_mod
 
@@ -421,6 +422,68 @@ def run_audio(args) -> int:
     return 0
 
 
+def run_grammar(args) -> int:
+    """Phase 10: grammar drafts (curriculum/grammar) and grammar packs. validate / resolve / coverage / build / check-pack."""
+    root = Path(args.root)
+    if args.action == "coverage":
+        print(json.dumps(grammar_mod.coverage(root), ensure_ascii=False, indent=1, sort_keys=True))
+        return 0
+    dictionary = Path(args.dictionary) if args.dictionary else None
+    reading = Path(args.reading_pack) if args.reading_pack else None
+    if args.action == "check-pack":
+        if not args.pack:
+            raise UsageError("--pack is required")
+        print(json.dumps(grammar_mod.validate_grammar_pack(Path(args.pack), dictionary_dir=dictionary, reading_pack_dir=reading, require_real=args.require_real), sort_keys=True, ensure_ascii=False))
+        return 0
+    drafts = grammar_mod.load_all(root)
+    bad = 0
+    for d in drafts:
+        for p in grammar_mod.validate_draft(d):
+            print(f"{d.get('language')}/{d.get('slug')}: {p}")
+            bad += 1
+    for p in grammar_mod.validate_set(drafts):
+        print(f"set: {p}")
+        bad += 1
+    if args.action == "validate":
+        if dictionary:
+            for d in drafts:
+                for p in grammar_mod.check_refs(d, dictionary):
+                    print(f"{d['language']}/{d['slug']}: {p}")
+                    bad += 1
+        print(f"{len(drafts)} grammar drafts, {bad} problems")
+        return 1 if bad else 0
+    if bad:
+        raise PackError("fix the problems above first")
+    if not dictionary:
+        raise UsageError("--dictionary is required")
+    if args.action == "resolve":
+        unresolved = 0
+        for d in drafts:
+            res = grammar_mod.resolve(d, dictionary)
+            grammar_mod.save(root, d)
+            for r in res:
+                if r["status"] != "resolved":
+                    unresolved += 1
+                    print(f"{d['language']}/{d['slug']}: {r['headword']}: {r['status']} " + "; ".join(f"{c['lemma']} ({c['pos']}): {c['gloss'][:40]}" for c in r["candidates"][:4]))
+        print(f"resolved references written; {unresolved} unresolved")
+        return 1 if unresolved else 0
+    included_drafts, included, skipped = grammar_mod.assemble(root, preview=args.preview)
+    for x in skipped:
+        print(f"skipped (not approved on every facet): {x}")
+    if not included_drafts:
+        print("nothing to build: no grammar draft is approved on every facet" + ("" if args.preview else " (use --preview for a labelled test pack)"), file=sys.stderr)
+        return 3
+    ref = pack_mod_ref(dictionary)
+    rref = None
+    if reading:
+        rm = json.loads((reading / "manifest.json").read_text(encoding="utf-8"))
+        rref = {"packId": rm["packId"], "minPackVersion": rm["packVersion"]}
+    out = grammar_mod.build_grammar_pack(Path(args.store), included_drafts, pack_id=args.pack_id, pack_version=args.pack_version, fixture=bool(args.preview),
+                                         dictionary_ref=ref, reading_ref=rref, reading_pack_dir=reading, dictionary_dir=dictionary)
+    print(f"built {out} ({len(included)} concepts{', PREVIEW: unreviewed drafts, fixture, never bundle' if args.preview else ''})")
+    return 0
+
+
 def run_content(args) -> int:
     """Content track: validate / resolve / coverage / build reading packs from reviewable drafts (curriculum/reading)."""
     root = Path(args.root)
@@ -601,6 +664,17 @@ def main(argv=None) -> int:
     for a_, h_ in (("--lang", "en|zh"), ("--slug", "passage slug"), ("--locale", "en-US|en-GB|zh-TW"), ("--origin", "recorded|tts-generated"), ("--clips-dir", "folder of <ord>.wav and/or whole.wav"),
                    ("--license", ""), ("--attribution", ""), ("--source", ""), ("--speaker", ""), ("--voice", ""), ("--engine", "")):
         au.add_argument(a_, help=h_ or None)
+    gr = sub.add_parser("grammar", help="Phase 10: grammar drafts (curriculum/grammar) and grammar packs")
+    gr.add_argument("action", choices=["validate", "resolve", "coverage", "build", "check-pack"])
+    gr.add_argument("--root", default="curriculum")
+    gr.add_argument("--store", default="processed")
+    gr.add_argument("--pack-id", default="grammar-original")
+    gr.add_argument("--pack-version", default=None)
+    gr.add_argument("--dictionary", help="dictionary pack directory (related vocabulary is resolved/checked against it)")
+    gr.add_argument("--reading-pack", help="reading pack directory (related passages are checked against it)")
+    gr.add_argument("--pack", help="check-pack: grammar pack directory")
+    gr.add_argument("--require-real", action="store_true")
+    gr.add_argument("--preview", action="store_true", help="UNREVIEWED drafts into a labelled fixture pack for a test device")
     cu = sub.add_parser("curriculum", help="generate/validate/summarize English starter lists (slice C)")
     cu.add_argument("--candidates", default="curriculum/en/_candidates")
     cu.add_argument("--out", default="curriculum/en")
@@ -642,6 +716,10 @@ def main(argv=None) -> int:
             if args.action == "build" and not args.pack_version:
                 args.pack_version = datetime.date.today().strftime("%Y%m%d")
             return run_audio(args)
+        if args.cmd == "grammar":
+            if args.action == "build" and not args.pack_version:
+                args.pack_version = datetime.date.today().strftime("%Y%m%d")
+            return run_grammar(args)
         if args.cmd == "build-reading":
             return run_build_reading(args)
         if args.cmd == "validate-reading":

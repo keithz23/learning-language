@@ -170,3 +170,15 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Audio pack management UI (list/remove) not built; `removeAudioPack` exists. No audio-cache size limit (cache folder is OS-managed and cleared by `clearAudioCache`).
 - Interrupted *audio* pack install uses the same tested planner; a device run is still NOT RUN (APK not debuggable).
 - Watch item (kept): RN `onHostPause` assertion; not reproduced in Phase 9 lifecycle runs either.
+
+## Phase 10 follow-ups (2026-12-20)
+- **Content blockers:** 30 of 30 grammar lessons are pending; reviewers are needed for Vietnamese explanations and zh-TW usage notes (reviewer questions per lesson are in `docs/CONTENT_REVIEW.md`, Grammar review). Several answer keys are deliberately strict and need a reviewer decision: zh 地/得 vs everyday 的, 不 vs 沒 for past events, 多少 vs 幾, 是 before adjectives; English present-perfect "just/recently" nuance omitted; conditionals were/was. No production grammar pack can be built until lessons are approved. Licence is the owner's decision.
+- **Device checks NOT RUN:** physical phone, TalkBack on the lesson/exercise/notebook/plan screens (tap-to-pair matching and tap-to-order are the places to check), dark-mode review, long sessions.
+- Matching with 6 pairs needs scrolling between the two columns on a small screen; a drag or side-by-side layout is a later improvement.
+- Exercise answer keys must list every accepted alternative; there is no fuzzy or semantic acceptance by design (a reviewer-approved alternatives list is the fix).
+- Grammar review lessons use a fixed mixed set (recall + application first); a smarter selection by weak items is Phase 12.
+- Mistake retry for a reading item points back to the passage quiz (it does not replay inside the notebook). Dictation retry opens the dictation screen for the passage, not the single sentence.
+- No UI to list/remove grammar packs (`removeGrammarPack` exists), same as audio packs. `resetGrammar` is not yet wired to a Settings control.
+- Reading and audio installs still use `File.move`; the grammar install uses copy-and-verify because a move lost the database file on the emulator once. Worth aligning (low risk: the reading/audio installs worked on the same emulator).
+- The plan counts "done today" from `study_session` rows (grammar/reading/listening/dictation/mistakes/lesson); flashcard progress comes from review counts. A very short activity (<3 s) is not recorded.
+- Phase 12 (adaptive learning, placement, AI features) is not started; `learnerContext.ts` is the only preparation.

@@ -1,0 +1,342 @@
+{
+ "slug": "zh-time-expressions",
+ "language": "zh",
+ "conceptKey": "zh.time-expressions",
+ "title": "Time expressions",
+ "titleVi": "Cách nói thời gian: ngày, thứ, giờ",
+ "order": 9,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.basic-sentence-order"
+ ],
+ "objectives": [
+  "Nói hôm nay/ngày mai/hôm qua và các buổi trong ngày.",
+  "Nói thứ trong tuần và giờ.",
+  "Đặt từ chỉ thời gian trước động từ, từ lớn đến nhỏ."
+ ],
+ "summaryVi": "Từ chỉ thời điểm đứng trước động từ và sắp xếp từ lớn đến nhỏ (ngày → buổi → giờ). Khoảng thời gian (bao lâu) lại đứng sau động từ.",
+ "pattern": "主語 + 時間 + 動詞 · 明天早上八點 · 星期/禮拜 + 數字",
+ "context": {
+  "text": "我明天早上八點去上班。",
+  "vi": "Sáng mai lúc 8 giờ tôi đi làm."
+ },
+ "rules": [
+  {
+   "vi": "Từ chỉ thời điểm (今天, 明天, 昨天, 現在, 每天…) đứng trước động từ.",
+   "pattern": "我昨天晚上看電影。"
+  },
+  {
+   "vi": "Thứ trong tuần: 星期一…星期六, 星期日/星期天; cũng nói 禮拜一…禮拜天.",
+   "pattern": "今天星期五。"
+  },
+  {
+   "vi": "Giờ: số + 點; 半 là rưỡi; 2 giờ nói 兩點. Buổi: 早上, 中午, 下午, 晚上.",
+   "pattern": "八點半 · 兩點 · 下午三點"
+  },
+  {
+   "vi": "Thứ tự từ lớn đến nhỏ: ngày + buổi + giờ.",
+   "pattern": "明天早上八點"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Khoảng thời gian (bao lâu) đứng sau động từ.",
+   "example": "我睡八個小時。"
+  }
+ ],
+ "noteLocal": "Ở Đài Loan, 星期 và 禮拜 đều được dùng cho thứ trong tuần (星期五 và 禮拜五 đều đúng). 週末 là 'cuối tuần'.",
+ "examples": [
+  {
+   "text": "我明天去學校。",
+   "vi": "Ngày mai tôi đi học.",
+   "polarity": "positive"
+  },
+  {
+   "text": "今天星期五。",
+   "vi": "Hôm nay là thứ Sáu.",
+   "polarity": "positive",
+   "noteVi": "Với thứ trong tuần có thể bỏ 是."
+  },
+  {
+   "text": "我每天早上七點起床。",
+   "vi": "Mỗi sáng 7 giờ tôi thức dậy.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我們下午三點半見面。",
+   "vi": "Chúng ta gặp nhau lúc 3 rưỡi chiều.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我昨天晚上看電影。",
+   "vi": "Tối qua tôi xem phim.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我去公園下午。",
+   "vi": "Chiều tôi đi công viên.",
+   "polarity": "negative",
+   "noteVi": "SAI: từ chỉ thời gian phải trước động từ: 我下午去公園。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我去學校明天。",
+   "right": "我明天去學校。",
+   "whyVi": "Thời điểm đứng trước động từ.",
+   "tag": "time-after-verb"
+  },
+  {
+   "wrong": "現在是二點。",
+   "right": "現在是兩點。",
+   "whyVi": "Giờ 2:00 nói 兩點.",
+   "tag": "er-vs-liang"
+  },
+  {
+   "wrong": "我八點早上起床。",
+   "right": "我早上八點起床。",
+   "whyVi": "Sắp xếp từ lớn đến nhỏ: buổi rồi giờ.",
+   "tag": "time-order"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "time-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "哪一句正確？ (Which sentence is correct?)",
+   "choices": [
+    {
+     "text": "我明天早上八點去學校。",
+     "correct": true
+    },
+    {
+     "text": "我去學校明天早上八點。",
+     "correct": false,
+     "tag": "time-after-verb"
+    },
+    {
+     "text": "我八點早上明天去學校。",
+     "correct": false,
+     "tag": "time-order"
+    }
+   ],
+   "explanationVi": "Thời điểm từ lớn đến nhỏ, trước động từ."
+  },
+  {
+   "key": "time-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "現在是____點。 (2:00)",
+   "answers": [
+    "兩"
+   ],
+   "explanationVi": "2 giờ nói 兩點."
+  },
+  {
+   "key": "time-fill2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "今天是星期____。 (Friday)",
+   "answers": [
+    "五"
+   ],
+   "explanationVi": "Thứ Sáu là 星期五."
+  },
+  {
+   "key": "order-time",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "七點",
+    "我",
+    "起床",
+    "每天",
+    "早上"
+   ],
+   "answers": [
+    [
+     "我",
+     "每天",
+     "早上",
+     "七點",
+     "起床"
+    ],
+    [
+     "每天",
+     "早上",
+     "我",
+     "七點",
+     "起床"
+    ],
+    [
+     "每天",
+     "早上",
+     "七點",
+     "我",
+     "起床"
+    ]
+   ],
+   "explanationVi": "Từ chỉ thời gian đứng trước động từ, từ lớn đến nhỏ."
+  },
+  {
+   "key": "errid-time",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "我",
+    "去",
+    "公園",
+    "下午",
+    "。"
+   ],
+   "wrong": [
+    3
+   ],
+   "explanationVi": "下午 phải đứng trước 去."
+  },
+  {
+   "key": "errfix-time",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "我八點早上起床。",
+   "answers": [
+    "我早上八點起床。",
+    "早上八點我起床。"
+   ],
+   "explanationVi": "Buổi trước, giờ sau."
+  },
+  {
+   "key": "match-time",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對詞和意思。 (Match each word with its meaning.)",
+   "pairs": [
+    {
+     "left": "昨天",
+     "right": "hôm qua"
+    },
+    {
+     "left": "下午",
+     "right": "buổi chiều"
+    },
+    {
+     "left": "禮拜天",
+     "right": "Chủ nhật"
+    },
+    {
+     "left": "八點半",
+     "right": "8 giờ rưỡi"
+    }
+   ],
+   "explanationVi": "Các từ chỉ thời gian thông dụng."
+  },
+  {
+   "key": "construct-time",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói bạn làm gì vào lúc mấy giờ, dùng một từ chỉ thời gian.",
+   "words": [
+    "我",
+    "點"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我早上七點起床。",
+    "我晚上十點睡覺。"
+   ],
+   "checklistVi": "Kiểm tra: từ chỉ thời gian đứng trước động từ, buổi đứng trước giờ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "今天",
+   "headword": "今天",
+   "lexemeRef": "8df4033e-cd84-5840-870c-b5f538e82b22"
+  },
+  {
+   "surface": "明天",
+   "headword": "明天",
+   "lexemeRef": "9f97d35d-bd5c-591a-97ec-8f117ebe938f"
+  },
+  {
+   "surface": "昨天",
+   "headword": "昨天",
+   "lexemeRef": "5587b1a4-9a91-5b9f-83c0-381c6bc476b8"
+  },
+  {
+   "surface": "起床",
+   "headword": "起床",
+   "lexemeRef": "d6b1d3fa-e549-595a-9ec8-321cfbd843f4"
+  },
+  {
+   "surface": "早上",
+   "headword": "早上",
+   "lexemeRef": "4afec0b4-b75d-5482-8b41-34aa40f4324d"
+  }
+ ],
+ "passages": [
+  "zh-morning",
+  "zh-night-market"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

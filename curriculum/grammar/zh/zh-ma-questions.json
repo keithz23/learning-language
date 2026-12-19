@@ -1,0 +1,324 @@
+{
+ "slug": "zh-ma-questions",
+ "language": "zh",
+ "conceptKey": "zh.ma-questions",
+ "title": "嗎 questions",
+ "titleVi": "Câu hỏi có / không: 嗎 và A不A",
+ "order": 6,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.basic-sentence-order"
+ ],
+ "objectives": [
+  "Tạo câu hỏi có/không bằng cách thêm 嗎 vào cuối câu.",
+  "Dùng câu hỏi dạng A-không-A (是不是, 有沒有).",
+  "Trả lời ngắn bằng cách nhắc lại động từ."
+ ],
+ "summaryVi": "Muốn hỏi có/không, giữ nguyên câu trần thuật rồi thêm 嗎 ở cuối, hoặc dùng dạng A-không-A. Không cần đảo trật tự từ.",
+ "pattern": "陳述句 + 嗎？ · 是不是 / 有沒有 / 好不好 + …",
+ "context": {
+  "text": "你喝茶嗎？喝。你有沒有時間？",
+  "vi": "Bạn uống trà không? Có. Bạn có thời gian không?"
+ },
+ "rules": [
+  {
+   "vi": "Thêm 嗎 vào cuối câu trần thuật; trật tự từ giữ nguyên.",
+   "pattern": "你是學生嗎？"
+  },
+  {
+   "vi": "Dạng A-không-A: lặp động từ hoặc tính từ với 不/沒. Không thêm 嗎 nữa.",
+   "pattern": "你是不是學生？ · 你有沒有時間？"
+  },
+  {
+   "vi": "Trả lời bằng cách nhắc lại động từ: có thì nói động từ đó, không thì nói 不 + động từ.",
+   "pattern": "你喝茶嗎？喝。 / 不喝。"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Có thể đặt 好不好 ở cuối câu để xin ý kiến.",
+   "example": "我們去吃飯，好不好？"
+  },
+  {
+   "vi": "呢 dùng để hỏi lại 'còn bạn thì sao?'.",
+   "example": "我很好，你呢？"
+  }
+ ],
+ "noteLocal": "Trong hội thoại hằng ngày ở Đài Loan, câu hỏi thường được nói bằng giọng lên và hay thêm 喔, 啊 ở cuối để nhẹ nhàng hơn. Khi viết trang trọng, dùng 嗎 hoặc A不A.",
+ "examples": [
+  {
+   "text": "你是學生嗎？",
+   "vi": "Bạn có phải học sinh không?",
+   "polarity": "positive"
+  },
+  {
+   "text": "你有沒有時間？",
+   "vi": "Bạn có thời gian không?",
+   "polarity": "positive"
+  },
+  {
+   "text": "你喜歡茶嗎？",
+   "vi": "Bạn thích trà không?",
+   "polarity": "positive"
+  },
+  {
+   "text": "我很好，你呢？",
+   "vi": "Tôi khỏe, còn bạn?",
+   "polarity": "positive",
+   "noteVi": "呢 hỏi lại người nghe."
+  },
+  {
+   "text": "你是不是學生嗎？",
+   "vi": "Bạn có phải học sinh không?",
+   "polarity": "negative",
+   "noteVi": "SAI: đã dùng dạng A-không-A thì không thêm 嗎."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "你是不是學生嗎？",
+   "right": "你是不是學生？",
+   "whyVi": "Dạng A-không-A không dùng chung với 嗎.",
+   "tag": "a-not-a-with-ma"
+  },
+  {
+   "wrong": "你有沒有時間嗎？",
+   "right": "你有沒有時間？",
+   "whyVi": "Bỏ 嗎 khi đã có 有沒有.",
+   "tag": "a-not-a-with-ma"
+  },
+  {
+   "wrong": "你嗎喝茶？",
+   "right": "你喝茶嗎？",
+   "whyVi": "嗎 luôn đứng cuối câu.",
+   "tag": "ma-position"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "ma-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "哪一句正確？ (Which sentence is correct?)",
+   "choices": [
+    {
+     "text": "你喝茶嗎？",
+     "correct": true
+    },
+    {
+     "text": "你嗎喝茶？",
+     "correct": false,
+     "tag": "ma-position"
+    },
+    {
+     "text": "嗎你喝茶？",
+     "correct": false,
+     "tag": "ma-position"
+    }
+   ],
+   "explanationVi": "嗎 đứng ở cuối câu."
+  },
+  {
+   "key": "ma-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "你有____有時間？",
+   "answers": [
+    "沒"
+   ],
+   "explanationVi": "Dạng A-không-A của 有 là 有沒有."
+  },
+  {
+   "key": "order-ma",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "你",
+    "嗎",
+    "是",
+    "學生"
+   ],
+   "answers": [
+    [
+     "你",
+     "是",
+     "學生",
+     "嗎"
+    ]
+   ],
+   "explanationVi": "Câu trần thuật rồi thêm 嗎."
+  },
+  {
+   "key": "errid-ma",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "你",
+    "是",
+    "不",
+    "是",
+    "學生",
+    "嗎",
+    "？"
+   ],
+   "wrong": [
+    5
+   ],
+   "explanationVi": "Đã có 是不是 thì không thêm 嗎."
+  },
+  {
+   "key": "errfix-ma",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "你有沒有時間嗎？",
+   "answers": [
+    "你有沒有時間？",
+    "你有時間嗎？"
+   ],
+   "explanationVi": "Chọn một trong hai cách: A不A hoặc 嗎."
+  },
+  {
+   "key": "ma-answer",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "Có người hỏi 你喝咖啡嗎？ Bạn muốn trả lời 'Có, tôi uống.':",
+   "choices": [
+    {
+     "text": "喝。",
+     "correct": true
+    },
+    {
+     "text": "嗎。",
+     "correct": false,
+     "tag": "ma-position"
+    },
+    {
+     "text": "有。",
+     "correct": false,
+     "tag": "wrong-short-answer"
+    }
+   ],
+   "explanationVi": "Trả lời bằng cách nhắc lại động từ: 喝."
+  },
+  {
+   "key": "transform-ma",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "用嗎改成問句。 (Make it a yes/no question with 嗎.)",
+   "source": "你是老師。",
+   "answers": [
+    "你是老師嗎？"
+   ],
+   "explanationVi": "Thêm 嗎 ở cuối câu."
+  },
+  {
+   "key": "transform-anota",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "改成A不A問句。 (Make it an A-not-A question.)",
+   "source": "你有時間。",
+   "answers": [
+    "你有沒有時間？"
+   ],
+   "explanationVi": "有 → 有沒有."
+  },
+  {
+   "key": "construct-ma",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu hỏi có/không để hỏi bạn mới, dùng 嗎 hoặc A不A.",
+   "words": [
+    "你"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "你喜歡茶嗎？",
+    "你是不是台灣人？"
+   ],
+   "checklistVi": "Kiểm tra: dùng MỘT trong hai cách (嗎 hoặc A不A), không dùng cả hai.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "學生",
+   "headword": "學生",
+   "lexemeRef": "0d4529e5-9bb3-5d40-a1e3-eb922f54e6d8"
+  },
+  {
+   "surface": "老師",
+   "headword": "老師",
+   "lexemeRef": "dec8d871-968b-5a45-b126-4a80d0c5bab5"
+  },
+  {
+   "surface": "喜歡",
+   "headword": "喜歡",
+   "lexemeRef": "3c204c14-cb9d-57a3-9578-6c3309887405"
+  },
+  {
+   "surface": "時間",
+   "headword": "時間",
+   "lexemeRef": "deb6891c-6b53-5846-982b-7d5a3ee33853"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 7,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

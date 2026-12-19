@@ -1,0 +1,327 @@
+{
+ "slug": "zh-measure-words",
+ "language": "zh",
+ "conceptKey": "zh.measure-words",
+ "title": "Measure words",
+ "titleVi": "Lượng từ: số + lượng từ + danh từ",
+ "order": 8,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.you-have"
+ ],
+ "objectives": [
+  "Dùng cấu trúc số + lượng từ + danh từ.",
+  "Chọn lượng từ thông dụng: 個, 本, 杯, 張, 隻, 件, 台, 位.",
+  "Dùng 兩 thay cho 二 trước lượng từ."
+ ],
+ "summaryVi": "Khi đếm hoặc chỉ định danh từ, tiếng Trung cần một lượng từ đứng giữa số (hoặc 這/那/哪) và danh từ.",
+ "pattern": "數字 + 量詞 + 名詞 · 這/那/哪 + 量詞 + 名詞",
+ "context": {
+  "text": "我要一杯豆漿和兩個蛋餅。桌上有三本書。",
+  "vi": "Tôi muốn một cốc sữa đậu nành và hai cái bánh trứng. Trên bàn có ba quyển sách."
+ },
+ "rules": [
+  {
+   "vi": "Số hoặc 這/那/哪 + lượng từ + danh từ; không bỏ lượng từ.",
+   "pattern": "三本書 · 這個人"
+  },
+  {
+   "vi": "Lượng từ hay gặp: 個 (chung), 本 (sách), 杯 (đồ uống), 張 (vật phẳng: giấy, vé, bàn), 隻 (động vật), 件 (áo), 台 (máy), 位 (người, lịch sự).",
+   "pattern": "一杯茶 · 一台電腦 · 兩隻貓"
+  },
+  {
+   "vi": "Số 2 trước lượng từ thường là 兩, không phải 二.",
+   "pattern": "兩個人"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Một số từ chỉ thời gian không cần lượng từ riêng.",
+   "example": "三天 · 五分鐘"
+  }
+ ],
+ "noteLocal": "Ở Đài Loan, điện thoại di động thường đếm bằng 支 (一支手機), còn máy tính đếm bằng 台 (一台電腦). Khi chưa chắc, 個 dùng được cho rất nhiều danh từ.",
+ "examples": [
+  {
+   "text": "我要一杯茶。",
+   "vi": "Tôi muốn một cốc trà.",
+   "polarity": "positive"
+  },
+  {
+   "text": "桌上有三本書。",
+   "vi": "Trên bàn có ba quyển sách.",
+   "polarity": "positive"
+  },
+  {
+   "text": "她有兩隻貓。",
+   "vi": "Cô ấy có hai con mèo.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我想買一件外套。",
+   "vi": "Tôi muốn mua một cái áo khoác.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這台電腦很新。",
+   "vi": "Cái máy tính này rất mới.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我有兩書。",
+   "vi": "Tôi có hai quyển sách.",
+   "polarity": "negative",
+   "noteVi": "SAI: thiếu lượng từ: 我有兩本書。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我要三茶。",
+   "right": "我要三杯茶。",
+   "whyVi": "Giữa số và danh từ phải có lượng từ.",
+   "tag": "missing-measure-word"
+  },
+  {
+   "wrong": "我有二個朋友。",
+   "right": "我有兩個朋友。",
+   "whyVi": "Trước lượng từ dùng 兩, không dùng 二.",
+   "tag": "er-vs-liang"
+  },
+  {
+   "wrong": "我有一本貓。",
+   "right": "我有一隻貓。",
+   "whyVi": "本 dùng cho sách; mèo dùng 隻.",
+   "tag": "wrong-measure-word"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mw-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "我要一____茶。",
+   "choices": [
+    {
+     "text": "杯",
+     "correct": true
+    },
+    {
+     "text": "本",
+     "correct": false,
+     "tag": "wrong-measure-word"
+    },
+    {
+     "text": "隻",
+     "correct": false,
+     "tag": "wrong-measure-word"
+    }
+   ],
+   "explanationVi": "Đồ uống đếm bằng 杯."
+  },
+  {
+   "key": "mw-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "桌上有三____書。",
+   "answers": [
+    "本"
+   ],
+   "explanationVi": "Sách dùng 本."
+  },
+  {
+   "key": "mw-fill2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "她有兩____貓。",
+   "answers": [
+    "隻"
+   ],
+   "explanationVi": "Động vật nhỏ như mèo, chó dùng 隻."
+  },
+  {
+   "key": "mw-liang",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "哪一句正確？ (Which sentence is correct?)",
+   "choices": [
+    {
+     "text": "我有兩個朋友。",
+     "correct": true
+    },
+    {
+     "text": "我有二個朋友。",
+     "correct": false,
+     "tag": "er-vs-liang"
+    },
+    {
+     "text": "我有兩朋友。",
+     "correct": false,
+     "tag": "missing-measure-word"
+    }
+   ],
+   "explanationVi": "兩 + 個 + danh từ."
+  },
+  {
+   "key": "order-mw",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "一",
+    "我",
+    "要",
+    "杯",
+    "咖啡"
+   ],
+   "answers": [
+    [
+     "我",
+     "要",
+     "一",
+     "杯",
+     "咖啡"
+    ]
+   ],
+   "explanationVi": "Số + lượng từ + danh từ."
+  },
+  {
+   "key": "errfix-mw",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "我有兩書。",
+   "answers": [
+    "我有兩本書。"
+   ],
+   "explanationVi": "Thêm lượng từ 本."
+  },
+  {
+   "key": "match-mw",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對量詞和名詞。 (Match each measure word phrase with the noun.)",
+   "pairs": [
+    {
+     "left": "一本",
+     "right": "書"
+    },
+    {
+     "left": "一杯",
+     "right": "咖啡"
+    },
+    {
+     "left": "一隻",
+     "right": "狗"
+    },
+    {
+     "left": "一張",
+     "right": "桌子"
+    },
+    {
+     "left": "一台",
+     "right": "電腦"
+    }
+   ],
+   "explanationVi": "Mỗi lượng từ đi với một nhóm danh từ."
+  },
+  {
+   "key": "construct-mw",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói bạn muốn gọi hoặc mua gì, dùng số + lượng từ.",
+   "words": [
+    "我要"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我要兩杯茶。",
+    "我想買一件外套。"
+   ],
+   "checklistVi": "Kiểm tra: số + lượng từ + danh từ, và dùng 兩 nếu số là 2.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "外套",
+   "headword": "外套",
+   "lexemeRef": "ba2ff9b5-0129-593d-8ed6-32491dc9046a"
+  },
+  {
+   "surface": "電腦",
+   "headword": "電腦",
+   "lexemeRef": "4cd28701-d662-598c-822d-1a6222927f25"
+  },
+  {
+   "surface": "貓",
+   "headword": "貓",
+   "hint": "cat",
+   "lexemeRef": "b378c77b-f57f-5e91-b5fa-bb96621dd116"
+  },
+  {
+   "surface": "朋友",
+   "headword": "朋友",
+   "lexemeRef": "90ea483d-d9ab-5c7e-a387-68fd2f1e4172"
+  }
+ ],
+ "passages": [
+  "zh-breakfast-shop",
+  "zh-my-room"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

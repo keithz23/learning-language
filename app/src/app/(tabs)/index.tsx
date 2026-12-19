@@ -13,6 +13,7 @@ import { getLastLesson, lessonsCompleted, LastLesson } from "@/lib/lessons";
 import { prefsFor, startOfLocalDay } from "@/lib/logic";
 import { minutesText, readingStats, ReadingStats } from "@/lib/readingStats";
 import { commonErrors, listeningStats, ListeningStats } from "@/lib/listening";
+import { PlanCard } from "@/components/PlanCard";
 
 export default function Home() {
   const { c, s } = useUi();
@@ -72,6 +73,7 @@ export default function Home() {
           <Button label="Open Settings" onPress={() => router.push("/settings")} />
         </View>
       ) : null}
+      {ready ? <PlanCard /> : null}
       {ready && stats && learn ? (
         <View style={s.card}>
           <Text style={s.h2}>{stats.decks || learn.lessons ? "Your learning plan" : "Start here"}</Text>

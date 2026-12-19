@@ -1,0 +1,351 @@
+{
+ "slug": "en-modal-verbs",
+ "language": "en",
+ "conceptKey": "en.modal-verbs",
+ "title": "Modal verbs: can, could, must, should, may, might (base verb after modal)",
+ "titleVi": "Động từ khuyết thiếu: can, could, must, should, may, might",
+ "order": 10,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.present-simple"
+ ],
+ "objectives": [
+  "Dùng động từ nguyên mẫu (không to, không -s) sau động từ khuyết thiếu.",
+  "Hiểu nghĩa cơ bản: khả năng, xin phép, lời khuyên, bắt buộc, khả năng có thể xảy ra.",
+  "Tạo câu phủ định và câu hỏi với can/should/must."
+ ],
+ "summaryVi": "Can, could, must, should, may, might đứng trước động từ chính để thêm ý nghĩa như khả năng, lời khuyên, bắt buộc. Sau chúng luôn là động từ nguyên mẫu.",
+ "pattern": "S + modal + V (nguyên mẫu) · S + modal + not + V · Modal + S + V?",
+ "context": {
+  "text": "You should drink water. You must rest, and you might feel better tomorrow.",
+  "vi": "Bạn nên uống nước. Bạn phải nghỉ ngơi, và có thể ngày mai bạn sẽ thấy khá hơn."
+ },
+ "rules": [
+  {
+   "vi": "Sau động từ khuyết thiếu dùng động từ nguyên mẫu không to. Với he/she/it không thêm -s.",
+   "pattern": "She can swim. · He should rest."
+  },
+  {
+   "vi": "Can: có khả năng, được phép. Could: lịch sự khi nhờ vả (Could you help me?). Should: lời khuyên. Must: bắt buộc mạnh. May/might: có thể xảy ra.",
+   "pattern": "Can you swim? · You should sleep. · It might rain."
+  },
+  {
+   "vi": "Phủ định thêm not (can't, shouldn't, mustn't). Câu hỏi đặt modal lên đầu, không dùng do/does.",
+   "pattern": "I can't swim. · Can you swim?"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Mustn't nghĩa là cấm, không được làm.",
+   "example": "You mustn't park here."
+  }
+ ],
+ "examples": [
+  {
+   "text": "I can swim.",
+   "vi": "Tôi biết bơi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "You should drink more water.",
+   "vi": "Bạn nên uống nhiều nước hơn.",
+   "polarity": "positive"
+  },
+  {
+   "text": "She must wear a helmet.",
+   "vi": "Cô ấy phải đội mũ bảo hiểm.",
+   "polarity": "positive"
+  },
+  {
+   "text": "It might rain later.",
+   "vi": "Lát nữa trời có thể mưa.",
+   "polarity": "positive"
+  },
+  {
+   "text": "She can swims well.",
+   "vi": "Cô ấy bơi giỏi.",
+   "polarity": "negative",
+   "noteVi": "SAI: sau can dùng nguyên mẫu swim, không thêm -s."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "She can swims well.",
+   "right": "She can swim well.",
+   "whyVi": "Sau modal không thêm -s.",
+   "tag": "modal-plus-s"
+  },
+  {
+   "wrong": "You should to rest.",
+   "right": "You should rest.",
+   "whyVi": "Sau should không có to.",
+   "tag": "modal-plus-to"
+  },
+  {
+   "wrong": "Do you can swim?",
+   "right": "Can you swim?",
+   "whyVi": "Với modal không dùng do; đặt can lên đầu câu.",
+   "tag": "do-with-modal"
+  },
+  {
+   "wrong": "He musts go now.",
+   "right": "He must go now.",
+   "whyVi": "Modal không thêm -s.",
+   "tag": "modal-plus-s"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "She ____ swim very well.",
+   "choices": [
+    {
+     "text": "can",
+     "correct": true
+    },
+    {
+     "text": "cans",
+     "correct": false,
+     "tag": "modal-plus-s"
+    },
+    {
+     "text": "is can",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Modal không đổi theo ngôi: she can swim."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "You should ____ more water. (drink)",
+   "answers": [
+    "drink"
+   ],
+   "explanationVi": "Sau should dùng động từ nguyên mẫu."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "Which question is correct?",
+   "choices": [
+    {
+     "text": "Can you swim?",
+     "correct": true
+    },
+    {
+     "text": "Do you can swim?",
+     "correct": false,
+     "tag": "do-with-modal"
+    },
+    {
+     "text": "Can you to swim?",
+     "correct": false,
+     "tag": "modal-plus-to"
+    }
+   ],
+   "explanationVi": "Câu hỏi với can: Can + chủ ngữ + nguyên mẫu."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "He ____ drive because he is only ten. (can, negative)",
+   "answers": [
+    "can't",
+    "cannot",
+    "can not"
+   ],
+   "explanationVi": "Phủ định của can: can't / cannot."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "You",
+    "should",
+    "to",
+    "rest",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Sau should không dùng to."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "She can swims well.",
+   "answers": [
+    "She can swim well."
+   ],
+   "explanationVi": "Sau can dùng nguyên mẫu swim."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "help",
+    "me",
+    "you",
+    "Could"
+   ],
+   "answers": [
+    [
+     "Could",
+     "you",
+     "help",
+     "me"
+    ]
+   ],
+   "explanationVi": "Câu nhờ vả lịch sự: Could + you + động từ nguyên mẫu."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "application",
+   "prompt": "Match each modal with its meaning.",
+   "pairs": [
+    {
+     "left": "can",
+     "right": "khả năng, xin phép"
+    },
+    {
+     "left": "should",
+     "right": "lời khuyên"
+    },
+    {
+     "left": "must",
+     "right": "bắt buộc"
+    },
+    {
+     "left": "might",
+     "right": "có thể xảy ra (không chắc)"
+    },
+    {
+     "left": "mustn't",
+     "right": "cấm, không được"
+    }
+   ],
+   "explanationVi": "Mỗi modal thêm một sắc thái ý nghĩa cho động từ chính."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Give advice to a friend who is tired. Use should.",
+   "words": [
+    "should"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "You should sleep early.",
+    "You should rest more."
+   ],
+   "checklistVi": "Kiểm tra: có should và động từ nguyên mẫu ngay sau should.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "swim",
+   "headword": "swim",
+   "pos": "verb",
+   "lexemeRef": "ae3936d9-df95-5178-b6b8-ed4c81767a2b"
+  },
+  {
+   "surface": "help",
+   "headword": "help",
+   "pos": "verb",
+   "lexemeRef": "d00bac4c-7090-5d03-9b43-5f1fb7d132ce"
+  },
+  {
+   "surface": "rest",
+   "headword": "rest",
+   "pos": "verb",
+   "lexemeRef": "57c70ce0-22ba-5d46-8067-9e97a2c56cb5"
+  },
+  {
+   "surface": "drive",
+   "headword": "drive",
+   "pos": "verb",
+   "lexemeRef": "e9f474a9-c78e-5054-bd8b-4270b8bc32c1"
+  },
+  {
+   "surface": "water",
+   "headword": "water",
+   "pos": "noun",
+   "lexemeRef": "99d7994a-8e68-5f88-b20a-ec38017de3f2"
+  }
+ ],
+ "passages": [
+  "en-at-the-doctor"
+ ],
+ "estMinutes": 9,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

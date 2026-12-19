@@ -1,0 +1,357 @@
+{
+ "slug": "en-prepositions-time-place",
+ "language": "en",
+ "conceptKey": "en.prepositions-time-place",
+ "title": "Prepositions of time and place (at/on/in, to/from)",
+ "titleVi": "Giới từ chỉ thời gian và nơi chốn (at/on/in, to/from)",
+ "order": 6,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.parts-of-speech"
+ ],
+ "objectives": [
+  "Chọn at, on, in đúng cho thời gian.",
+  "Chọn at, on, in đúng cho nơi chốn.",
+  "Dùng to và from để chỉ hướng đi."
+ ],
+ "summaryVi": "At, on, in có nghĩa gần giống nhau trong tiếng Việt (\"vào\", \"ở\") nhưng tiếng Anh chọn theo loại thời gian hoặc nơi chốn.",
+ "pattern": "at + giờ / điểm cụ thể · on + ngày · in + tháng, năm, buổi · to + đích đến · from + điểm xuất phát",
+ "context": {
+  "text": "The class starts at nine on Monday. I walk from home to school.",
+  "vi": "Lớp học bắt đầu lúc chín giờ vào thứ Hai. Tôi đi bộ từ nhà đến trường."
+ },
+ "rules": [
+  {
+   "vi": "Thời gian: at + giờ hoặc điểm thời gian; on + ngày, thứ; in + tháng, năm, mùa, buổi trong ngày.",
+   "pattern": "at seven o'clock · on Friday · in May · in the morning"
+  },
+  {
+   "vi": "Nơi chốn: at + địa điểm cụ thể; in + bên trong một không gian hoặc thành phố; on + trên bề mặt.",
+   "pattern": "at the bus stop · in the room · in Taipei · on the table"
+  },
+  {
+   "vi": "To chỉ đích đến của chuyển động, from chỉ điểm xuất phát.",
+   "pattern": "go to school · from Monday to Friday · from home"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Nói at night (không dùng in the night). Với buổi của một ngày cụ thể dùng on: on Monday morning.",
+   "example": "I sleep at night. · I run on Sunday morning."
+  }
+ ],
+ "examples": [
+  {
+   "text": "The film starts at eight o'clock.",
+   "vi": "Bộ phim bắt đầu lúc tám giờ.",
+   "polarity": "positive"
+  },
+  {
+   "text": "We meet on Sunday.",
+   "vi": "Chúng tôi gặp nhau vào Chủ nhật.",
+   "polarity": "positive"
+  },
+  {
+   "text": "My birthday is in May.",
+   "vi": "Sinh nhật tôi vào tháng Năm.",
+   "polarity": "positive"
+  },
+  {
+   "text": "The keys are on the table.",
+   "vi": "Chìa khóa ở trên bàn.",
+   "polarity": "positive"
+  },
+  {
+   "text": "See you in Monday.",
+   "vi": "Hẹn gặp bạn vào thứ Hai.",
+   "polarity": "negative",
+   "noteVi": "SAI: trước thứ trong tuần dùng on: on Monday."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "I get up in six o'clock.",
+   "right": "I get up at six o'clock.",
+   "whyVi": "Giờ cụ thể dùng at.",
+   "tag": "time-preposition"
+  },
+  {
+   "wrong": "We have class in Monday.",
+   "right": "We have class on Monday.",
+   "whyVi": "Thứ trong tuần dùng on.",
+   "tag": "time-preposition"
+  },
+  {
+   "wrong": "The book is in the table.",
+   "right": "The book is on the table.",
+   "whyVi": "Vật nằm trên bề mặt dùng on.",
+   "tag": "place-preposition"
+  },
+  {
+   "wrong": "I go at school every day.",
+   "right": "I go to school every day.",
+   "whyVi": "Đi đến một nơi dùng to, không dùng at.",
+   "tag": "to-vs-at"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "The film starts ____ eight o'clock.",
+   "choices": [
+    {
+     "text": "at",
+     "correct": true
+    },
+    {
+     "text": "on",
+     "correct": false,
+     "tag": "time-preposition"
+    },
+    {
+     "text": "in",
+     "correct": false,
+     "tag": "time-preposition"
+    }
+   ],
+   "explanationVi": "Giờ cụ thể dùng at."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "My birthday is ____ July.",
+   "answers": [
+    "in"
+   ],
+   "explanationVi": "Tháng dùng in."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "We have a meeting ____ Tuesday.",
+   "choices": [
+    {
+     "text": "on",
+     "correct": true
+    },
+    {
+     "text": "at",
+     "correct": false,
+     "tag": "time-preposition"
+    },
+    {
+     "text": "in",
+     "correct": false,
+     "tag": "time-preposition"
+    }
+   ],
+   "explanationVi": "Thứ trong tuần dùng on."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "The picture is ____ the wall.",
+   "answers": [
+    "on"
+   ],
+   "explanationVi": "Treo trên bề mặt tường dùng on."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "I",
+    "go",
+    "at",
+    "school",
+    "every",
+    "day",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Đi đến trường dùng to school."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "We have class in Monday.",
+   "answers": [
+    "We have class on Monday.",
+    "We have class on Mondays."
+   ],
+   "explanationVi": "Thứ trong tuần dùng on."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "from",
+    "walk",
+    "to",
+    "I",
+    "home",
+    "school"
+   ],
+   "answers": [
+    [
+     "I",
+     "walk",
+     "from",
+     "home",
+     "to",
+     "school"
+    ],
+    [
+     "I",
+     "walk",
+     "to",
+     "school",
+     "from",
+     "home"
+    ]
+   ],
+   "explanationVi": "From chỉ điểm xuất phát, to chỉ đích đến; hai cụm có thể đổi chỗ."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "application",
+   "prompt": "Match each preposition with its use.",
+   "pairs": [
+    {
+     "left": "at",
+     "right": "giờ, điểm cụ thể (at six)"
+    },
+    {
+     "left": "on",
+     "right": "ngày, thứ (on Friday)"
+    },
+    {
+     "left": "in",
+     "right": "tháng, năm, buổi (in May)"
+    },
+    {
+     "left": "to",
+     "right": "đi tới đích (go to school)"
+    },
+    {
+     "left": "from",
+     "right": "xuất phát từ (from home)"
+    }
+   ],
+   "explanationVi": "At: điểm; on: ngày; in: khoảng thời gian dài hơn; to/from: hướng."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write one sentence about when you wake up and one about where you live.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "I wake up at six. I live in Taipei."
+   ],
+   "checklistVi": "Kiểm tra: at đi với giờ, in đi với thành phố hoặc buổi, on đi với ngày.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "table",
+   "headword": "table",
+   "lexemeRef": "ccdff821-1b49-5262-a942-4548267aeeb1"
+  },
+  {
+   "surface": "wall",
+   "headword": "wall",
+   "lexemeRef": "99052c0f-698b-5f34-8c74-20fa6d22fe22"
+  },
+  {
+   "surface": "birthday",
+   "headword": "birthday",
+   "lexemeRef": "4dd4f2d9-7cb3-5c7a-9061-299801c229dd"
+  },
+  {
+   "surface": "meeting",
+   "headword": "meeting",
+   "lexemeRef": "d33f8b14-58e2-503c-bdfe-aff8f1f78723"
+  },
+  {
+   "surface": "school",
+   "headword": "school",
+   "lexemeRef": "58db4323-b267-52d0-9b4b-7764d7ee6db0"
+  }
+ ],
+ "passages": [
+  "en-my-morning",
+  "en-weekend-plans"
+ ],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

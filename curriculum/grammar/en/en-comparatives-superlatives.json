@@ -1,0 +1,350 @@
+{
+ "slug": "en-comparatives-superlatives",
+ "language": "en",
+ "conceptKey": "en.comparatives-superlatives",
+ "title": "Comparatives and superlatives (-er/-est, more/most, than, irregular good/better/best)",
+ "titleVi": "So sánh hơn và so sánh nhất",
+ "order": 11,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.parts-of-speech"
+ ],
+ "objectives": [
+  "Tạo so sánh hơn và so sánh nhất với tính từ ngắn (-er/-est).",
+  "Dùng more/most với tính từ dài.",
+  "Nhớ các dạng bất quy tắc good/better/best và bad/worse/worst."
+ ],
+ "summaryVi": "So sánh hơn (hơn một người/vật khác) dùng -er hoặc more + than. So sánh nhất (hơn tất cả trong nhóm) dùng the + -est hoặc the most.",
+ "pattern": "A + be + adj-er / more + adj + than B · A + be + the + adj-est / the most + adj",
+ "context": {
+  "text": "My brother is taller than me. He is the tallest in our family.",
+  "vi": "Anh tôi cao hơn tôi. Anh ấy cao nhất trong gia đình."
+ },
+ "rules": [
+  {
+   "vi": "Tính từ ngắn (một âm tiết): thêm -er/-est. Tận cùng e chỉ thêm -r/-st; phụ âm + y đổi thành -ier/-iest; từ ngắn kiểu phụ âm–nguyên âm–phụ âm gấp đôi phụ âm.",
+   "pattern": "tall → taller → the tallest · nice → nicer · easy → easier · big → bigger"
+  },
+  {
+   "vi": "Tính từ dài (từ hai âm tiết trở lên như expensive, beautiful) dùng more/the most, không thêm -er/-est.",
+   "pattern": "more expensive · the most beautiful"
+  },
+  {
+   "vi": "Dùng than để nêu đối tượng so sánh hơn; dùng the cho so sánh nhất.",
+   "pattern": "cheaper than that one · the youngest in the class"
+  },
+  {
+   "vi": "Bất quy tắc: good → better → the best; bad → worse → the worst.",
+   "pattern": "This is better. · It is the worst."
+  }
+ ],
+ "exceptions": [],
+ "examples": [
+  {
+   "text": "My brother is taller than me.",
+   "vi": "Anh tôi cao hơn tôi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "This phone is cheaper than that one.",
+   "vi": "Chiếc điện thoại này rẻ hơn chiếc kia.",
+   "polarity": "positive"
+  },
+  {
+   "text": "She is the youngest in her family.",
+   "vi": "Cô ấy là người nhỏ tuổi nhất trong gia đình.",
+   "polarity": "positive"
+  },
+  {
+   "text": "This movie is more interesting than that one.",
+   "vi": "Bộ phim này thú vị hơn bộ kia.",
+   "polarity": "positive",
+   "noteVi": "interesting là tính từ dài nên dùng more."
+  },
+  {
+   "text": "This test is more easy than the last one.",
+   "vi": "Bài kiểm tra này dễ hơn bài trước.",
+   "polarity": "negative",
+   "noteVi": "SAI: easy là tính từ ngắn: easier."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "She is more tall than me.",
+   "right": "She is taller than me.",
+   "whyVi": "Tính từ ngắn dùng -er, không dùng more.",
+   "tag": "more-with-short-adj"
+  },
+  {
+   "wrong": "This book is more good than that one.",
+   "right": "This book is better than that one.",
+   "whyVi": "Good có dạng so sánh bất quy tắc là better.",
+   "tag": "irregular-comparative"
+  },
+  {
+   "wrong": "He is taller then me.",
+   "right": "He is taller than me.",
+   "whyVi": "So sánh dùng than, không phải then.",
+   "tag": "than-then"
+  },
+  {
+   "wrong": "It is the most big city.",
+   "right": "It is the biggest city.",
+   "whyVi": "Big là tính từ ngắn: the biggest.",
+   "tag": "more-with-short-adj"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "A train is ____ than a bus.",
+   "choices": [
+    {
+     "text": "faster",
+     "correct": true
+    },
+    {
+     "text": "more fast",
+     "correct": false,
+     "tag": "more-with-short-adj"
+    },
+    {
+     "text": "fastest",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Fast là tính từ ngắn nên dùng faster; có than nên là so sánh hơn."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "This box is ____ than that box. (big)",
+   "answers": [
+    "bigger"
+   ],
+   "explanationVi": "Big gấp đôi phụ âm: bigger."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "Gold is ____ than silver. (expensive)",
+   "answers": [
+    "more expensive"
+   ],
+   "explanationVi": "Expensive là tính từ dài nên dùng more expensive."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "She is the ____ student in the class.",
+   "choices": [
+    {
+     "text": "best",
+     "correct": true
+    },
+    {
+     "text": "most good",
+     "correct": false,
+     "tag": "irregular-comparative"
+    },
+    {
+     "text": "goodest",
+     "correct": false,
+     "tag": "irregular-comparative"
+    }
+   ],
+   "explanationVi": "Dạng so sánh nhất của good là best."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "He",
+    "is",
+    "more",
+    "tall",
+    "than",
+    "me",
+    "."
+   ],
+   "wrong": [
+    2,
+    3
+   ],
+   "explanationVi": "Tall là tính từ ngắn: He is taller than me."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "This book is more good than that one.",
+   "answers": [
+    "This book is better than that one."
+   ],
+   "explanationVi": "Good → better."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "the",
+    "tallest",
+    "Ann",
+    "class",
+    "in",
+    "girl",
+    "is",
+    "the"
+   ],
+   "answers": [
+    [
+     "Ann",
+     "is",
+     "the",
+     "tallest",
+     "girl",
+     "in",
+     "the",
+     "class"
+    ]
+   ],
+   "explanationVi": "So sánh nhất: the + tính từ -est + danh từ + in the class."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "application",
+   "prompt": "Match each adjective with its forms.",
+   "pairs": [
+    {
+     "left": "good",
+     "right": "better – best"
+    },
+    {
+     "left": "bad",
+     "right": "worse – worst"
+    },
+    {
+     "left": "easy",
+     "right": "easier – easiest"
+    },
+    {
+     "left": "beautiful",
+     "right": "more beautiful – most beautiful"
+    },
+    {
+     "left": "big",
+     "right": "bigger – biggest"
+    }
+   ],
+   "explanationVi": "Mỗi tính từ có dạng so sánh riêng theo quy tắc hoặc bất quy tắc."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Compare two things you know using -er or more and than.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "Tea is cheaper than coffee.",
+    "My phone is more useful than my watch."
+   ],
+   "checklistVi": "Kiểm tra: dùng -er hoặc more đúng loại tính từ, và có than.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "tall",
+   "headword": "tall",
+   "lexemeRef": "ecef1818-5703-53bf-acca-2380e12f6065"
+  },
+  {
+   "surface": "cheap",
+   "headword": "cheap",
+   "lexemeRef": "ee9bdb04-2ec8-5175-a119-25b410ba5e3f"
+  },
+  {
+   "surface": "expensive",
+   "headword": "expensive",
+   "lexemeRef": "51ce1e32-c391-503e-9450-b92363891718"
+  },
+  {
+   "surface": "big",
+   "headword": "big",
+   "lexemeRef": "b7d8ad5e-b887-5ad2-b484-4eba7cdb2038"
+  },
+  {
+   "surface": "young",
+   "headword": "young",
+   "lexemeRef": "5d71fb7b-c8a6-5ed9-9407-c7af52e819d5"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 9,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

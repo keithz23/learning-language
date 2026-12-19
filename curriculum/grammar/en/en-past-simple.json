@@ -1,0 +1,331 @@
+{
+ "slug": "en-past-simple",
+ "language": "en",
+ "conceptKey": "en.past-simple",
+ "title": "Past simple (regular -ed, common irregular verbs, did + base verb, was/were)",
+ "titleVi": "Thì quá khứ đơn (động từ có quy tắc, bất quy tắc, did, was/were)",
+ "order": 7,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.present-simple"
+ ],
+ "objectives": [
+  "Dùng quá khứ đơn cho hành động đã xong trong quá khứ.",
+  "Chia động từ có quy tắc (-ed) và một số động từ bất quy tắc thông dụng.",
+  "Dùng did + động từ nguyên mẫu cho câu phủ định và câu hỏi, và dùng was/were."
+ ],
+ "summaryVi": "Quá khứ đơn kể về việc đã xảy ra và đã kết thúc, thường đi với yesterday, last week, two days ago. Động từ không đổi theo ngôi (trừ be).",
+ "pattern": "S + V-ed / V2 · S + did not + V · Did + S + V? · I/he/she/it + was · you/we/they + were",
+ "context": {
+  "text": "Yesterday I walked to the market and bought some fruit.",
+  "vi": "Hôm qua tôi đi bộ ra chợ và mua một ít trái cây."
+ },
+ "rules": [
+  {
+   "vi": "Động từ có quy tắc thêm -ed (walked); tận cùng e chỉ thêm -d (liked); phụ âm + y đổi thành -ied (studied).",
+   "pattern": "walk → walked · like → liked · study → studied"
+  },
+  {
+   "vi": "Động từ bất quy tắc có dạng riêng, cần học thuộc: go → went, have → had, see → saw, eat → ate, buy → bought, make → made.",
+   "pattern": "I went home. · She bought a book."
+  },
+  {
+   "vi": "Phủ định và câu hỏi dùng did. Sau did, động từ trở về dạng nguyên mẫu.",
+   "pattern": "I didn't go. · Did you see him?"
+  },
+  {
+   "vi": "Be ở quá khứ: I/he/she/it was; you/we/they were. Phủ định wasn't/weren't; câu hỏi đảo be lên đầu.",
+   "pattern": "She was tired. · Were they at home?"
+  }
+ ],
+ "exceptions": [],
+ "examples": [
+  {
+   "text": "I walked to school yesterday.",
+   "vi": "Hôm qua tôi đi bộ đến trường.",
+   "polarity": "positive"
+  },
+  {
+   "text": "She went to Hanoi last week.",
+   "vi": "Tuần trước cô ấy đã đi Hà Nội.",
+   "polarity": "positive",
+   "noteVi": "went là dạng quá khứ của go."
+  },
+  {
+   "text": "We didn't eat breakfast.",
+   "vi": "Chúng tôi đã không ăn sáng.",
+   "polarity": "positive",
+   "noteVi": "Sau didn't dùng eat (nguyên mẫu)."
+  },
+  {
+   "text": "Did you see the film?",
+   "vi": "Bạn đã xem bộ phim đó chưa?",
+   "polarity": "positive"
+  },
+  {
+   "text": "He didn't went to work.",
+   "vi": "Anh ấy đã không đi làm.",
+   "polarity": "negative",
+   "noteVi": "SAI: sau didn't phải dùng go, không dùng went."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "I goed to the market.",
+   "right": "I went to the market.",
+   "whyVi": "Go là động từ bất quy tắc: quá khứ là went.",
+   "tag": "irregular-past"
+  },
+  {
+   "wrong": "She didn't went to school.",
+   "right": "She didn't go to school.",
+   "whyVi": "Sau did/didn't động từ trở về nguyên mẫu.",
+   "tag": "did-plus-past"
+  },
+  {
+   "wrong": "Did you saw him?",
+   "right": "Did you see him?",
+   "whyVi": "Sau did dùng động từ nguyên mẫu.",
+   "tag": "did-plus-past"
+  },
+  {
+   "wrong": "They was at home.",
+   "right": "They were at home.",
+   "whyVi": "They đi với were.",
+   "tag": "was-were"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "Yesterday I ____ to the market.",
+   "choices": [
+    {
+     "text": "went",
+     "correct": true
+    },
+    {
+     "text": "goed",
+     "correct": false,
+     "tag": "irregular-past"
+    },
+    {
+     "text": "go",
+     "correct": false
+    }
+   ],
+   "explanationVi": "Go là bất quy tắc: quá khứ là went."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "She ____ a film last night. (watch)",
+   "answers": [
+    "watched"
+   ],
+   "explanationVi": "Động từ có quy tắc thêm -ed: watched."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "We ____ buy milk yesterday. (negative)",
+   "answers": [
+    "didn't",
+    "did not"
+   ],
+   "explanationVi": "Phủ định quá khứ đơn: did not (didn't) + động từ nguyên mẫu."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "____ you see Tom yesterday?",
+   "choices": [
+    {
+     "text": "Did",
+     "correct": true
+    },
+    {
+     "text": "Do",
+     "correct": false
+    },
+    {
+     "text": "Were",
+     "correct": false,
+     "tag": "was-were"
+    }
+   ],
+   "explanationVi": "Câu hỏi quá khứ đơn dùng Did + động từ nguyên mẫu."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "He",
+    "didn't",
+    "went",
+    "to",
+    "work",
+    "yesterday",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Sau didn't dùng go."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "They was at home last night.",
+   "answers": [
+    "They were at home last night."
+   ],
+   "explanationVi": "They đi với were."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "school",
+    "go",
+    "you",
+    "Did",
+    "to",
+    "yesterday"
+   ],
+   "answers": [
+    [
+     "Did",
+     "you",
+     "go",
+     "to",
+     "school",
+     "yesterday"
+    ]
+   ],
+   "explanationVi": "Did + chủ ngữ + động từ nguyên mẫu + phần còn lại."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Rewrite in the past simple.",
+   "source": "She buys a book.",
+   "answers": [
+    "She bought a book."
+   ],
+   "explanationVi": "Buy là bất quy tắc: quá khứ là bought."
+  },
+  {
+   "key": "construct-1",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Write two sentences about what you did yesterday.",
+   "selfAssess": true,
+   "modelAnswers": [
+    "I went to work. I ate noodles for lunch."
+   ],
+   "checklistVi": "Kiểm tra: động từ ở dạng quá khứ; nếu dùng did/didn't thì động từ sau đó là nguyên mẫu.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "walked",
+   "headword": "walk",
+   "pos": "verb",
+   "lexemeRef": "34fe80cf-6cc9-575c-8572-011b7a4d1a14"
+  },
+  {
+   "surface": "went",
+   "headword": "go",
+   "pos": "verb",
+   "lexemeRef": "7f8b8866-5495-5b2f-bf96-1352f1ba6a11"
+  },
+  {
+   "surface": "bought",
+   "headword": "buy",
+   "pos": "verb",
+   "lexemeRef": "908eb889-f12f-5a30-b662-9038229de6ee"
+  },
+  {
+   "surface": "film",
+   "headword": "film",
+   "pos": "noun",
+   "lexemeRef": "c0d49cda-b0f1-558c-96a8-7b7e35122c75"
+  },
+  {
+   "surface": "yesterday",
+   "headword": "yesterday",
+   "lexemeRef": "185e9a12-053c-5af9-81e5-5268e248c669"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 10,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

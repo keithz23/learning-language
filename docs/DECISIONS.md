@@ -190,3 +190,14 @@
 - **Microphone:** permission requested only on a Record tap; recording stops when the app backgrounds (the take is kept); no scores; recordings deletable individually, all at once, and with their text.
 - **Install safety:** `sweepInterrupted` is now a tested pure planner (`packSweep.ts`) and nothing is swept while an install runs in the process (`guardInstall`), so cleanup cannot delete an active or valid pack.
 - **Release gating unchanged:** all 20 draft passages stay pending; no audio draft exists; the preview audio pack is machine-generated, labelled PREVIEW in the UI, and refused for bundling.
+
+## 2026-12-20 Phase 10: grammar, exercises, mistakes, plan (owner: language-learning-engine; schema: language-sqlite-packs)
+- **New pack kind `grammar` (`grammar.sqlite` + manifest).** Same trust model as reading/audio (builder + validator, schema equality, sha256, production = approved only, preview = fixture). Existing pack kinds untouched. Review facets: explanation, examples, exercises, vocab, labels, source; an approval stores a content hash, so editing afterwards voids it.
+- **Levels are our own** (`grammar-curated`, Foundation 1-3). Any CEFR/TOEIC/TOCFL/TBCL/HSK/IELTS/TOEFL wording is refused by the validator.
+- **Grammar scheduling is separate** (`grammar_state`, `grammar_review_log`): same ts-fsrs algorithm and `SCHEDULER_VERSION`, whole-day intervals, one rating per practice set (<60% Again, 60-79% Hard, >=80% Good, never Easy). Reason: a concept is practised as a mixed set, not one card; vocabulary `card`/`review_log` stay untouched. Practice before the due date is extra practice and does not reschedule. Only the first attempt per exercise feeds rating and mastery.
+- **Mastery thresholds** in code (`THRESHOLDS`); lesson completion is not mastery; self-assessed answers never count.
+- **Attempt history is shared and not duplicated:** `exercise_attempt` (grammar + reading) is the only new attempt log; the Mistake Notebook is a read model over it, `dictation_attempt` and `review_log`; the only extra table is `mistake_dismissed`. Attempt key is the stable exercise id (exercise keys are only unique within a lesson).
+- **Daily Plan v2 is pure and stores nothing** (preferences in `setting`): no backlog accumulation, reasons on every item, languages independent. No adaptive model (Phase 12).
+- **No runtime LLM in Phase 10.** `learnerContext.ts` is a local, versioned snapshot for a future opt-in feature.
+- **Grammar pack install copies (not moves) the database and verifies it before writing the manifest.** A move left only the manifest on the emulator; install also clears a version folder that has a manifest but no database.
+- **Audio policy (refined):** production audio need not be human-recorded, but is allowed only with verified distribution rights, recorded provenance, reviewed quality and pronunciation, and approved content. macOS-generated preview audio stays preview-only. Existing gates are unchanged.

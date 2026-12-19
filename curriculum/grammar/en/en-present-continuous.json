@@ -1,0 +1,339 @@
+{
+ "slug": "en-present-continuous",
+ "language": "en",
+ "conceptKey": "en.present-continuous",
+ "title": "Present continuous (be + -ing) vs present simple",
+ "titleVi": "Thì hiện tại tiếp diễn (be + -ing) so với hiện tại đơn",
+ "order": 9,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 2",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "en.present-simple"
+ ],
+ "objectives": [
+  "Dùng be + V-ing cho việc đang xảy ra.",
+  "Viết đúng dạng -ing.",
+  "Phân biệt hiện tại tiếp diễn và hiện tại đơn."
+ ],
+ "summaryVi": "Hiện tại tiếp diễn nói về việc đang xảy ra lúc nói. Hiện tại đơn nói về thói quen và sự thật.",
+ "pattern": "S + am/is/are + V-ing · S + am/is/are not + V-ing · Am/Is/Are + S + V-ing?",
+ "context": {
+  "text": "I usually drink tea, but today I am drinking coffee.",
+  "vi": "Tôi thường uống trà, nhưng hôm nay tôi đang uống cà phê."
+ },
+ "rules": [
+  {
+   "vi": "Dùng am/is/are + V-ing cho việc đang diễn ra ngay lúc nói hoặc quanh thời điểm này. Nhận biết: now, at the moment, right now.",
+   "pattern": "I am reading now. · She is cooking dinner."
+  },
+  {
+   "vi": "Cách viết -ing: thêm -ing (play → playing); bỏ e (make → making); gấp đôi phụ âm cuối với từ ngắn (run → running, sit → sitting).",
+   "pattern": "playing · making · running"
+  },
+  {
+   "vi": "Hiện tại đơn cho thói quen (every day, usually); hiện tại tiếp diễn cho việc đang xảy ra (now).",
+   "pattern": "He walks to work every day. · He is walking to work now."
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Động từ chỉ trạng thái như like, know, want, need thường không dùng thì tiếp diễn.",
+   "example": "I know the answer. (không nói I am knowing)"
+  }
+ ],
+ "examples": [
+  {
+   "text": "I am reading a book now.",
+   "vi": "Bây giờ tôi đang đọc sách.",
+   "polarity": "positive"
+  },
+  {
+   "text": "She is cooking dinner.",
+   "vi": "Cô ấy đang nấu bữa tối.",
+   "polarity": "positive"
+  },
+  {
+   "text": "They aren't watching TV.",
+   "vi": "Họ không đang xem TV.",
+   "polarity": "positive"
+  },
+  {
+   "text": "Are you working?",
+   "vi": "Bạn đang làm việc à?",
+   "polarity": "positive"
+  },
+  {
+   "text": "She reading now.",
+   "vi": "Cô ấy đang đọc.",
+   "polarity": "negative",
+   "noteVi": "SAI: thiếu is: She is reading now."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "She reading a book now.",
+   "right": "She is reading a book now.",
+   "whyVi": "Thiếu am/is/are trước V-ing.",
+   "tag": "missing-be"
+  },
+  {
+   "wrong": "I am read now.",
+   "right": "I am reading now.",
+   "whyVi": "Sau am/is/are dùng V-ing.",
+   "tag": "be-plus-base"
+  },
+  {
+   "wrong": "I am knowing the answer.",
+   "right": "I know the answer.",
+   "whyVi": "Know là động từ chỉ trạng thái, dùng hiện tại đơn.",
+   "tag": "stative-continuous"
+  },
+  {
+   "wrong": "They is playing.",
+   "right": "They are playing.",
+   "whyVi": "They đi với are.",
+   "tag": "be-agreement"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mcq-1",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "Look! The baby ____.",
+   "choices": [
+    {
+     "text": "is sleeping",
+     "correct": true
+    },
+    {
+     "text": "is sleep",
+     "correct": false,
+     "tag": "be-plus-base"
+    },
+    {
+     "text": "sleeping",
+     "correct": false,
+     "tag": "missing-be"
+    }
+   ],
+   "explanationVi": "Cần am/is/are + V-ing cho việc đang diễn ra."
+  },
+  {
+   "key": "fill-1",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "They ____ playing football now.",
+   "answers": [
+    "are"
+   ],
+   "explanationVi": "They đi với are."
+  },
+  {
+   "key": "fill-2",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "I am ____ in the park. (run)",
+   "answers": [
+    "running"
+   ],
+   "explanationVi": "Run gấp đôi phụ âm: running."
+  },
+  {
+   "key": "mcq-2",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "Every day I ____ to work by bus.",
+   "choices": [
+    {
+     "text": "go",
+     "correct": true
+    },
+    {
+     "text": "am going",
+     "correct": false,
+     "tag": "continuous-for-habit"
+    },
+    {
+     "text": "going",
+     "correct": false,
+     "tag": "missing-be"
+    }
+   ],
+   "explanationVi": "Every day chỉ thói quen nên dùng hiện tại đơn."
+  },
+  {
+   "key": "error-id-1",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "Tap the word that is wrong.",
+   "tokens": [
+    "I",
+    "am",
+    "knowing",
+    "the",
+    "answer",
+    "."
+   ],
+   "wrong": [
+    2
+   ],
+   "explanationVi": "Know là động từ chỉ trạng thái, nên dùng I know."
+  },
+  {
+   "key": "error-fix-1",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "Correct the sentence.",
+   "sentence": "She reading a book now.",
+   "answers": [
+    "She is reading a book now."
+   ],
+   "explanationVi": "Thêm is trước reading."
+  },
+  {
+   "key": "order-1",
+   "type": "order",
+   "stage": "application",
+   "prompt": "Put the words in order.",
+   "tokens": [
+    "he",
+    "doing",
+    "What",
+    "is"
+   ],
+   "answers": [
+    [
+     "What",
+     "is",
+     "he",
+     "doing"
+    ]
+   ],
+   "explanationVi": "Câu hỏi: What + is + chủ ngữ + V-ing."
+  },
+  {
+   "key": "match-1",
+   "type": "match",
+   "stage": "application",
+   "prompt": "Match each time word with a sentence.",
+   "pairs": [
+    {
+     "left": "right now",
+     "right": "I am studying."
+    },
+    {
+     "left": "every morning",
+     "right": "I drink tea."
+    },
+    {
+     "left": "at the moment",
+     "right": "She is sleeping."
+    },
+    {
+     "left": "usually",
+     "right": "He walks to work."
+    }
+   ],
+   "explanationVi": "Now / at the moment đi với thì tiếp diễn; every morning / usually đi với hiện tại đơn."
+  },
+  {
+   "key": "transform-1",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "Say it is happening now. Use the present continuous.",
+   "source": "He plays football.",
+   "answers": [
+    "He is playing football."
+   ],
+   "explanationVi": "Dạng tiếp diễn: is + playing."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "reading",
+   "headword": "read",
+   "pos": "verb",
+   "lexemeRef": "ea19f1d5-639b-501e-a4cd-79c01e528ebd"
+  },
+  {
+   "surface": "cooking",
+   "headword": "cook",
+   "pos": "verb",
+   "lexemeRef": "c203fdf1-799e-590a-8751-f9f35954fb42"
+  },
+  {
+   "surface": "sleeping",
+   "headword": "sleep",
+   "pos": "verb",
+   "lexemeRef": "07d5e715-a97f-5cb7-a1ad-df41053376aa"
+  },
+  {
+   "surface": "playing",
+   "headword": "play",
+   "pos": "verb",
+   "lexemeRef": "5f29b876-70f1-5490-af05-430a86ffcc93"
+  },
+  {
+   "surface": "baby",
+   "headword": "baby",
+   "lexemeRef": "204fc6e8-7876-5c7b-b4ed-edaf17fccfb3"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 9,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

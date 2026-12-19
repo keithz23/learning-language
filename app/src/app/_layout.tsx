@@ -39,6 +39,9 @@ function Shell() {
         <Stack.Screen name="lesson" options={{ title: "Lesson", gestureEnabled: false }} />
         <Stack.Screen name="listen/[id]" options={{ title: "Listen" }} />
         <Stack.Screen name="dictation" options={{ title: "Dictation" }} />
+        <Stack.Screen name="grammar/index" options={{ title: "Grammar" }} />
+        <Stack.Screen name="grammar/[id]" options={{ title: "Grammar lesson", gestureEnabled: false }} />
+        <Stack.Screen name="mistakes" options={{ title: "Mistake Notebook" }} />
         <Stack.Screen name="shadow" options={{ title: "Shadowing" }} />
         <Stack.Screen name="deck/[id]" options={{ title: "Deck" }} />
         <Stack.Screen name="word/[id]" options={{ title: "Word" }} />

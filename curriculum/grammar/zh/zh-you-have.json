@@ -1,0 +1,302 @@
+{
+ "slug": "zh-you-have",
+ "language": "zh",
+ "conceptKey": "zh.you-have",
+ "title": "有",
+ "titleVi": "有 (có): sở hữu và tồn tại",
+ "order": 3,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.basic-sentence-order"
+ ],
+ "objectives": [
+  "Dùng 有 để nói sở hữu: 我有…",
+  "Dùng 有 để nói tồn tại: 桌上有…",
+  "Đặt nơi chốn ở đầu câu tồn tại."
+ ],
+ "summaryVi": "有 vừa là 'có' (sở hữu) vừa là 'ở đó có…' (tồn tại). Với tồn tại, nơi chốn đứng trước 有.",
+ "pattern": "人 + 有 + 東西 · 地點 + 有 + 東西",
+ "context": {
+  "text": "我有兩個姊姊。桌上有一本書。",
+  "vi": "Tôi có hai chị gái. Trên bàn có một quyển sách."
+ },
+ "rules": [
+  {
+   "vi": "Sở hữu: người + 有 + vật. Khi có số lượng, cần lượng từ.",
+   "pattern": "我有一台電腦。"
+  },
+  {
+   "vi": "Tồn tại: nơi chốn + 有 + vật (thứ được nói đến thường là thứ mới, chưa xác định).",
+   "pattern": "教室裡有很多學生。"
+  },
+  {
+   "vi": "Trả lời câu hỏi 有…嗎 bằng 有 (có).",
+   "pattern": "你有書嗎？有。"
+  }
+ ],
+ "noteLocal": "Trong lời nói ở Đài Loan, câu tồn tại rất hay bắt đầu bằng nơi chốn ngắn gọn như 桌上有… hoặc 房間裡有…; cả 桌上 và 桌子上 đều dùng được.",
+ "examples": [
+  {
+   "text": "我有一個哥哥。",
+   "vi": "Tôi có một anh trai.",
+   "polarity": "positive"
+  },
+  {
+   "text": "她有兩隻貓。",
+   "vi": "Cô ấy có hai con mèo.",
+   "polarity": "positive"
+  },
+  {
+   "text": "桌上有一本書。",
+   "vi": "Trên bàn có một quyển sách.",
+   "polarity": "positive"
+  },
+  {
+   "text": "教室裡有很多學生。",
+   "vi": "Trong lớp học có nhiều học sinh.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我有一台電腦。",
+   "vi": "Tôi có một cái máy tính.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我有一哥哥。",
+   "vi": "Tôi có một anh trai.",
+   "polarity": "negative",
+   "noteVi": "SAI: số 一 cần lượng từ: 我有一個哥哥。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我有一哥哥。",
+   "right": "我有一個哥哥。",
+   "whyVi": "Số + lượng từ + danh từ: thiếu 個.",
+   "tag": "missing-measure-word"
+  },
+  {
+   "wrong": "桌上有書三本。",
+   "right": "桌上有三本書。",
+   "whyVi": "Số lượng đứng trước danh từ.",
+   "tag": "number-after-noun"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "you-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "桌上____一本書。",
+   "choices": [
+    {
+     "text": "有",
+     "correct": true
+    },
+    {
+     "text": "在",
+     "correct": false,
+     "tag": "zai-for-existence"
+    },
+    {
+     "text": "很",
+     "correct": false,
+     "tag": "hen-before-noun"
+    }
+   ],
+   "explanationVi": "Nơi chốn + 有 + vật nói 'trên bàn có…'."
+  },
+  {
+   "key": "you-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "我____兩個姊姊。",
+   "answers": [
+    "有"
+   ],
+   "explanationVi": "Sở hữu dùng 有."
+  },
+  {
+   "key": "order-you",
+   "type": "order",
+   "stage": "recall",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "有",
+    "教室裡",
+    "很多",
+    "學生"
+   ],
+   "answers": [
+    [
+     "教室裡",
+     "有",
+     "很多",
+     "學生"
+    ]
+   ],
+   "explanationVi": "Nơi chốn đứng đầu, rồi 有, rồi vật."
+  },
+  {
+   "key": "fill-inside",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "教室____有很多學生。 (inside)",
+   "answers": [
+    "裡",
+    "裡面"
+   ],
+   "explanationVi": "裡 hoặc 裡面 nghĩa là 'bên trong'."
+  },
+  {
+   "key": "errid-you",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "我",
+    "有",
+    "一",
+    "哥哥",
+    "。"
+   ],
+   "wrong": [
+    2,
+    3
+   ],
+   "explanationVi": "Thiếu lượng từ giữa 一 và 哥哥: 一個哥哥."
+  },
+  {
+   "key": "errfix-you",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "桌上有書三本。",
+   "answers": [
+    "桌上有三本書。"
+   ],
+   "explanationVi": "Số lượng + lượng từ đứng trước danh từ."
+  },
+  {
+   "key": "match-you",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對中文和越南語。 (Match each sentence with its meaning.)",
+   "pairs": [
+    {
+     "left": "我有一個弟弟。",
+     "right": "Tôi có một em trai."
+    },
+    {
+     "left": "桌上有一杯水。",
+     "right": "Trên bàn có một cốc nước."
+    },
+    {
+     "left": "教室裡有很多人。",
+     "right": "Trong lớp có nhiều người."
+    }
+   ],
+   "explanationVi": "Chú ý nơi chốn đứng đầu câu tồn tại."
+  },
+  {
+   "key": "construct-you",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói trong phòng của bạn có gì, dùng 有.",
+   "words": [
+    "裡面",
+    "有"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我的房間裡有一張床。",
+    "房間裡有一個書櫃。"
+   ],
+   "checklistVi": "Kiểm tra: nơi chốn ở đầu câu, rồi 有, rồi vật; có số thì có lượng từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "書",
+   "headword": "書",
+   "hint": "book",
+   "lexemeRef": "a68adcb7-91af-533c-9679-447907aa10d5"
+  },
+  {
+   "surface": "教室",
+   "headword": "教室",
+   "lexemeRef": "71a0bcd4-0fef-5452-a77c-10e19bc975fa"
+  },
+  {
+   "surface": "學生",
+   "headword": "學生",
+   "lexemeRef": "0d4529e5-9bb3-5d40-a1e3-eb922f54e6d8"
+  },
+  {
+   "surface": "電腦",
+   "headword": "電腦",
+   "lexemeRef": "4cd28701-d662-598c-822d-1a6222927f25"
+  }
+ ],
+ "passages": [
+  "zh-my-room",
+  "zh-my-family"
+ ],
+ "estMinutes": 7,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

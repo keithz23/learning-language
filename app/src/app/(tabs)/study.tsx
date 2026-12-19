@@ -26,6 +26,12 @@ export default function Study() {
   const total = data ? data.total.due + data.total.fresh : 0;
   return (
     <ScrollView style={s.screen} contentContainerStyle={{ paddingBottom: 32 }}>
+      <View style={s.card}>
+        <Text style={s.h2}>Grammar</Text>
+        <Text style={[s.muted, { marginTop: 4 }]}>Short lessons with Vietnamese explanations, practice, and spaced review. Works offline.</Text>
+        <Button label="Open grammar lessons" onPress={() => router.push("/grammar" as any)} />
+        <Button kind="plain" label="Mistake Notebook" onPress={() => router.push({ pathname: "/mistakes", params: { lang: settings?.mode ?? "en" } } as any)} />
+      </View>
       {!data ? <Text style={s.muted}>Loading…</Text> : data.decks.length === 0 ? (
         <View style={s.card}>
           <Text style={s.h2}>No cards yet</Text>

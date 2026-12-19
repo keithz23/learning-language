@@ -1,6 +1,33 @@
 # Status
 
-**Phase 9 (listening, dictation, shadowing) implemented 2026-12-20 on top of checkpoint `aaa5c72`; UNCOMMITTED, awaiting your approval. Latest APK: `dist/learning-language-p9a-debugsigned.apk` + optional PREVIEW audio pack `dist/phase9-audio-preview/` (with the existing `dist/phase8-draft-preview/`). Physical device and TalkBack NOT RUN. Phase 10 not started.**
+**Phase 10 (grammar, exercises, structured learning) implemented 2026-12-19/20 on top of the local Phase 9 checkpoint `bde8753`; UNCOMMITTED, awaiting your approval. Nothing pushed. Latest APK: `dist/learning-language-p10-debugsigned.apk`; labelled preview content: `dist/phase10-grammar-preview/` (+ the existing reading/audio previews). Phase 11 is not started.**
+
+## Phase 10 - Grammar, Exercises & Structured Learning (2026-12-19/20, slices A-H)
+Details: `docs/GRAMMAR.md`, `docs/EXERCISES.md`, `docs/PLAN_AND_MISTAKES.md`; decisions in DECISIONS; follow-ups in BACKLOG; device steps 51-62 in `docs/reviews/device-verification-checklist.md`.
+
+### Feature matrix
+| Slice | Result |
+|---|---|
+| A schema, curriculum, builder, validator | DONE: `grammar.sqlite` pack kind (schema v1), `etl/grammar.py`, `etl grammar validate/resolve/coverage/build/check-pack`; 30 drafts (15 en, 15 zh-TW); the six-facet hash-bound review in the existing review tool (`/grammar`) |
+| B grammar library + lesson UI | DONE: Study > Grammar (library with mastery, level label, UNREVIEWED tag, prerequisites, next lesson, due reviews, pack import); lesson = Context > Explanation > Guided > Recall > Application > Review; related vocabulary opens the dictionary; related passages open Read/Listen |
+| C exercise engine | DONE: 8 types, deterministic, multiple valid answers, documented normalization, self-assessment for open writing (never counts toward mastery) |
+| D Mistake Notebook | DONE: read model over grammar/reading/dictation/flashcard attempts, filters, repeated, retry, lesson link, lookup, dismiss/restore; one tiny extra table |
+| E mastery + scheduling | DONE: 5 levels, separate grammar FSRS state (same algorithm/version, whole-day), lesson completion is not mastery |
+| F Daily Plan v2 | DONE: rule-based, reasons, short/normal/extended, focus, language priority, no accumulation, Home card + settings |
+| G draft content + review tooling | DONE: 30 pending drafts, preview pack (30 concepts, 256 exercises), review page, validators; **0 approved** |
+| H tests, APK, emulator | DONE except physical device and TalkBack (NOT RUN) |
+| Reading quiz | answers now also go to the shared attempt history, so reading mistakes reach the notebook |
+| Future AI compatibility | `learnerContext.ts` (versioned local snapshot, no model, no network); documented in GRAMMAR.md |
+
+### Evidence (see the final report for details)
+- `npm test` 226 pass (incl. 15 engine, 13 progress, 5 pack, 8+3 plan, 1 learner-context tests); `tsc --noEmit` clean; Python suite 530 OK (23 grammar tests); `grammar validate` 30 drafts, 0 problems; the preview reading pack hashes are unchanged (manifest `c835fb37...`, reading.sqlite `3da098f5...`); all 13 draft passage refs exist in the reading preview pack.
+- APK `dist/learning-language-p10-debugsigned.apk`, 184,312,870 bytes, SHA-256 `dbbcc8ce1261d8e387a3a7914b566b2d50ca3e4fec13d8aea895e65d44963697`, debug-signed (v2), permissions: RECORD_AUDIO only, **no INTERNET**.
+- Emulator (`ClaudeTest`, Android, not a physical device): preview pack imported via the file picker; EN and zh-TW lessons render; MCQ, match, fill, error-fix, ordering, construct (self-assessed) exercised; wrong answers recorded; lesson finished with "Needs review" and a next-review date; mistakes listed in the notebook and retried from the pack; progress and plan survived an app restart; a lesson opened in airplane mode.
+- NOT RUN: physical device, TalkBack, long-session performance, dark-mode visual review of the new screens.
+
+### Release readiness
+- **Engineering:** ready for your review (uncommitted). Known engineering limits are in BACKLOG "Phase 10 follow-ups".
+- **Content:** NOT ready. Nothing is approved (30 of 30 pending), so no production grammar pack can be built; reviewers are needed for Vietnamese and zh-TW; the licence is the owner's decision; macOS-generated audio stays preview-only.
 
 ## Phase 9 — Listening, Dictation & Pronunciation (2026-12-20, slices A–G)
 Details: `docs/LISTENING.md` (provider, limits, privacy), `docs/DICTATION.md`, `docs/AUDIO_PACKS.md`; decisions in DECISIONS; follow-ups in BACKLOG; device steps 37–50.

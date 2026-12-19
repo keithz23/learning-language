@@ -1,0 +1,333 @@
+{
+ "slug": "zh-mei-negation",
+ "language": "zh",
+ "conceptKey": "zh.mei-negation",
+ "title": "沒 / 沒有",
+ "titleVi": "沒 / 沒有 (không có, chưa): phủ định 有 và việc đã xảy ra",
+ "order": 5,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.you-have"
+ ],
+ "objectives": [
+  "Phủ định 有 bằng 沒有 (nói gọn 沒).",
+  "Phủ định hành động đã xảy ra bằng 沒(有) + động từ.",
+  "Phân biệt 沒 và 不."
+ ],
+ "summaryVi": "沒(有) là phủ định của 有, và cũng nói 'đã không / chưa' làm gì. 不 nói 'không (làm / không muốn)'.",
+ "pattern": "沒(有) + 名詞 · 沒(有) + 動詞 · 還沒 + 動詞",
+ "context": {
+  "text": "昨天我沒有去學校。我家沒有電腦。",
+  "vi": "Hôm qua tôi đã không đến trường. Nhà tôi không có máy tính."
+ },
+ "rules": [
+  {
+   "vi": "有 → 沒有; trong lời nói thường gọn thành 沒.",
+   "pattern": "我沒有時間。 · 我沒錢。"
+  },
+  {
+   "vi": "Hành động đã xảy ra (hoặc chưa xảy ra): 沒(有) + động từ, không dùng 了 trong câu phủ định.",
+   "pattern": "我昨天沒去學校。"
+  },
+  {
+   "vi": "還沒 + động từ nghĩa là 'chưa'.",
+   "pattern": "他還沒吃飯。"
+  },
+  {
+   "vi": "不 nói về thói quen, tương lai, ý muốn; 沒 nói về việc đã/chưa xảy ra.",
+   "pattern": "我不吃辣。 (không ăn cay nói chung) · 我沒吃辣。 (lần này đã không ăn cay)"
+  }
+ ],
+ "noteLocal": "Trong khẩu ngữ ở Đài Loan bạn sẽ nghe rất nhiều 沒關係 (không sao) và 沒問題 (không vấn đề); 沒 ở đây cũng phủ định 有 (không có quan hệ/vấn đề).",
+ "examples": [
+  {
+   "text": "我沒有時間。",
+   "vi": "Tôi không có thời gian.",
+   "polarity": "positive"
+  },
+  {
+   "text": "他昨天沒來。",
+   "vi": "Hôm qua anh ấy đã không đến.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我還沒吃飯。",
+   "vi": "Tôi chưa ăn cơm.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這裡沒有人。",
+   "vi": "Ở đây không có ai.",
+   "polarity": "positive"
+  },
+  {
+   "text": "我不有時間。",
+   "vi": "Tôi không có thời gian.",
+   "polarity": "negative",
+   "noteVi": "SAI: dùng 沒有, không dùng 不有: 我沒有時間。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "我不有時間。",
+   "right": "我沒有時間。",
+   "whyVi": "Phủ định của 有 luôn là 沒有.",
+   "tag": "bu-with-you"
+  },
+  {
+   "wrong": "我昨天不去學校。",
+   "right": "我昨天沒去學校。",
+   "whyVi": "Nói về việc đã xảy ra hôm qua thì dùng 沒.",
+   "tag": "bu-for-past"
+  },
+  {
+   "wrong": "我沒有是學生。",
+   "right": "我不是學生。",
+   "whyVi": "Phủ định của 是 là 不是, không dùng 沒.",
+   "tag": "mei-with-shi"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "mei-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "我家____有電腦。",
+   "choices": [
+    {
+     "text": "沒",
+     "correct": true
+    },
+    {
+     "text": "不",
+     "correct": false,
+     "tag": "bu-with-you"
+    },
+    {
+     "text": "很",
+     "correct": false,
+     "tag": "hen-before-noun"
+    }
+   ],
+   "explanationVi": "Phủ định của 有 là 沒有."
+  },
+  {
+   "key": "mei-fill",
+   "type": "fill",
+   "stage": "guided",
+   "prompt": "我昨天____去學校。 (did not go)",
+   "answers": [
+    "沒",
+    "沒有"
+   ],
+   "explanationVi": "Việc hôm qua đã không xảy ra: 沒(有) + động từ."
+  },
+  {
+   "key": "hai-mei-mcq",
+   "type": "mcq",
+   "stage": "recall",
+   "prompt": "『他還沒吃飯』 nghĩa là gì?",
+   "choices": [
+    {
+     "text": "Anh ấy chưa ăn cơm.",
+     "correct": true
+    },
+    {
+     "text": "Anh ấy không bao giờ ăn cơm.",
+     "correct": false
+    },
+    {
+     "text": "Anh ấy không thích ăn cơm.",
+     "correct": false
+    }
+   ],
+   "explanationVi": "還沒 nghĩa là 'chưa'."
+  },
+  {
+   "key": "errid-mei",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "我",
+    "不",
+    "有",
+    "時間",
+    "。"
+   ],
+   "wrong": [
+    1,
+    2
+   ],
+   "explanationVi": "Phải nói 沒有: 我沒有時間。"
+  },
+  {
+   "key": "errfix-mei",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "我昨天不去學校。",
+   "answers": [
+    "我昨天沒去學校。",
+    "我昨天沒有去學校。"
+   ],
+   "explanationVi": "Việc đã xảy ra (hôm qua) dùng 沒."
+  },
+  {
+   "key": "order-mei",
+   "type": "order",
+   "stage": "application",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "他",
+    "沒",
+    "吃",
+    "還",
+    "早餐"
+   ],
+   "answers": [
+    [
+     "他",
+     "還",
+     "沒",
+     "吃",
+     "早餐"
+    ]
+   ],
+   "explanationVi": "還沒 đứng trước động từ."
+  },
+  {
+   "key": "match-mei",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對中文和越南語。 (Match each sentence with its meaning.)",
+   "pairs": [
+    {
+     "left": "我沒有錢。",
+     "right": "Tôi không có tiền."
+    },
+    {
+     "left": "我昨天沒來。",
+     "right": "Hôm qua tôi đã không đến."
+    },
+    {
+     "left": "我還沒吃飯。",
+     "right": "Tôi chưa ăn cơm."
+    },
+    {
+     "left": "我不去。",
+     "right": "Tôi sẽ không đi."
+    }
+   ],
+   "explanationVi": "Phân biệt 沒 (đã/chưa) và 不 (sẽ không / không muốn)."
+  },
+  {
+   "key": "transform-mei",
+   "type": "transform",
+   "stage": "application",
+   "prompt": "把句子變成否定句。 (Make the sentence negative.)",
+   "source": "我有時間。",
+   "answers": [
+    "我沒有時間。",
+    "我沒時間。"
+   ],
+   "explanationVi": "Phủ định của 有 là 沒有 (hoặc 沒)."
+  },
+  {
+   "key": "construct-mei",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Viết một câu nói việc bạn chưa làm hôm nay, dùng 還沒.",
+   "words": [
+    "我",
+    "還沒"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我還沒吃午餐。",
+    "我還沒做功課。"
+   ],
+   "checklistVi": "Kiểm tra: 還沒 đứng trước động từ và không có 了.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "時間",
+   "headword": "時間",
+   "lexemeRef": "deb6891c-6b53-5846-982b-7d5a3ee33853"
+  },
+  {
+   "surface": "昨天",
+   "headword": "昨天",
+   "lexemeRef": "5587b1a4-9a91-5b9f-83c0-381c6bc476b8"
+  },
+  {
+   "surface": "早餐",
+   "headword": "早餐",
+   "lexemeRef": "b59319a0-1aa8-5301-902c-8bea30410b2f"
+  },
+  {
+   "surface": "電腦",
+   "headword": "電腦",
+   "lexemeRef": "4cd28701-d662-598c-822d-1a6222927f25"
+  }
+ ],
+ "passages": [],
+ "estMinutes": 8,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

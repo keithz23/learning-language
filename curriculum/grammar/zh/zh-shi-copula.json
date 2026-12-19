@@ -1,0 +1,321 @@
+{
+ "slug": "zh-shi-copula",
+ "language": "zh",
+ "conceptKey": "zh.shi-copula",
+ "title": "是",
+ "titleVi": "是 (là): A 是 B",
+ "order": 2,
+ "levelScale": "grammar-curated",
+ "levelLabel": "Foundation 1",
+ "curationLabel": "Grammar (curated)",
+ "prerequisites": [
+  "zh.basic-sentence-order"
+ ],
+ "objectives": [
+  "Dùng A 是 B để nói A là B (nghề nghiệp, quốc tịch, loại).",
+  "Biết không dùng 是 trước tính từ trong câu thông thường.",
+  "Trả lời ngắn cho câu hỏi 是…嗎."
+ ],
+ "summaryVi": "是 nối hai danh từ: A là B. Với tính từ, tiếng Trung không dùng 是 mà dùng 很.",
+ "pattern": "A + 是 + B (danh từ) · 主語 + 很 + 形容詞 (không dùng 是)",
+ "context": {
+  "text": "我是學生，他是老師。我們都是台灣人。",
+  "vi": "Tôi là học sinh, anh ấy là giáo viên. Chúng tôi đều là người Đài Loan."
+ },
+ "rules": [
+  {
+   "vi": "A 是 B dùng khi B là danh từ: nghề nghiệp, quốc tịch, tên, loại.",
+   "pattern": "我是學生。"
+  },
+  {
+   "vi": "Trong câu thông thường, không đặt 是 trước tính từ; dùng 很 hoặc từ chỉ mức độ.",
+   "pattern": "天氣很冷。"
+  },
+  {
+   "vi": "Trả lời câu hỏi 是…嗎 bằng cách nhắc lại động từ: 是 (vâng/đúng).",
+   "pattern": "你是學生嗎？是。"
+  }
+ ],
+ "exceptions": [
+  {
+   "vi": "Khi tính từ + 的 đóng vai danh từ ('cái mới', 'cái to'), có thể dùng 是.",
+   "example": "這個是新的。"
+  }
+ ],
+ "noteLocal": "Ở Đài Loan, khi trả lời đồng ý bạn có thể nói 是 hoặc 對 (đúng). Cả hai đều tự nhiên: 你是學生嗎？對，我是學生。",
+ "examples": [
+  {
+   "text": "我是學生。",
+   "vi": "Tôi là học sinh.",
+   "polarity": "positive"
+  },
+  {
+   "text": "他是我的朋友。",
+   "vi": "Anh ấy là bạn của tôi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這是我的手機。",
+   "vi": "Đây là điện thoại của tôi.",
+   "polarity": "positive"
+  },
+  {
+   "text": "今天是星期五。",
+   "vi": "Hôm nay là thứ Sáu.",
+   "polarity": "positive"
+  },
+  {
+   "text": "這個是新的。",
+   "vi": "Cái này là cái mới.",
+   "polarity": "positive",
+   "noteVi": "新的 là danh từ ('cái mới') nên dùng 是 được."
+  },
+  {
+   "text": "我是很忙。",
+   "vi": "Tôi rất bận.",
+   "polarity": "negative",
+   "noteVi": "SAI (câu thông thường): không dùng 是 trước tính từ; nói 我很忙。"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "天氣是很冷。",
+   "right": "天氣很冷。",
+   "whyVi": "Không dùng 是 trước tính từ trong câu thông thường.",
+   "tag": "shi-before-adjective"
+  },
+  {
+   "wrong": "我是忙。",
+   "right": "我很忙。",
+   "whyVi": "Tính từ cần 很, không cần 是.",
+   "tag": "shi-before-adjective"
+  }
+ ],
+ "exercises": [
+  {
+   "key": "shi-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "她____老師。",
+   "choices": [
+    {
+     "text": "是",
+     "correct": true
+    },
+    {
+     "text": "很",
+     "correct": false,
+     "tag": "hen-before-noun"
+    },
+    {
+     "text": "有",
+     "correct": false,
+     "tag": "you-for-identity"
+    }
+   ],
+   "explanationVi": "Danh từ 老師 đi với 是: 她是老師。"
+  },
+  {
+   "key": "shi-adj-mcq",
+   "type": "mcq",
+   "stage": "guided",
+   "prompt": "哪一句正確？ (Which sentence is correct?)",
+   "choices": [
+    {
+     "text": "今天很冷。",
+     "correct": true
+    },
+    {
+     "text": "今天是很冷。",
+     "correct": false,
+     "tag": "shi-before-adjective"
+    },
+    {
+     "text": "今天是冷冷。",
+     "correct": false,
+     "tag": "shi-before-adjective"
+    }
+   ],
+   "explanationVi": "Tính từ làm vị ngữ không dùng 是."
+  },
+  {
+   "key": "shi-fill",
+   "type": "fill",
+   "stage": "recall",
+   "prompt": "這____我的手機。",
+   "answers": [
+    "是"
+   ],
+   "explanationVi": "Hai danh từ 這 và 手機 nối với nhau bằng 是."
+  },
+  {
+   "key": "errid-shi",
+   "type": "error-id",
+   "stage": "recall",
+   "prompt": "點選錯誤的詞 (Tap the word that is wrong.)",
+   "tokens": [
+    "他",
+    "是",
+    "很",
+    "高",
+    "。"
+   ],
+   "wrong": [
+    1
+   ],
+   "explanationVi": "是 thừa; phải nói 他很高。"
+  },
+  {
+   "key": "errfix-shi",
+   "type": "error-fix",
+   "stage": "recall",
+   "prompt": "改正句子 (Correct the sentence.)",
+   "sentence": "天氣是很冷。",
+   "answers": [
+    "天氣很冷。",
+    "天氣非常冷。",
+    "天氣好冷。",
+    "天氣真冷。"
+   ],
+   "explanationVi": "Bỏ 是 trước tính từ."
+  },
+  {
+   "key": "order-shi",
+   "type": "order",
+   "stage": "application",
+   "prompt": "把詞排成句子。 (Put the words in order.)",
+   "tokens": [
+    "是",
+    "我的",
+    "朋友",
+    "他"
+   ],
+   "answers": [
+    [
+     "他",
+     "是",
+     "我的",
+     "朋友"
+    ]
+   ],
+   "explanationVi": "Chủ ngữ + 是 + danh từ."
+  },
+  {
+   "key": "match-shi",
+   "type": "match",
+   "stage": "application",
+   "prompt": "配對句子和說明。 (Match each sentence with its note.)",
+   "pairs": [
+    {
+     "left": "我是學生。",
+     "right": "A 是 B (danh từ)"
+    },
+    {
+     "left": "她很高。",
+     "right": "Tính từ: dùng 很, không dùng 是"
+    },
+    {
+     "left": "這個是新的。",
+     "right": "Tính từ + 的 như danh từ: dùng 是 được"
+    }
+   ],
+   "explanationVi": "Phân biệt danh từ và tính từ."
+  },
+  {
+   "key": "construct-shi",
+   "type": "construct",
+   "stage": "application",
+   "prompt": "Giới thiệu bản thân bằng một câu có 是.",
+   "words": [
+    "我",
+    "是"
+   ],
+   "selfAssess": true,
+   "modelAnswers": [
+    "我是學生。",
+    "我是越南人。"
+   ],
+   "checklistVi": "Kiểm tra: sau 是 là danh từ (nghề nghiệp, quốc tịch, tên…), không phải tính từ.",
+   "explanationVi": "Câu mở có nhiều đáp án đúng. Hãy tự so với danh sách kiểm tra."
+  }
+ ],
+ "vocab": [
+  {
+   "surface": "學生",
+   "headword": "學生",
+   "lexemeRef": "0d4529e5-9bb3-5d40-a1e3-eb922f54e6d8"
+  },
+  {
+   "surface": "老師",
+   "headword": "老師",
+   "lexemeRef": "dec8d871-968b-5a45-b126-4a80d0c5bab5"
+  },
+  {
+   "surface": "朋友",
+   "headword": "朋友",
+   "lexemeRef": "90ea483d-d9ab-5c7e-a387-68fd2f1e4172"
+  },
+  {
+   "surface": "手機",
+   "headword": "手機",
+   "lexemeRef": "79b3d2ee-0fa8-5daa-9070-25bee1e0bbca"
+  }
+ ],
+ "passages": [
+  "zh-my-family"
+ ],
+ "estMinutes": 6,
+ "generation": {
+  "method": "ai-assisted-original",
+  "tool": "Claude (claude-sonnet-5-5) in Claude Code",
+  "date": "2026-12-19",
+  "note": "Written as original beginner grammar notes; not copied from any source. A person must check the Vietnamese explanations, the examples, the answer keys and the curated level before approval."
+ },
+ "source": "project-original-drafts",
+ "license": "Project original; distribution licence to be set by the owner before release",
+ "attribution": "Project original (AI-assisted draft, unreviewed)",
+ "reviews": {
+  "explanation": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "examples": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "exercises": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "vocab": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "labels": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  },
+  "source": {
+   "status": "pending",
+   "by": "",
+   "on": "",
+   "note": "",
+   "hash": ""
+  }
+ }
+}

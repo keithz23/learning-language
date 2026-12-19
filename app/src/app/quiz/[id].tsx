@@ -4,6 +4,7 @@ import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { listPassages, passageQuestions, PackPassage, ReadingQuestion } from "@/lib/readingPack";
 import { Answer, grade, Graded, optionOrder, playable, saveQuizResult, score, scoreText } from "@/lib/exercises";
+import { recordAttempt } from "@/lib/grammarProgress";
 import { useUi } from "@/lib/theme";
 import { Button } from "@/lib/ui";
 
@@ -59,7 +60,13 @@ export default function Quiz() {
   const q = qs[at];
   const order = optionOrder(q, seed);
   const canCheck = q.kind === "cloze" ? typed.trim().length > 0 : pick !== null;
-  const check = () => setChecked(grade(q, q.kind === "cloze" ? { text: typed } : ({ choice: pick! } as Answer), passage.lang));
+  const check = () => {
+    const g = grade(q, q.kind === "cloze" ? { text: typed } : ({ choice: pick! } as Answer), passage.lang);
+    setChecked(g);
+    // Every answer goes into the shared attempt history, so a wrong one appears in the Mistake Notebook (nothing else is stored).
+    void recordAttempt(state.user, { kind: "reading", sourceId: passage.id, key: `${passage.id}:q${q.ord}`, lang: passage.lang, type: q.kind === "cloze" ? "fill" : "mcq", prompt: q.prompt,
+      lexemeRef: q.lexemeRef, outcome: { correct: g.correct, graded: "auto", given: g.given ?? "", expected: g.expected, category: g.correct ? "correct" : g.given ? "incorrect" : "blank", explanationVi: g.explanation, checklistVi: null } }).catch(() => {});
+  };
   const next = async () => {
     const all = [...done, checked!];
     setDone(all); setPick(null); setTyped(""); setChecked(null);
