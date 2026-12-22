@@ -8,7 +8,7 @@ import { LevelPicker } from "@/components/LevelPicker";
 import { browseChinese, browseEnglish, englishPosAtLevel, EN_LEVELS, EnLevel, levelCounts } from "@/lib/learn";
 import { lessonLevelText, listLessons, PackLesson } from "@/lib/learningPack";
 import { savedRefs } from "@/lib/learn";
-import { File } from "expo-file-system";
+import { pickPackFiles, clearPackPick } from "@/lib/packPick";
 import { installLearningPack } from "@/lib/learningPacks";
 
 type Row = { id: string; lemma: string; sub: string };
@@ -72,12 +72,12 @@ export default function Discover() {
     if (state.status !== "ready") return;
     setThemeMsg(null);
     try {
-      const r = await File.pickFileAsync({ multipleFiles: true, mimeTypes: ["*/*"] });
-      if (r.canceled) return;
-      const m = await installLearningPack(r.result, state.pack);
+      const { files } = await pickPackFiles();
+      if (!files.length) { setThemeMsg("No file was selected. Long-press manifest.json, tap the other file too, then press Select."); return; }
+      const m = await installLearningPack(files, state.pack);
       setThemeMsg(`Installed ${m.packId} ${m.packVersion}.`);
       await reload();
-    } catch (e: any) { setThemeMsg(String(e?.message ?? e)); }
+    } catch (e: any) { setThemeMsg(String(e?.message ?? e)); } finally { clearPackPick(); }
   };
 
   if (!ready) return <View style={s.screen}><ActivityIndicator color={c.primary} /></View>;

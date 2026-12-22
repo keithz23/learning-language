@@ -1,6 +1,6 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, ScrollView, Text, View } from "react-native";
-import { File } from "expo-file-system";
+import { pickPackFiles, clearPackPick } from "@/lib/packPick";
 import { useFocusEffect } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { listAllPacks } from "@/lib/packList";
@@ -20,17 +20,21 @@ export default function Packs() {
   const { c, s } = useUi();
   const [data, setData] = useState<{ rows: PackRow[]; issues: string[] } | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const scroller = useRef<ScrollView>(null);
+  useEffect(() => { if (note) scroller.current?.scrollTo({ y: 0, animated: true }); }, [note]); // the message is at the top, the Import button at the bottom
   const load = useCallback(async () => { setData(await listAllPacks()); }, []);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   const finish = async () => { await load(); await reload(); };
   const importPack = async () => {
     setNote(null);
+    let handedOff = false; // the picked copies must outlive this call while the Replace dialog or the install is still using them
     try {
-      const r = await File.pickFileAsync({ multipleFiles: true, mimeTypes: ["*/*"] });
-      if (!r.result) return;
-      const picked = Array.isArray(r.result) ? r.result : [r.result];
+      setBusy(true);
+      const { files: picked, names } = await pickPackFiles();
+      if (!picked.length) { setNote("No file was selected. Open the file list, long-press manifest.json, tap the .sqlite file too, then press Select."); setBusy(false); return; }
       const mf = picked.find((f) => f.name === "manifest.json");
-      if (!mf) throw new Error("Select manifest.json together with the pack's .sqlite file.");
+      if (!mf) throw new Error(`Selected: ${names.join(", ")}. manifest.json is missing: select manifest.json together with the pack's .sqlite file.`);
       const text = await mf.text();
       const kind: PackKind = detectKind(text);
       const exists = (data?.rows ?? []).find((x) => x.kind === kind && x.packId === JSON.parse(text).packId && x.version === JSON.parse(text).packVersion);
@@ -45,19 +49,20 @@ export default function Packs() {
           const old = me ? olderVersions(me, fresh) : [];
           if (old.length) Alert.alert("Remove older versions?", `${old.map((o) => `${o.packId} ${o.version}`).join(", ")} ${old.length === 1 ? "is" : "are"} replaced by the new version. Your learning history is kept.`, [
             { text: "Keep them", style: "cancel" }, { text: "Remove", onPress: () => void (async () => { old.forEach(remove); await finish(); })() }]);
-        } catch (e: any) { setNote(String(e?.message ?? e)); }
+        } catch (e: any) { setNote(String(e?.message ?? e)); } finally { clearPackPick(); }
       };
+      handedOff = true;
       if (exists) Alert.alert("Replace the installed pack?", `${exists.packId} ${exists.version} is already installed. The new file is fully checked first; the installed copy is only replaced when it passes, and restored if anything goes wrong.`, [
-        { text: "Cancel", style: "cancel" }, { text: "Replace", onPress: () => void go(true) }]);
+        { text: "Cancel", style: "cancel", onPress: () => clearPackPick() }, { text: "Replace", onPress: () => void go(true) }], { onDismiss: () => clearPackPick() });
       else await go(false);
-    } catch (e: any) { setNote(String(e?.message ?? e)); }
+    } catch (e: any) { setNote(String(e?.message ?? e)); } finally { setBusy(false); if (!handedOff) clearPackPick(); }
   };
   const ask = (r: PackRow, all: PackRow[]) => Alert.alert(`Remove ${r.packId} ${r.version}?`, removalWarning(r, all), [
     { text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: () => void (async () => { try { remove(r); setNote(`Removed ${r.packId} ${r.version}.`); } catch (e: any) { setNote(String(e?.message ?? e)); } await finish(); })() }]);
   const rows = sortRows(data?.rows ?? []);
   const total = rows.reduce((t, r) => t + r.bytes, 0);
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+    <ScrollView ref={scroller} style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
       <Text style={s.muted}>Content packs hold lessons, passages, audio and units. They are separate from your learning history, so removing or replacing a pack never deletes your words, progress or mistakes. Everything works offline.</Text>
       {note ? <Text style={[s.muted, { marginTop: 8 }]} accessibilityLiveRegion="polite">{note}</Text> : null}
       {data === null ? <Text style={[s.muted, { marginTop: 12 }]}>Loading…</Text> : (
@@ -84,6 +89,7 @@ export default function Packs() {
           {data.issues.length ? <Text style={s.muted}>A damaged or half-installed pack is cleaned up automatically the next time the app starts; importing it again is safe.</Text> : null}
         </>
       )}
+      {busy ? <Text style={[s.muted, { marginTop: 8 }]} accessibilityLiveRegion="polite">Reading and checking the selected files…</Text> : null}
       <Button label="Import a pack" onPress={() => void importPack()} />
       <Text style={s.muted}>Select manifest.json and the .sqlite file together. The type is detected for you. A new version is installed next to the old one and the old one is only removed when you say so.</Text>
     </ScrollView>

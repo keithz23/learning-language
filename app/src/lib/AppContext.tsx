@@ -55,6 +55,7 @@ let reloadChain: Promise<void> = Promise.resolve();
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [settings, setSettings] = useState<Settings | null>(null);
+  const wasReadyRef = useRef(false);
   const learningRef = useRef<OpenLearningPack[]>([]);
   const readingRef = useRef<OpenReadingPack[]>([]);
   const userRef = useRef<SQLiteDatabase | null>(null); // settings only need the user database, whatever the dictionary state is
@@ -73,12 +74,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       let pack = getActivePack();
       try {
         // First launch or app update: install the dictionary bundled inside the app (no network, no user action).
-        setState({ status: "initializing", progress: null, user });
-        pack = await ensureBundledPack((progress) => setState({ status: "initializing", progress, user }));
+        // Only the very first load shows the setup screen. A reload while the app is already usable (after a pack import or removal) must keep the
+        // navigator mounted: swapping it for the setup screen threw the user back to Home and wiped the "Installed ..." message of the screen they were on.
+        const warm = wasReadyRef.current;
+        if (!warm) setState({ status: "initializing", progress: null, user });
+        pack = await ensureBundledPack((progress) => { if (!warm) setState({ status: "initializing", progress, user }); });
       } catch (e: any) {
         if (!pack) return setState({ status: "error", message: `Dictionary setup failed: ${String(e?.message ?? e)}` });
       }
-      if (!pack) return setState({ status: "needs-import", user });
+      if (!pack) { wasReadyRef.current = false; return setState({ status: "needs-import", user }); }
       const content = await openContent(pack);
       for (const old of learningRef.current) await old.db.closeAsync().catch(() => {});
       let learning: OpenLearningPack[] = [], learningIssues: LearningPackIssue[] = [];
@@ -99,7 +103,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       catch (e: any) { readingIssues = [{ where: "reading-packs", message: String(e?.message ?? e) }]; } // never blocks the dictionary
       readingRef.current = reading;
       setState({ status: "ready", pack, content, user, learning, learningIssues, reading, readingIssues });
+      wasReadyRef.current = true;
     } catch (e: any) {
+      wasReadyRef.current = false;
       setState({ status: "error", message: String(e?.message ?? e) });
     }
     }
@@ -131,6 +137,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const removeDictionary = useCallback(async () => {
     if (state.status === "ready") await state.content.closeAsync();
     removeAllPacks();
+    wasReadyRef.current = false;
     await reload();
   }, [state, reload]);
   const value = useMemo(

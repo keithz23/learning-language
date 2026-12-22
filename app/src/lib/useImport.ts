@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { File } from "expo-file-system";
+import { pickPackFiles, clearPackPick } from "./packPick";
 import { useApp } from "./AppContext";
 import { importPack, ImportTimings, Progress } from "./packs";
 
@@ -26,13 +26,10 @@ export function useImport() {
     setError(null);
     setDone(null);
     try {
-      const r = await File.pickFileAsync({
-        multipleFiles: true,
-        mimeTypes: ["*/*"],
-      });
-      if (r.canceled) return;
       setBusy(true);
-      const res = await importPack(r.result, setProgress);
+      const { files } = await pickPackFiles();
+      if (!files.length) { setError("No file was selected. Long-press manifest.json, tap the other file too, then press Select."); return; }
+      const res = await importPack(files, setProgress);
       setDone(res.timings);
       await reload();
     } catch (e: any) {
@@ -40,6 +37,7 @@ export function useImport() {
     } finally {
       setBusy(false);
       setProgress(null);
+      clearPackPick();
     }
   }
   return { busy, label: progressLabel(progress), error, done, pick };

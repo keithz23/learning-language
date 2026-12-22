@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { File } from "expo-file-system";
+import { pickPackFiles, clearPackPick } from "@/lib/packPick";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useApp } from "@/lib/AppContext";
 import { installGrammarPack, listConcepts, listGrammarPacks } from "@/lib/grammarPacks";
@@ -39,12 +39,12 @@ export default function GrammarLibrary() {
   const importPack = async () => {
     setNote(null);
     try {
-      const r = await File.pickFileAsync({ multipleFiles: true, mimeTypes: ["*/*"] });
-      if (!r.result) return;
-      const m = await installGrammarPack(Array.isArray(r.result) ? r.result : [r.result]);
+      const { files } = await pickPackFiles();
+      if (!files.length) { setNote("No file was selected. Long-press manifest.json, tap the other file too, then press Select."); return; }
+      const m = await installGrammarPack(files);
       setNote(`Installed grammar pack ${m.packId} ${m.packVersion}${m.fixture ? " (PREVIEW: unreviewed drafts, for testing only)" : ""}.`);
       await load();
-    } catch (e: any) { setNote(String(e?.message ?? e)); }
+    } catch (e: any) { setNote(String(e?.message ?? e)); } finally { clearPackPick(); }
   };
   const by = (id: string) => rows?.find((r) => r.id === id);
   const dueRows = (rows ?? []).filter((r) => r.due);

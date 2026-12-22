@@ -12,7 +12,7 @@ import { installReadingPack } from "@/lib/readingPacks";
 import { setBookmark, stateKey, stateMap } from "@/lib/readingState";
 import { useUi } from "@/lib/theme";
 import { Button } from "@/lib/ui";
-import { File } from "expo-file-system";
+import { pickPackFiles, clearPackPick } from "@/lib/packPick";
 import { Ionicons } from "@expo/vector-icons";
 import { decodeTxt, MAX_TXT_BYTES, TextImportError, titleFromFileName } from "@/lib/textlearn";
 
@@ -55,16 +55,16 @@ export default function Screen() {
   const importTxt = async () => {
     setErr(null);
     try {
-      const r = await File.pickFileAsync({ multipleFiles: false, mimeTypes: ["text/plain"] });
-      if (r.canceled) return;
-      const f = r.result;
+      const { files } = await pickPackFiles();
+      if (!files.length) { setErr("No file was selected."); return; }
+      const f = files[0];
       if ((f.size ?? 0) > MAX_TXT_BYTES) throw new TextImportError("That file is too large. Split it into smaller texts.");
       const id = await addText(state.user, lang, titleFromFileName(f.name), decodeTxt(await f.bytes()));
       await load();
       router.push({ pathname: "/text/[id]", params: { id } } as any);
     } catch (e) {
       setErr(e instanceof ReaderError || e instanceof TextImportError ? e.message : "Couldn't import that file");
-    }
+    } finally { clearPackPick(); }
   };
   if (adding)
     return (
@@ -83,9 +83,9 @@ export default function Screen() {
     if (state.status !== "ready") return;
     setErr(null); setNote(null);
     try {
-      const r = await File.pickFileAsync({ multipleFiles: true, mimeTypes: ["*/*"] });
-      if (r.canceled) return;
-      const m = await installReadingPack(r.result, state.pack);
+      const { files } = await pickPackFiles();
+      if (!files.length) { setErr("No file was selected. Long-press manifest.json, tap the other file too, then press Select."); return; }
+      const m = await installReadingPack(files, state.pack);
       setNote(`Installed reading pack ${m.packId} ${m.packVersion}.`);
       await reload();
     } catch (e: any) { setErr(String(e?.message ?? e)); }
@@ -93,9 +93,9 @@ export default function Screen() {
   const importAudio = async () => {
     setErr(null); setNote(null);
     try {
-      const r = await File.pickFileAsync({ multipleFiles: true, mimeTypes: ["*/*"] });
-      if (r.canceled) return;
-      const m = await installAudioPack(r.result);
+      const { files } = await pickPackFiles();
+      if (!files.length) { setErr("No file was selected. Long-press manifest.json, tap the other file too, then press Select."); return; }
+      const m = await installAudioPack(files);
       setNote(`Installed audio pack ${m.packId} ${m.packVersion}${m.fixture ? " (PREVIEW: unreviewed test audio)" : ""}.`);
       await load();
     } catch (e: any) { setErr(String(e?.message ?? e)); }

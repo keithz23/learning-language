@@ -2,7 +2,7 @@
 
 **Phase 10 (grammar, exercises, structured learning) implemented 2026-12-19/20 on top of the local Phase 9 checkpoint `bde8753`; committed locally as `ec822c0`, not pushed. Nothing pushed. Latest APK: `dist/learning-language-p10-debugsigned.apk`; labelled preview content: `dist/phase10-grammar-preview/` (+ the existing reading/audio previews). Phase 11 is not started.**
 
-**Phase 11 (structured curriculum, learning paths, pack management) implemented 2026-12-19/21 on top of the local Phase 10 checkpoint `ec822c0`; UNCOMMITTED, awaiting your approval. Nothing pushed.** Latest APK: `dist/learning-language-p11-debugsigned.apk`. Details: `docs/CURRICULUM.md`.
+**Phase 11 (structured curriculum, learning paths, pack management) implemented 2026-12-19/21 on top of the local Phase 10 checkpoint `ec822c0`; committed as `a65e740` and pushed on 2026-12-21; closed by a follow-up checkpoint (import fixes below).** Latest APK: `dist/learning-language-p11-debugsigned.apk`. Details: `docs/CURRICULUM.md`.
 
 ## Phase 11 - Curriculum, Learning Paths, Content Packs (slices A-H)
 | Slice | Result |
@@ -17,6 +17,12 @@
 | H tests, APK, emulator | DONE except physical device and TalkBack (NOT RUN) |
 | Phase 10 follow-ups | grammar reset with confirm, two-column matching, direct retry of a reading question, ambiguous contractions no longer equated ('s, 'd), exercise types and zh lesson checked on the emulator |
 | Phase 12 groundwork | `learnerContext.ts` v2 |
+
+### Closure: pack import showed nothing on a real phone (2026-12-21)
+- **Reproduced on the emulator:** after an install `reload()` replaced the whole navigator with the set-up screen, which sent the user to Home and discarded the "Installed" message. Reloads of a ready app now refresh in place.
+- **Suspected on the phone, not confirmed there:** the `expo-file-system` picker asks for a persistable grant and reports every failure as "cancelled". All import screens now use `expo-document-picker` through `app/src/lib/packPick.ts` (cache copy, removed afterwards) and always show a message.
+- Emulator: replacing the curriculum pack stays on Content packs and shows the result. The automatic scroll to the message was not re-checked. Physical phone: NOT RUN.
+- APK after these fixes: 184,438,854 bytes, SHA-256 `fdc81b874e32cde6733cc378646a96b18df7d0dff51d68a8c7d45a2afeee7a03` (the figures below are for the build before them).
 
 ### Evidence
 - `npm test` 260 pass; `tsc --noEmit` clean; Python suite 547 OK (17 curriculum tests incl. review routes); `units validate` 10 units, 0 problems; reading preview manifest sha unchanged (`c835fb37...`).
