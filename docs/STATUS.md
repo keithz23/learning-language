@@ -1,8 +1,10 @@
 # Status
 
-**Phase 12.1 (optional AI foundation) implemented 2026-12-22 on top of the local Phase 11 closure checkpoint `105dadc` (not pushed). Phase 12.1 is committed locally as `e60887b`, not pushed. Phase 12.2 is not started.** Details, measurements and limits: `docs/AI.md`.
+**Phase 12.1 (optional AI foundation) implemented 2026-12-22 on top of the Phase 11 closure checkpoint `105dadc`, committed as `e60887b`; evaluation checkpoint `b36e35a`. All pushed to `origin/main` on 2026-12-22. Phase 12.2 is not started.** Details, measurements and limits: `docs/AI.md`.
 
-## Evaluation checkpoint and backup privacy (2026-12-22, local commit, not pushed)
+Note: the older sections below are records from the day they were written. Where they say "uncommitted" or "not pushed", that work has since been committed and pushed.
+
+## Evaluation checkpoint and backup privacy (2026-12-22, commit `b36e35a`, pushed)
 - **Android cloud backup is off in every build type.** Policy, limits and the requirements for a future owner-controlled backup: `docs/PRIVACY.md`. The backup feature is not implemented.
 - Verified on the emulator (Android API 37) with Android's local test transport and the app started: the old build was accepted for cloud backup (it then failed on the size limit); the new build answers "Backup is not allowed". Phone-to-phone transfer is still accepted. Installing over the old build kept the setup and all 4 packs.
 - NOT RUN: Android 11 or older, a physical phone, a real Google account, a real phone-to-phone transfer.
@@ -62,7 +64,7 @@ The AI network APK was built and inspected, not installed. Import steps 87-91 we
 - **Engineering:** ready for review. On-device AI is not usable yet.
 - **Content:** NOT ready, unchanged: 0 lessons approved.
 
-**Phase 10 (grammar, exercises, structured learning) implemented 2026-12-19/20 on top of the local Phase 9 checkpoint `bde8753`; committed locally as `ec822c0`, not pushed. Nothing pushed. Latest APK: `dist/learning-language-p10-debugsigned.apk`; labelled preview content: `dist/phase10-grammar-preview/` (+ the existing reading/audio previews). Phase 11 is not started.**
+**Phase 10 (grammar, exercises, structured learning) implemented 2026-12-19/20 on top of the Phase 9 checkpoint `bde8753`; committed as `ec822c0`, since pushed. APK of that phase: `dist/learning-language-p10-debugsigned.apk`; labelled preview content: `dist/phase10-grammar-preview/` (+ the existing reading/audio previews).**
 
 **Phase 11 (structured curriculum, learning paths, pack management) implemented 2026-12-19/21 on top of the local Phase 10 checkpoint `ec822c0`; committed as `a65e740` and pushed on 2026-12-21; closed by a follow-up checkpoint (import fixes below).** Latest APK: `dist/learning-language-p11-debugsigned.apk`. Details: `docs/CURRICULUM.md`.
 
