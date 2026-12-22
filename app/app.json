@@ -17,6 +17,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "vn.local.learninglanguage",
+      "allowBackup": false,
       "blockedPermissions": [
         "android.permission.INTERNET",
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -42,8 +43,10 @@
           "enableFTS": false
         }
       ],
+      "./plugins/withNoCloudBackup",
       "./plugins/withBundledPack",
-      "./plugins/withAiNetworkBuild"
+      "./plugins/withAiNetworkBuild",
+      "./plugins/withPreviewBuild"
     ],
     "experiments": {
       "typedRoutes": true

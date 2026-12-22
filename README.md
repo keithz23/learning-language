@@ -70,6 +70,14 @@ Build a release APK (local build only, no EAS):
 cd app/android && JAVA_HOME=~/Library/Java/JavaVirtualMachines/jbr-21.0.11/Contents/Home ./gradlew --offline assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
 
+Build the private preview APK, a separate app with unreviewed draft packs built in. Do not distribute it. First make the bundle, then run the command above with `assemblePreview`:
+
+```bash
+python3 -m etl.cli bundle --preview --out dist/preview-assets/preview-packs.zip <pack dir> <pack dir> …
+```
+
+The same zip can be imported in the normal app: Content packs > Import a pack.
+
 ## Working with content (ETL)
 
 ```bash
@@ -93,6 +101,7 @@ Main command groups: `grammar`, `units` (curriculum), `reading`, `audio`, `revie
 ## Documentation
 
 - [`docs/STATUS.md`](docs/STATUS.md): progress and verified evidence
+- [`docs/PRIVACY.md`](docs/PRIVACY.md): what is stored, Android backup policy, future backup requirements
 - [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/BACKLOG.md`](docs/BACKLOG.md)
 - [`docs/roadmap/updated-roadmap.md`](docs/roadmap/updated-roadmap.md): phase order
 - [`docs/CURRICULUM.md`](docs/CURRICULUM.md): path, units, plan engine, pack management

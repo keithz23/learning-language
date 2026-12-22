@@ -1,6 +1,40 @@
 # Status
 
-**Phase 12.1 (optional AI foundation) implemented 2026-12-22 on top of the local Phase 11 closure checkpoint `105dadc` (not pushed). Phase 12.1 is committed locally on the same branch, not pushed. Phase 12.2 is not started.** Details, measurements and limits: `docs/AI.md`.
+**Phase 12.1 (optional AI foundation) implemented 2026-12-22 on top of the local Phase 11 closure checkpoint `105dadc` (not pushed). Phase 12.1 is committed locally as `e60887b`, not pushed. Phase 12.2 is not started.** Details, measurements and limits: `docs/AI.md`.
+
+## Evaluation checkpoint and backup privacy (2026-12-22, local commit, not pushed)
+- **Android cloud backup is off in every build type.** Policy, limits and the requirements for a future owner-controlled backup: `docs/PRIVACY.md`. The backup feature is not implemented.
+- Verified on the emulator (Android API 37) with Android's local test transport and the app started: the old build was accepted for cloud backup (it then failed on the size limit); the new build answers "Backup is not allowed". Phone-to-phone transfer is still accepted. Installing over the old build kept the setup and all 4 packs.
+- NOT RUN: Android 11 or older, a physical phone, a real Google account, a real phone-to-phone transfer.
+- **All three models stay experimental**; none is the tutor or the default. Phase 12.2 is not started.
+
+## Phase 12.2 readiness (2026-12-22, not a start of Phase 12.2)
+| Item | State |
+|---|---|
+| Phone test procedure and script | DONE; tried on the emulator with a fake engine |
+| **Physical phone results** | **NOT RUN**: no phone connected |
+| Held-out set (80 cases), rubric, blind sheets, scoring | DONE |
+| Model answers on the held-out set | DONE on the Mac: Gemma 4 E2B 64/80 accepted, Qwen3.5-2B 61/80, Qwen3.5-0.8B 45/80. An AI reading flagged 11 of Gemma's 64 as probably false; this is not a rating |
+| Blind rating sheet | DONE: 170 answers, outside git |
+| **Human ratings** | **MISSING**: Vietnamese and Taiwan readers needed; they also confirm the reference notes |
+| Scope proposal | DONE: `docs/roadmap/phase-12.2-scope.md` |
+
+- **Engineering readiness:** the foundation is ready; an engine inside the app and phone figures are missing.
+- **Educational readiness: NOT READY.** The first reading found false teaching in the best model, mostly in Chinese and for unknown words.
+- Procedure and rubric: `docs/AI_EVALUATION.md`.
+
+## Easier import (2026-12-22)
+- **One file:** Content packs > Import a pack accepts one `.zip` with all packs and installs them in the right order. The old way (manifest.json plus .sqlite) still works.
+- **Preview build:** a separate app, "Learning Language (preview)", with the four UNREVIEWED draft packs built in. For the owner's own testing only; do not distribute.
+- Checks: `tsc` clean; `npm test` 298 pass; Python 550 pass; emulator steps 87-94. Physical phone NOT RUN.
+
+| APK in `dist/` (debug-signed) | Bytes | SHA-256 | INTERNET | Draft packs |
+|---|---|---|---|---|
+| `learning-language-p12c-default-debugsigned.apk` | 184,582,438 | `d62960a8d50e54d9a2a93f49c729eda0fc7227bec2d65114233ea9272f04c11e` | no | no |
+| `learning-language-p12c-preview-debugsigned.apk` | 193,436,152 | `5a6d91857feec92adbef7d020139afcf592e1020b60c7f35c618e71d63b1256f` | no | yes |
+| `learning-language-p12c-aiNetwork-debugsigned.apk` | 184,582,522 | `d1608a7cdf4606480164b5f5a6955cfb58cc5817b8c5a5804a1c1b93644c07e4` | yes | no |
+
+The AI network APK was built and inspected, not installed. Import steps 87-91 were run on the build just before backup was turned off (p12b); steps 92-94 on these files.
 
 ## Phase 12.1 - Optional AI foundation (slices A-H)
 | Slice | Result |

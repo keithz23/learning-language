@@ -202,3 +202,13 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - Report the `content://` descriptor problem to Expo.
 - In the Hermes release build, `{ items: (await ...).flatMap(...), missing: [] }` gave `items` = undefined, although the bundled JavaScript was correct. Rewritten in `ai.tsx`; a compiler fault is suspected, not proven. Node tests cannot see this, so run new async screens in a release build.
 - An external cleaner on the build Mac emptied `~/.gradle/caches` and the temporary folder twice on 2026-12-22, so a build had to download its dependencies again. Offline builds fail after that happens.
+
+## Before Phase 12.2 (2026-12-22)
+- Run the phone test; find two Vietnamese readers and at least one Taiwan reader.
+- **Backup controlled by the owner** (manual export and import, optional password, integrity, versions, safe restore, conflicts): requirements in `docs/PRIVACY.md`. Until it exists, losing the phone means losing the learning history.
+- Extend a category to about 60 answers before claiming an error rate below 5%.
+- The bench scripts (`ai-bench`, `ai-eval`) share `ai-server.mjs` now; checked with a real model on 2026-12-22.
+- Explanations that stop in the middle of a sentence are accepted (held-out zu2 and zu3). Add a check for unfinished text; tune it on `cases.json`, not on the held-out set.
+- Consider refusing AI explanations for words that are not in the dictionary, instead of only warning: all four made-up words got an invented meaning.
+- Chinese grammar is the weakest area (2 of 8 accepted). Leave it out of the first 12.2 slice unless reviewed references fix it.
+- A download button for packs (GitHub Releases, Drive or similar) was discussed and is not approved; it needs INTERNET permission, so a separate decision.

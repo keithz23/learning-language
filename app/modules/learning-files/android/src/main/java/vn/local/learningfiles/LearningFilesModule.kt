@@ -14,10 +14,11 @@ import java.io.FileOutputStream
 import java.io.InputStream
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
+import java.util.zip.ZipInputStream
 import kotlin.concurrent.thread
 
 /**
- * Copy and hash of very large local files (AI models), off the JS thread, with progress and cancel. No network.
+ * Copy, hash and unzip of local files, off the JS thread, with progress and cancel. No network.
  * Why not expo-file-system: its handle for a content:// file does not keep the ParcelFileDescriptor, so the garbage collector closes the file in the middle of a long read
  * ("Bad file descriptor", seen on 2026-12-22 with version 56), and hashing gigabytes in JavaScript is slow.
  */
@@ -30,7 +31,8 @@ class LearningFilesModule : Module() {
     return if (u.scheme == "content") {
       val pfd = context.contentResolver.openFileDescriptor(u, "r") ?: throw CodedException("The file could not be opened.")
       ParcelFileDescriptor.AutoCloseInputStream(pfd) // owns the descriptor until it is closed
-    } else File(u.path ?: throw CodedException("Not a file.")).inputStream()
+    } else if (u.scheme == "asset") context.assets.open(u.schemeSpecificPart) // "asset:name" = a file inside the app itself
+    else File(u.path ?: throw CodedException("Not a file.")).inputStream()
   }
 
   /** Reads the whole file in 1 MiB pieces; reports progress about five times a second. */
@@ -88,6 +90,47 @@ class LearningFilesModule : Module() {
         out
       }
     }
+    /**
+     * Unpacks a pack bundle: every folder of the zip becomes a numbered folder in `to`. Only manifest.json and *.sqlite are written; everything else is skipped.
+     * Paths inside the zip are never used as paths on the phone, so a crafted zip cannot write anywhere else, and the real unpacked size is limited, not the declared one.
+     */
+    AsyncFunction("unpackBundle") { job: String, from: String, to: String, maxBytes: Double, promise: Promise ->
+      start(job, promise) {
+        val dest = File(Uri.parse(to).path!!)
+        val groups = LinkedHashMap<String, Int>()
+        val out = ArrayList<Map<String, Any>>()
+        val seen = HashSet<String>()
+        var total = 0L
+        var entries = 0
+        ZipInputStream(open(from).buffered()).use { zip ->
+          val buf = ByteArray(1 shl 16)
+          while (true) {
+            val e = zip.nextEntry ?: break
+            if (++entries > 500) throw CodedException("The zip file holds too many files.")
+            val path = e.name.replace('\\', '/')
+            val name = path.substringAfterLast('/')
+            if (e.isDirectory || path.startsWith("__MACOSX/") || !(name == "manifest.json" || Regex("[a-z]{1,20}\\.sqlite").matches(name))) continue
+            val group = groups.getOrPut(path.substringBeforeLast('/', "")) { groups.size }
+            if (!seen.add("$group/$name")) throw CodedException("The zip file holds $name twice in one folder.")
+            val dir = File(dest, group.toString()).apply { mkdirs() }
+            FileOutputStream(File(dir, name)).use { f ->
+              while (true) {
+                if (running[job] == true) throw CodedException("Import cancelled.")
+                val n = zip.read(buf)
+                if (n < 0) break
+                total += n
+                if (total > maxBytes) throw CodedException("There is not enough free space to unpack this file.")
+                f.write(buf, 0, n)
+              }
+            }
+            out.add(mapOf("group" to group, "name" to name))
+          }
+        }
+        out
+      }
+    }
+    Function("hasAsset") { name: String -> try { context.assets.open(name).close(); true } catch (e: java.io.IOException) { false } }
+    Function("applicationId") { context.packageName }
     Function("cancel") { job: String -> running.computeIfPresent(job) { _, _ -> true }; Unit }
     Function("memoryBytes") {
       val info = ActivityManager.MemoryInfo()

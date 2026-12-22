@@ -133,3 +133,22 @@ APK inspection done without a device: contains `assets/pack/manifest.json` (pack
 | 84 | Phase 11: Undo mark; remove the grammar pack while a unit needs it; reinstall | mark reverts; warning names the dependent pack; "Lesson not found" instead of a crash; mistakes kept | PASS |
 | 85 | Practice task when no reviewed lesson is installed | says there is nothing to suggest from; with drafts allowed, the answer is marked as based on drafts | PASS, after fixing a crash found by this step |
 | 86 | Physical phone, TalkBack, battery and heat, home Wi-Fi | all of the above | NOT RUN |
+
+### Easier import (emulator `ClaudeTest`, 2026-12-22, not a physical device)
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 87 | Fresh install of the preview APK, open Content packs and Learning path | 4 packs and the units are there without an import, marked PREVIEW / UNREVIEWED | PASS |
+| 88 | Preview APK: remove a pack, restart the app | it stays removed; the dependent pack says what is missing | PASS |
+| 89 | Default APK, no packs: import the one-file zip, then import it again | 4 packs installed; the second time "Already installed" | PASS |
+| 90 | Import a zip without packs | "This .zip file holds no content packs."; nothing installed | PASS |
+| 91 | Import manifest.json and .sqlite together | installed as before | PASS |
+
+### Backup privacy (emulator `ClaudeTest`, API 37, 2026-12-22, Android's local test transport, app started first)
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 92 | `bmgr backupnow` on the old and the new default and preview builds, cloud mode | old: accepted (then "Size quota exceeded"); new: "Backup is not allowed" | PASS |
+| 93 | The same in device-transfer mode, new builds | still accepted (stops at the test transport's size limit, so no transfer was completed) | PASS |
+| 94 | Install the new default build over the old one | setup and 4 packs kept | PASS |
+| 95 | Physical phone, Android 11 or older, a Google account, a real transfer to another phone | as in `docs/PRIVACY.md` | NOT RUN |
+
+An app that has not been opened since its data was cleared also reports "Backup is not allowed", so open it before this test.

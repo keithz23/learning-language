@@ -9,6 +9,8 @@ import { installReadingPack, removeReadingPack } from "@/lib/readingPacks";
 import { installAudioPack, removeAudioPack } from "@/lib/audioPacks";
 import { installGrammarPack, removeGrammarPack } from "@/lib/grammarPacks";
 import { installCurriculumPack, removeCurriculumPack } from "@/lib/curriculumPacks";
+import { bundleText } from "@/lib/packBundle";
+import { importBundle, isZip } from "@/lib/packBundles";
 import { useUi } from "@/lib/theme";
 import { Button, Chip } from "@/lib/ui";
 
@@ -32,9 +34,15 @@ export default function Packs() {
     try {
       setBusy(true);
       const { files: picked, names } = await pickPackFiles();
-      if (!picked.length) { setNote("No file was selected. Open the file list, long-press manifest.json, tap the .sqlite file too, then press Select."); setBusy(false); return; }
+      if (!picked.length) { setNote("No file was selected. Tap the .zip file that holds the packs."); setBusy(false); return; }
+      if (picked.length === 1 && (await isZip(picked[0]))) {
+        const done = await importBundle(picked[0], state.status === "ready" ? state.pack : null);
+        await finish(); // before the message: loading the new content takes a moment, and the message says it is ready
+        setNote(bundleText(done));
+        return;
+      }
       const mf = picked.find((f) => f.name === "manifest.json");
-      if (!mf) throw new Error(`Selected: ${names.join(", ")}. manifest.json is missing: select manifest.json together with the pack's .sqlite file.`);
+      if (!mf) throw new Error(`Selected: ${names.join(", ")}. Choose one .zip file, or manifest.json together with its .sqlite file.`);
       const text = await mf.text();
       const kind: PackKind = detectKind(text);
       const exists = (data?.rows ?? []).find((x) => x.kind === kind && x.packId === JSON.parse(text).packId && x.version === JSON.parse(text).packVersion);
@@ -91,7 +99,7 @@ export default function Packs() {
       )}
       {busy ? <Text style={[s.muted, { marginTop: 8 }]} accessibilityLiveRegion="polite">Reading and checking the selected files…</Text> : null}
       <Button label="Import a pack" onPress={() => void importPack()} />
-      <Text style={s.muted}>Select manifest.json and the .sqlite file together. The type is detected for you. A new version is installed next to the old one and the old one is only removed when you say so.</Text>
+      <Text style={s.muted}>Choose one .zip file: every pack in it is checked and installed in the right order. You can also select manifest.json and its .sqlite file together. A new version is installed next to the old one and the old one is only removed when you say so.</Text>
     </ScrollView>
   );
 }

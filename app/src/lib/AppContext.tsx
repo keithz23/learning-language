@@ -11,6 +11,7 @@ import type { SQLiteDatabase } from "expo-sqlite";
 import { ActivePack, ensureBundledPack, ensurePacksDir, getActivePack, Progress, removeAllPacks, sweepTemp } from "./packs";
 import { LangPrefs, Mode, Settings } from "./logic";
 import { openContent } from './openContent';
+import { installPreviewBundle } from "./packBundles";
 import { installBundledReadingPacks, loadReadingPacks, OpenReadingPack, ReadingPackIssue } from "./readingPacks";
 import { installBundledLearningPacks, LearningPackIssue, loadLearningPacks, OpenLearningPack } from "./learningPacks";
 import { loadSettings, openUserDb, saveEnglishLevel, saveLangPrefs, saveSettings } from "./userDb";
@@ -96,7 +97,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       for (const old of readingRef.current) await old.db.closeAsync().catch(() => {});
       let reading: OpenReadingPack[] = [], readingIssues: ReadingPackIssue[] = [];
       try {
-        const bundledIssues = await installBundledReadingPacks(pack);
+        const bundledIssues = [...(await installPreviewBundle(pack)), ...(await installBundledReadingPacks(pack))];
         ({ packs: reading, issues: readingIssues } = await loadReadingPacks(pack));
         readingIssues = [...bundledIssues, ...readingIssues];
       }

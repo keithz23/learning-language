@@ -33,7 +33,7 @@ export default function PathScreen() {
       {view === null ? <Text style={[s.muted, { marginTop: 12 }]}>Loading…</Text> : summaries.length === 0 ? (
         <View style={[s.card, { marginTop: 12 }]}>
           <Text style={s.h2}>No curriculum installed for this language</Text>
-          <Text style={[s.muted, { marginTop: 4 }]}>Import a curriculum pack (manifest.json and curriculum.sqlite together) in Content packs. You can still use grammar, reading and flashcards without one.</Text>
+          <Text style={[s.muted, { marginTop: 4 }]}>Import the .zip file with the lessons in Content packs. You can still use grammar, reading and flashcards without one.</Text>
           <Button label="Open content packs" onPress={() => router.push("/packs" as any)} />
         </View>
       ) : (

@@ -128,14 +128,28 @@ One run on 30 cases separates large differences only. A gap of two or three case
 - It invented a meaning for a made-up word in both languages. All three models did this 2 out of 2 times. The app now adds a fixed warning whenever the word is not in the dictionary.
 
 Other findings:
-- Grammar questions typed in Chinese were answered in Chinese, not Vietnamese, by all three models, and were refused. Questions typed in Vietnamese were not tested.
+- Grammar questions typed in Chinese were answered in Chinese, not Vietnamese, by all three models, and were refused. Later, in the held-out run, some Chinese grammar questions typed in Vietnamese were refused for the same reason.
 - Naming the language inside each placeholder raised accepted answers on the first 22 cases (Gemma 15 to 19, 0.8B 8 to 13, 2B 15 to 16).
 - No answer broke the JSON shape; the runtime enforces it. One was cut off by the length limit.
 
 **Not measured:** any physical phone, MacBook Air M1, battery, heat, sustained use, Gemma or Qwen 2B on Android (the emulator has too little memory and storage), Ollama, LiteRT-LM, Qwen3.5-4B, any cloud model, a review by a Vietnamese or Taiwan reader.
 
+**Held-out run (80 other cases):** Gemma 64/80 accepted, 2B 61/80, 0.8B 45/80. Gemma repeated its earlier result on these 30 cases (25/30, key fact 22/30). Per category and with the errors found: `docs/AI_EVALUATION.md`.
+
+## Privacy and resource review (2026-12-22)
+| Point | Finding |
+|---|---|
+| Default build | no INTERNET permission, so AI requests cannot leave the phone |
+| Network build | sends only after consent for one private address; plain HTTP, readable by others on that network |
+| What is sent | the previewed text; grammar and practice requests can include up to 3 past mistakes |
+| Logs | no logging in the AI code or the native module |
+| Stored | answers and counters in `ai.sqlite`; deleted with one button |
+| Android backup | cloud backup is off since 2026-12-22 in every build type; policy and phone-to-phone transfer: `docs/PRIVACY.md` |
+| Memory | Gemma 4 E2B used 2.6 GB on the Mac; not known on a phone |
+| Storage | up to 2.6 GB for the model, about 1.1 GB kept free |
+| Battery, heat | not measured |
+
 ## Recommendation for Phase 12.2
-1. **Model: Gemma 4 E2B (QAT).** The only one of the three worth continuing with. It needs a 2.6 GB file and about 2.6 GB of memory, so expect to need a phone with 8 GB (an estimate, not a test).
-2. **Runtime: llama.cpp.** Through llama.rn on the phone, in a separate build so the default APK does not grow, and through llama-server or Ollama on a computer.
-3. **First step: measure on a real phone** (speed, memory, heat, battery) before building any feature on it.
-4. **Limit what it may do.** Start with example sentences and writing hints. Do not show free grammar explanations to a learner: use the reviewed lesson text and let the model rephrase or select from it. That depends on approved content, and there is none yet.
+- **All three models are experimental; no production tutor and no default.** Gemma 4 E2B leads, but it teaches some things wrong, has not been run on a phone, and has not been rated by independent Vietnamese and Taiwan Mandarin reviewers. `docs/AI_EVALUATION.md` describes both tests; the scope proposal is `docs/roadmap/phase-12.2-scope.md`.
+- **Runtime candidate: llama.cpp**, through llama.rn in a separate build on the phone, or llama-server or Ollama on a computer.
+- **Start with example sentences, words in context and writing suggestions.** Grammar and answer explanations need approved lessons, and there are none.

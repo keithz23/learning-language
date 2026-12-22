@@ -10,6 +10,7 @@ from pathlib import Path
 from etl.cedict import parse_cedict
 from etl.cefrj import SCALE_CEFRJ, SCALE_OCTANOVE, parse_cefrj
 from etl.device import derive_device_pack
+from etl.bundle import build_bundle
 from etl.hashing import sha256_file
 from etl.load import ReleaseMeta, load_cedict, load_en_levels, load_synthetic_vi
 from etl.pack import PackError, build_pack
@@ -702,6 +703,10 @@ def main(argv=None) -> int:
     vl.add_argument("pack")
     vl.add_argument("--dictionary")
     vl.add_argument("--require-real", action="store_true")
+    bu = sub.add_parser("bundle", help="put several content packs into one .zip that the app imports in a single step")
+    bu.add_argument("packs", nargs="+", help="pack directories (manifest.json + <kind>.sqlite)")
+    bu.add_argument("--out", required=True)
+    bu.add_argument("--preview", action="store_true", help="allow unreviewed or non-redistributable packs: private testing only")
     br = sub.add_parser("build-reading", help="build a reading pack from a JSON spec (Phase 8 slice A)")
     br.add_argument("--spec", required=True)
     br.add_argument("--store", default="processed")
@@ -804,6 +809,9 @@ def main(argv=None) -> int:
             if args.action == "build" and not args.pack_version:
                 args.pack_version = datetime.date.today().strftime("%Y%m%d")
             return run_units(args)
+        if args.cmd == "bundle":
+            print(json.dumps(build_bundle([Path(p) for p in args.packs], Path(args.out), preview=args.preview), indent=1))
+            return 0
         if args.cmd == "build-reading":
             return run_build_reading(args)
         if args.cmd == "validate-reading":

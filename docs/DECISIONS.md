@@ -222,3 +222,20 @@
 - **Models are imported by the learner, never downloaded by the app.** Accepted licences: Apache-2.0 and MIT. Large files use a new `direct` mode of the shared installer (one copy, manifest last).
 - **Own native module `learning-files` for copying and hashing models.** expo-file-system 56 loses the file descriptor of a `content://` file when the garbage collector runs ("Bad file descriptor", reproduced on the emulator).
 - **No engine is linked into the app yet.** llama.rn is the proposed route for 12.2, in a separate build so that the default APK does not grow.
+
+## 2026-12-22 Phase 12.2 readiness: how a model earns its place
+- **Format checks are not evidence of teaching quality.** A fake server with placeholder answers passed 80 of 80. Decisions use blind human ratings.
+- **AI ratings never count towards a verdict**, whoever wrote the answer. They are flags for the human raters. Enforced in `ai-eval-lib.mjs`.
+- **No default model until a phone test and the human evaluation are done.**
+- **The held-out set is not used for tuning.** A case that is used for it is retired.
+
+## 2026-12-22 Easier import (owner: language-sqlite-packs)
+- **One zip per set of packs.** The app checks size and SHA-256 of every pack through the existing installer, so the bundle adds no trust of its own.
+- **Exception to "no unreviewed content in an APK", approved by the owner for private testing:** only the `preview` build type, with its own application id and name, may contain draft packs. The default and network builds do not get the file, and the bundling gate for release content is unchanged. Do not distribute the preview APK.
+- **Drafts are installed once per bundle**, so a pack the learner removes stays removed.
+
+## 2026-12-22 Android backup and AI model status (owner's decision)
+- **Cloud backup is off by default in every build type**: `allowBackup=false` plus extraction rules that exclude all app data. Expo's default had it on. No data on the phone is changed.
+- **Phone-to-phone transfer stays possible**, because the owner starts it, it does not go through a cloud backup, and the app has no export yet. Revisit when the export exists.
+- **A backup feature is a future requirement, not part of this checkpoint** (`docs/PRIVACY.md`).
+- **Gemma 4 E2B, Qwen3.5-2B and Qwen3.5-0.8B stay experimental.** None is the production tutor or a default. A decision needs independent ratings by Vietnamese and Taiwan Mandarin reviewers, and a phone test.
