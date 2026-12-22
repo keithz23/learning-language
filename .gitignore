@@ -12,3 +12,6 @@ user.sqlite*
 .venv/
 .env
 dist/
+
+# AI model weights are never committed
+*.gguf

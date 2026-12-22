@@ -42,7 +42,8 @@
           "enableFTS": false
         }
       ],
-      "./plugins/withBundledPack"
+      "./plugins/withBundledPack",
+      "./plugins/withAiNetworkBuild"
     ],
     "experiments": {
       "typedRoutes": true

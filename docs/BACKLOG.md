@@ -191,3 +191,14 @@ Source: per-task, final and scoped reviews of Phase 0 and Phase 0.1 (2026-12-18)
 - No migration tooling for a user DB downgrade (not needed: migrations are additive).
 - Audio packs still have no cache size limit.
 - Placement, adaptive selection and any AI feature are Phase 12; `learnerContext.ts` v2 is the only preparation.
+
+## Phase 12.1 follow-ups (2026-12-22)
+- **Before any AI feature:** measure Gemma 4 E2B on a physical phone (speed, memory, heat, battery). Link an engine in a separate build.
+- 10 of 25 accepted Gemma answers had a content problem that the checks missed. A Vietnamese reader and a Taiwan reader should rate a larger set before learners see explanations.
+- Grammar questions typed in Chinese get Chinese answers and are refused; test Vietnamese questions.
+- Very short explanation fields pass (one answer was only "Động từ "); add minimum lengths and measure again.
+- The benchmark runs each case once; add repeats before comparing close models. The lower 0.8B score on the Android emulator was not investigated.
+- Ollama is supported by its API but was not tested. Android 17 may require ACCESS_LOCAL_NETWORK for home servers once the app targets it (it targets 36 now).
+- Report the `content://` descriptor problem to Expo.
+- In the Hermes release build, `{ items: (await ...).flatMap(...), missing: [] }` gave `items` = undefined, although the bundled JavaScript was correct. Rewritten in `ai.tsx`; a compiler fault is suspected, not proven. Node tests cannot see this, so run new async screens in a release build.
+- An external cleaner on the build Mac emptied `~/.gradle/caches` and the temporary folder twice on 2026-12-22, so a build had to download its dependencies again. Offline builds fail after that happens.

@@ -47,6 +47,7 @@ function Shell() {
         <Stack.Screen name="unit-task/[id]" options={{ title: "Task" }} />
         <Stack.Screen name="unit-assess/[id]" options={{ title: "Unit check", gestureEnabled: false }} />
         <Stack.Screen name="goals" options={{ title: "Goals and plan" }} />
+        <Stack.Screen name="ai" options={{ title: "AI (experimental)" }} />
         <Stack.Screen name="packs" options={{ title: "Content packs" }} />
         <Stack.Screen name="shadow" options={{ title: "Shadowing" }} />
         <Stack.Screen name="deck/[id]" options={{ title: "Deck" }} />

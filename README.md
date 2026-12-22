@@ -12,6 +12,7 @@ An **offline-first** language-learning app for **English** and **Traditional Man
 - **Listening, dictation, shadowing**: platform TTS; the microphone is only used when you tap Record.
 - **Grammar and exercises**: 8 exercise types (multiple choice, fill in the blank, ordering, find the mistake, correct the sentence, matching, rewrite, build a sentence), a Mistake Notebook, and mastery levels.
 - **Structured learning path**: Goal → Path → Level → Unit → Lesson → Activity → Assessment. A unit combines vocabulary, grammar, reading, listening, speaking, writing and an end-of-unit check.
+- **Optional AI (experimental, off by default)**: a foundation for explanations from a model on your own computer. It needs a separate build with network permission; the normal app has none. See [`docs/AI.md`](docs/AI.md).
 - **Daily plan**: deterministic, with a reason for every item; configurable minutes, per-language priority, pause, and target date.
 - **Content pack management**: import, replace, safe removal, and automatic recovery from interrupted installs. User learning data is always kept.
 

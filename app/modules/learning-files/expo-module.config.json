@@ -1,0 +1,4 @@
+{
+  "platforms": ["android"],
+  "android": { "modules": ["vn.local.learningfiles.LearningFilesModule"] }
+}

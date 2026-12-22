@@ -116,3 +116,20 @@ APK inspection done without a device: contains `assets/pack/manifest.json` (pack
 - Dark mode: path, settings and the reset dialog rendered legibly; the other new screens were not reviewed in dark. Extended session NOT RUN.
 - Airplane mode NOT RUN this phase; the APK has no INTERNET permission (aapt and dumpsys both show none).
 - Interrupted install on device NOT RUN; the shared installer is covered by crash-injection tests at every step.
+
+### Phase 12.1 (emulator `ClaudeTest`, 2026-12-22, not a physical device)
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 74 | Fresh install, open Settings > AI | AI is off; everything else works | PASS |
+| 75 | Test provider, run a task | labelled placeholder answer, no network | PASS |
+| 76 | AI network build: enter a public address | refused with a reason | PASS (8.8.8.8) |
+| 77 | AI network build: allow a computer, run English and Chinese tasks | consent text, real answer, checks, tokens, exact text shown | PASS (Gemma 4 E2B on llama-server) |
+| 78 | Run the same request again | saved answer, no new request | PASS (0.1 s) |
+| 79 | Cancel while the model is writing | returns at once, server stops | PASS |
+| 80 | Server stopped | clear message, no fallback | PASS |
+| 81 | Import a 533 MB model; select; remove | hash checked, space returned | PASS |
+| 82 | Import with too little space; cancel a copy | refused; nothing left behind | PASS |
+| 83 | Force-stop during the copy, reopen | leftover deleted, no broken model | PASS (stopped after about 110 MB) |
+| 84 | Phase 11: Undo mark; remove the grammar pack while a unit needs it; reinstall | mark reverts; warning names the dependent pack; "Lesson not found" instead of a crash; mistakes kept | PASS |
+| 85 | Practice task when no reviewed lesson is installed | says there is nothing to suggest from; with drafts allowed, the answer is marked as based on drafts | PASS, after fixing a crash found by this step |
+| 86 | Physical phone, TalkBack, battery and heat, home Wi-Fi | all of the above | NOT RUN |

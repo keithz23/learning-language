@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Alert, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useApp } from "@/lib/AppContext";
@@ -7,6 +7,7 @@ import { Button, Segmented } from "@/lib/ui";
 import { LevelPicker } from "@/components/LevelPicker";
 import { prefsFor } from "@/lib/logic";
 import { VoiceSettings } from "@/components/VoiceSettings";
+import { hasNetworkPermission } from "@/lib/ai/appDeps";
 import { resetGrammar } from "@/lib/grammarProgress";
 
 const MiB = (n: number) => `${(n / 1048576).toFixed(0)} MiB`;
@@ -15,6 +16,8 @@ export default function SettingsScreen() {
   const { s } = useUi();
   const router = useRouter();
   const { state, settings, updateSettings, updateLangPrefs, setEnglishLevel, removeDictionary } = useApp();
+  const [net, setNet] = useState<boolean | null>(null);
+  useEffect(() => { void hasNetworkPermission().then(setNet); }, []);
   if (!settings) return null;
   const confirmRemove = () =>
     Alert.alert("Reset dictionary?", "The installed dictionary is deleted and the built-in one is installed again (about a minute). Your saved words, decks, progress and settings are not touched.", [
@@ -70,9 +73,12 @@ export default function SettingsScreen() {
         <Button label="Import a pack file" onPress={() => router.push("/import")} kind="plain" />
         <Button label="Reset to built-in dictionary" onPress={confirmRemove} kind="plain" />
       </View>
+      <Text style={s.section}>AI (experimental)</Text>
+      <Text style={s.muted}>Off unless you turn it on. Everything else in the app works without it.</Text>
+      <Button label="AI settings and diagnostics" kind="plain" onPress={() => router.push("/ai" as any)} />
       <Text style={s.section}>About</Text>
       <Button label="Sources and licenses" kind="plain" onPress={() => router.push("/credits" as any)} />
-      <Text style={s.muted}>Works fully offline. No account, no tracking, no network permission. Data sources and licenses are listed under Sources and licenses.</Text>
+      <Text style={s.muted}>Works fully offline. No account and no tracking. {net === true ? "This is the separate AI network build: it has network permission, used only for an AI server you set up yourself." : net === false ? "This build has no network permission." : ""} Data sources and licenses are listed under Sources and licenses.</Text>
     </ScrollView>
   );
 }

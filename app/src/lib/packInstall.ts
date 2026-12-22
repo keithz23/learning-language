@@ -6,9 +6,10 @@
 //  * Replacing an installed version keeps the old copy as `.old-<id>__<version>` until the new one is complete; an interrupted replacement is rolled
 //    back (or finished) by `recover`, so there is always one valid copy and user learning history (which is in user.sqlite) is never involved.
 //  * Removal deletes the manifest first, so an interrupted removal leaves a folder that recovery finishes deleting.
+export type CopyOptions = { signal?: AbortSignal; onBytes?: (done: number) => void };
 export type Fs = {
   exists(p: string): boolean; isDir(p: string): boolean; list(p: string): string[]; mkdir(p: string): void; remove(p: string): void;
-  copyFile(from: string, to: string): Promise<void>; writeText(p: string, text: string): void; readText(p: string): string; size(p: string): number; sha256(p: string): Promise<string>;
+  copyFile(from: string, to: string, o?: CopyOptions): Promise<void>; writeText(p: string, text: string): void; readText(p: string): string; size(p: string): number; sha256(p: string, signal?: AbortSignal): Promise<string>;
 };
 export class PackInstallError extends Error {}
 export type PackFile = { name: string; source: string; bytes: number; sha256: string };
@@ -18,6 +19,12 @@ export type InstallSpec = {
   verify?: (stagedDir: string) => Promise<void>;
   /** Replace an already installed copy of the same version (keeps the old one until the new one is complete). */
   replace?: boolean;
+  /** Stop at the next safe point; everything half-written is removed. */
+  signal?: AbortSignal;
+  onProgress?: (step: "copy" | "verify", bytes: number) => void;
+  /** For multi-gigabyte files: write once, straight into the version folder, instead of staging a second copy. Still safe: the manifest is written last, so an
+   *  interrupted install is an incomplete folder that `recover` deletes. Not combinable with `replace` (remove the old copy first). */
+  direct?: boolean;
 };
 export const MANIFEST = "manifest.json";
 const j = (...p: string[]) => p.join("/");
@@ -27,10 +34,14 @@ const asideName = (id: string, v: string) => `.old-${id}__${v}`;
 export type Check = (fs: Fs, dir: string) => boolean;
 export const completeWith = (files: Array<{ name: string; bytes: number }>): Check => (fs, dir) => fs.exists(j(dir, MANIFEST)) && files.every((f) => fs.exists(j(dir, f.name)) && fs.size(j(dir, f.name)) === f.bytes);
 
-async function copyVerified(fs: Fs, f: PackFile, dest: string) {
-  await fs.copyFile(f.source, dest);
+const stopIf = (signal?: AbortSignal) => { if (signal?.aborted) throw new PackInstallError("Import cancelled."); };
+async function copyVerified(fs: Fs, f: PackFile, dest: string, s?: Pick<InstallSpec, "signal" | "onProgress">) {
+  stopIf(s?.signal);
+  await fs.copyFile(f.source, dest, { signal: s?.signal, onBytes: (n) => s?.onProgress?.("copy", n) });
+  stopIf(s?.signal);
   if (!fs.exists(dest) || fs.size(dest) !== f.bytes) throw new PackInstallError(`${f.name} could not be stored completely on this device.`);
-  if ((await fs.sha256(dest)) !== f.sha256) throw new PackInstallError(`Hash check failed for ${f.name}: the file is damaged or was changed.`);
+  s?.onProgress?.("verify", 0);
+  if ((await fs.sha256(dest, s?.signal)) !== f.sha256) throw new PackInstallError(`Hash check failed for ${f.name}: the file is damaged or was changed.`);
 }
 
 export async function installPack(fs: Fs, s: InstallSpec): Promise<{ replaced: boolean }> {
@@ -38,13 +49,15 @@ export async function installPack(fs: Fs, s: InstallSpec): Promise<{ replaced: b
   const complete = completeWith(s.files);
   const present = fs.exists(finalDir) && complete(fs, finalDir);
   if (present && !s.replace) throw new PackInstallError("This pack version is already installed.");
+  if (s.direct && s.replace) throw new PackInstallError("Remove the installed copy first.");
   fs.mkdir(s.root);
+  if (s.direct) return installDirect(fs, s, idDir, finalDir);
   if (fs.exists(tmp)) fs.remove(tmp);
   let movedAside = false;
   try {
     // 1. stage and verify; nothing installed is touched yet
     fs.mkdir(tmp);
-    for (const f of s.files) await copyVerified(fs, f, j(tmp, f.name));
+    for (const f of s.files) await copyVerified(fs, f, j(tmp, f.name), s);
     fs.writeText(j(tmp, MANIFEST), s.manifestText); // staged only: verify() may open the pack as installed; the real commit marker is written last, in place
     if (s.verify) await s.verify(tmp);
     // 2. clear an unusable leftover, or set the old copy aside
@@ -74,6 +87,22 @@ export async function installPack(fs: Fs, s: InstallSpec): Promise<{ replaced: b
   } finally { try { if (fs.exists(tmp)) fs.remove(tmp); } catch { /* swept later */ } }
   if (fs.exists(aside)) fs.remove(aside);
   return { replaced: present };
+}
+
+async function installDirect(fs: Fs, s: InstallSpec, idDir: string, finalDir: string): Promise<{ replaced: boolean }> {
+  if (fs.exists(finalDir)) fs.remove(finalDir); // the caller already refused a complete copy, so this is an interrupted one
+  try {
+    fs.mkdir(idDir); fs.mkdir(finalDir);
+    for (const f of s.files) await copyVerified(fs, f, j(finalDir, f.name), s);
+    if (s.verify) await s.verify(finalDir);
+    stopIf(s.signal);
+    fs.writeText(j(finalDir, MANIFEST), s.manifestText);
+    if (!completeWith(s.files)(fs, finalDir)) throw new PackInstallError("The files could not be stored on this device.");
+    return { replaced: false };
+  } catch (e) {
+    try { if (fs.exists(finalDir)) fs.remove(finalDir); if (fs.exists(idDir) && fs.list(idDir).length === 0) fs.remove(idDir); } catch { /* recover() finishes this on next launch */ }
+    throw e;
+  }
 }
 
 /** Remove one installed version. The manifest goes first so an interruption leaves a folder recovery deletes. Returns false when it was not installed. */

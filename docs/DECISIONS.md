@@ -211,3 +211,14 @@
 - **Speaking and writing are self-assessed tasks:** no recording, no grading, no scoring.
 - **Reading mistake retry** opens only the missed question (`quiz/[id]?only=<ord>`); a one-question retry never replaces the passage's quiz result.
 - Learner context v2 is local counts and ids only; no AI, no cloud.
+
+## 2026-12-22 Phase 12.1: optional AI foundation (details in `docs/AI.md`)
+- **AI is off by default and never a dependency.** One entry point (`service.ts`) that returns a labelled result and has no access to learning records. A test enforces the boundary.
+- **No fallback between providers.** The selected provider runs or the request fails with a reason, so local use can never turn into a paid call.
+- **Network use needs a separate build.** `aiNetwork` is its own build type and application id; the default APK keeps no INTERNET permission. Local servers are limited to private addresses in code.
+- **AI answers live in `ai.sqlite`, not `user.sqlite`.** No migration, and clearing them cannot touch learning history. Preferences use the existing `setting` table; API keys are never stored.
+- **Invalid output is refused, not repaired or retried.** Facts the app knows (answer key, missed words, installed lessons, dictionary membership) are checked in code.
+- **Lookup is exact, not semantic.** No embeddings in this phase.
+- **Models are imported by the learner, never downloaded by the app.** Accepted licences: Apache-2.0 and MIT. Large files use a new `direct` mode of the shared installer (one copy, manifest last).
+- **Own native module `learning-files` for copying and hashing models.** expo-file-system 56 loses the file descriptor of a `content://` file when the garbage collector runs ("Bad file descriptor", reproduced on the emulator).
+- **No engine is linked into the app yet.** llama.rn is the proposed route for 12.2, in a separate build so that the default APK does not grow.

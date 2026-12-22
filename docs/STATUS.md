@@ -1,5 +1,33 @@
 # Status
 
+**Phase 12.1 (optional AI foundation) implemented 2026-12-22 on top of the local Phase 11 closure checkpoint `105dadc` (not pushed). Phase 12.1 is committed locally on the same branch, not pushed. Phase 12.2 is not started.** Details, measurements and limits: `docs/AI.md`.
+
+## Phase 12.1 - Optional AI foundation (slices A-H)
+| Slice | Result |
+|---|---|
+| A architecture, model and runtime survey | DONE: `docs/AI.md`; three models measured |
+| B providers | DONE: disabled (default), mock, device interface, local server; cloud adapter tested with a fake server only |
+| C context and grounding | DONE: exact lookup by id or headword, allow-list per task, trust labels, preview of the exact text |
+| D task contracts | DONE: 8 tasks, strict shape, language and answer-key checks |
+| E model management, local inference | Import, cancel, remove and recovery DONE. llama.cpp ran natively inside the Android emulator as a separate program. **The app has no built-in engine yet** |
+| F limits, cache, privacy | DONE: timeout, cancel, daily limit, cache, separate `ai.sqlite`, clear button |
+| G diagnostics screen | DONE: Settings > AI settings and diagnostics |
+| H benchmark, regression, APKs | DONE except physical devices |
+
+### Evidence
+- `tsc` clean; `npm test` 286 pass (26 new); Python 547 pass.
+- Default APK `dist/learning-language-p12a-debugsigned.apk`: 184,571,398 bytes, SHA-256 `ea0b4245cda24519f2c1673225206f59e86afe0c2ba49c98fb9b328f7b8e1265`, no INTERNET, no model weights.
+- AI network APK `dist/learning-language-p12a-ainetwork-debugsigned.apk`: 184,571,482 bytes, SHA-256 `9c19c5bcc27dd9d87953a5530ffd6ea49cab18d4ec13b200423d748a644a5109`, INTERNET, separate application id.
+- Both are debug-signed (certificate `fac61745...`).
+- The network steps (76-80) were run on the builds before the last screen fixes; the final AI network APK was built and checked but not installed again.
+- Emulator steps 74-85 in `docs/reviews/device-verification-checklist.md`.
+- Phase 11 follow-ups on the emulator: Undo mark, removing a pack that others need, and missing references all PASS.
+- NOT RUN: physical phone, MacBook Air M1, TalkBack, battery and heat, extended session, Ollama, any cloud service.
+
+### Release readiness
+- **Engineering:** ready for review. On-device AI is not usable yet.
+- **Content:** NOT ready, unchanged: 0 lessons approved.
+
 **Phase 10 (grammar, exercises, structured learning) implemented 2026-12-19/20 on top of the local Phase 9 checkpoint `bde8753`; committed locally as `ec822c0`, not pushed. Nothing pushed. Latest APK: `dist/learning-language-p10-debugsigned.apk`; labelled preview content: `dist/phase10-grammar-preview/` (+ the existing reading/audio previews). Phase 11 is not started.**
 
 **Phase 11 (structured curriculum, learning paths, pack management) implemented 2026-12-19/21 on top of the local Phase 10 checkpoint `ec822c0`; committed as `a65e740` and pushed on 2026-12-21; closed by a follow-up checkpoint (import fixes below).** Latest APK: `dist/learning-language-p11-debugsigned.apk`. Details: `docs/CURRICULUM.md`.
